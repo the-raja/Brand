@@ -1,0 +1,104 @@
+import Link from "next/link";
+import { Container } from "./Container";
+import { Logo } from "./Logo";
+import {
+  SITE_CONFIG,
+  FOOTER_COMPANY_LINKS,
+  FOOTER_EXPLORE_LINKS,
+} from "@/data/site";
+
+export function Footer() {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <footer
+      data-theme="navy"
+      className="bg-theme-dark text-theme-on-dark border-t border-theme-on-dark/15"
+    >
+      <Container className="py-[64px] md:py-[88px]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
+          {/* Column 1 — Brand Identity & Contact Placeholders */}
+          <div className="md:col-span-6 lg:col-span-5">
+            <Logo theme="navy" />
+            <p className="mt-5 max-w-[360px] text-[15px] leading-[1.65] text-theme-on-dark/75">
+              {SITE_CONFIG.tagline}
+            </p>
+
+            <div className="mt-7 space-y-2.5 text-[14px]">
+              <p className="text-theme-on-dark/60">
+                Email placeholder:{" "}
+                <Link
+                  href={SITE_CONFIG.contactEmailHref}
+                  className="text-theme-on-dark underline underline-offset-4 decoration-theme-on-dark/30 hover:decoration-theme-on-dark transition-colors duration-200"
+                >
+                  {SITE_CONFIG.contactEmailPlaceholder}
+                </Link>
+              </p>
+              <p className="text-theme-on-dark/60">
+                {SITE_CONFIG.linkedInPlaceholder}
+              </p>
+            </div>
+          </div>
+
+          {/* Column 2 — COMPANY */}
+          <div className="md:col-span-3 lg:col-span-3 lg:col-start-7">
+            <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-theme-on-dark/55">
+              COMPANY
+            </h2>
+            <ul className="mt-5 space-y-3.5">
+              {FOOTER_COMPANY_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-[15px] text-theme-on-dark/80 hover:text-theme-on-dark transition-colors duration-200"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3 — EXPLORE */}
+          <div className="md:col-span-3 lg:col-span-3">
+            <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-theme-on-dark/55">
+              EXPLORE
+            </h2>
+            <ul className="mt-5 space-y-3.5">
+              {FOOTER_EXPLORE_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-[15px] text-theme-on-dark/80 hover:text-theme-on-dark transition-colors duration-200"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-16 pt-8 border-t border-theme-on-dark/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-theme-on-dark/55">
+          <p>
+            &copy; {currentYear} {SITE_CONFIG.brandName}. All rights reserved.
+          </p>
+          <div className="flex items-center gap-6">
+            <Link
+              href="/privacy"
+              className="hover:text-theme-on-dark transition-colors duration-200"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              href="/terms"
+              className="hover:text-theme-on-dark transition-colors duration-200"
+            >
+              Terms of Use
+            </Link>
+          </div>
+        </div>
+      </Container>
+    </footer>
+  );
+}

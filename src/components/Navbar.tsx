@@ -1,0 +1,214 @@
+"use client";
+
+import { useEffect, useState, useCallback } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import { Logo } from "./Logo";
+import { Container } from "./Container";
+import { NAV_LINKS } from "@/data/site";
+
+function getInitialThemeForPath(pathname: string): "navy" | "white" {
+  // Pages whose first section is White instead of Midnight Navy
+  if (
+    pathname.startsWith("/work") ||
+    pathname.startsWith("/about") ||
+    pathname.startsWith("/contact") ||
+    pathname.startsWith("/privacy") ||
+    pathname.startsWith("/terms")
+  ) {
+    return "white";
+  }
+  return "navy";
+}
+
+export function Navbar() {
+  const pathname = usePathname();
+  const [theme, setTheme] = useState<"navy" | "white">(() =>
+    getInitialThemeForPath(pathname)
+  );
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const detectSectionTheme = useCallback(() => {
+    setScrolled(window.scrollY > 12);
+    const sections = document.querySelectorAll<HTMLElement>("section[data-theme]");
+    const probeY = 44;
+
+    for (const section of sections) {
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= probeY && rect.bottom > probeY) {
+        const nextTheme = section.dataset.theme === "navy" ? "navy" : "navy";
+        setTheme(nextTheme);
+        return;
+      }
+    }
+    setTheme(getInitialThemeForPath(pathname));
+  }, [pathname]);
+
+  useEffect(() => {
+    setTheme(getInitialThemeForPath(pathname));
+    setMobileOpen(false);
+    // Run after route DOM updates
+    const raf = requestAnimationFrame(() => detectSectionTheme());
+    return () => cancelAnimationFrame(raf);
+  }, [pathname, detectSectionTheme]);
+
+  useEffect(() => {
+    window.addEventListener("scroll", detectSectionTheme, { passive: true });
+    window.addEventListener("resize", detectSectionTheme, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", detectSectionTheme);
+      window.removeEventListener("resize", detectSectionTheme);
+    };
+  }, [detectSectionTheme]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileOpen]);
+
+  const effectiveTheme: "navy" | "white" = mobileOpen ? "navy" : theme;
+  const isNavy = effectiveTheme === "navy";
+
+  const headerBg = isNavy
+    ? mobileOpen || scrolled
+      ? "bg-theme-dark text-theme-on-dark"
+      : "bg-transparent text-theme-on-dark"
+    : "bg-theme-light text-theme-ink";
+
+  const borderClass = isNavy
+    ? scrolled
+      ? "border-b border-theme-on-dark/15"
+      : "border-b border-transparent"
+    : scrolled
+      ? "border-b border-theme-ink/12"
+      : "border-b border-transparent";
+
+  return (
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-250 ${headerBg} ${borderClass}`}
+    >
+      <Container>
+        <nav
+          aria-label="Primary navigation"
+          className="flex h-[65px] md:h-[75px] items-center justify-between"
+        >
+          <Logo theme={effectiveTheme} />
+
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-8">
+            <ul className="flex items-center gap-7">
+              {NAV_LINKS.map((item) => {
+                const isActive =
+                  pathname === item.href ||
+                  pathname.startsWith(`${item.href}/`);
+
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className={`relative py-1.5 text-[14px] font-medium tracking-[-0.01em] transition-opacity duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-full after:origin-left after:transition-transform after:duration-200 ${
+                        isNavy
+                          ? "text-theme-on-dark/85 hover:text-theme-on-dark after:bg-theme-on-dark"
+                          : "text-theme-ink/80 hover:text-theme-ink after:bg-theme-ink"
+                      } ${
+                        isActive
+                          ? "opacity-100 after:scale-x-100"
+                          : "after:scale-x-0 hover:after:scale-x-100"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <Link
+              href="/contact"
+              className={`inline-flex items-center justify-center px-5 py-2.5 text-[14px] font-semibold tracking-[-0.01em] rounded-[2px] transition-colors duration-200 ${
+                isNavy
+                  ? "bg-theme-on-dark text-theme-dark hover:bg-theme-on-dark/90"
+                  : "bg-theme-dark text-theme-on-dark hover:bg-theme-dark-accent"
+              }`}
+            >
+              Let&apos;s Talk
+            </Link>
+          </div>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation-drawer"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            className={`lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-[2px] transition-colors duration-200 ${
+              isNavy
+                ? "text-theme-on-dark hover:bg-theme-on-dark/10"
+                : "text-theme-ink hover:bg-theme-ink/5"
+            }`}
+          >
+            {mobileOpen ? <X size={22} strokeWidth={1.75} /> : <Menu size={22} strokeWidth={1.75} />}
+          </button>
+        </nav>
+      </Container>
+
+      {/* Mobile Menu Drawer */}
+      {mobileOpen ? (
+        <div
+          id="mobile-navigation-drawer"
+          className="lg:hidden fixed inset-x-0 top-[76px] bottom-0 bg-theme-dark text-theme-on-dark border-t border-theme-on-dark/15 overflow-y-auto"
+        >
+          <Container className="py-10 flex flex-col justify-between min-h-full">
+            <ul className="divide-y divide-theme-on-dark/15 border-b border-theme-on-dark/15">
+              {NAV_LINKS.map((item) => {
+                const isActive =
+                  pathname === item.href ||
+                  pathname.startsWith(`${item.href}/`);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`flex items-center justify-between py-5 font-[family-name:var(--font-manrope)] text-[24px] font-semibold tracking-[-0.02em] transition-opacity duration-200 ${
+                        isActive ? "text-theme-on-dark" : "text-theme-on-dark/80 hover:text-theme-on-dark"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      <span aria-hidden="true" className="text-[18px] text-theme-on-dark/50">
+                        →
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="pt-8 pb-6">
+              <Link
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
+                className="flex w-full items-center justify-center bg-theme-on-dark text-theme-dark px-6 py-4 text-[16px] font-semibold rounded-[2px] hover:bg-theme-on-dark/90 transition-colors duration-200"
+              >
+                Let&apos;s Talk
+              </Link>
+              <p className="mt-5 text-[13px] text-theme-on-dark/60 leading-relaxed">
+                Digital growth, technology and automation for businesses building what&apos;s next.
+              </p>
+            </div>
+          </Container>
+        </div>
+      ) : null}
+    </header>
+  );
+}

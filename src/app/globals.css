@@ -1,0 +1,267 @@
+
+@import "tailwindcss";
+
+:root {
+  /* Core Palette — Obsidian & Champagne */
+  --color-obsidian: #1a1d20;
+  --color-obsidian-light: #242424;
+  --color-obsidian-soft: #353535;
+
+  --color-bronze: #51463B;
+  --color-champagne: #C5A77D;
+  --color-champagne-soft: #DFCCAD;
+
+  --color-ivory: #e2e2d7;
+  --color-ivory-dark: #e2e2d7;
+  --color-ink: #171717;
+  --color-pure-white: #FFFFFF;
+
+  /* Semantic Theme Tokens */
+  --color-theme-dark: var(--color-obsidian);
+  --color-theme-dark-accent: var(--color-obsidian-light);
+  --color-theme-dark-deep: #090909;
+
+  --color-theme-light: var(--color-ivory);
+  --color-theme-light-muted: var(--color-ivory-dark);
+  --color-theme-border: #D8D0C3;
+
+  --color-theme-ink: var(--color-ink);
+  --color-theme-on-dark: var(--color-pure-white);
+  --color-theme-highlight: var(--color-champagne);
+  --color-champagne-deep: color-mix(in srgb, var(--color-champagne) 78%, var(--color-bronze));
+  --color-hero-body: #D0CCC5;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  --color-obsidian: var(--color-obsidian);
+  --color-obsidian-light: var(--color-obsidian-light);
+  --color-obsidian-soft: var(--color-obsidian-soft);
+
+  --color-bronze: var(--color-bronze);
+  --color-champagne: var(--color-champagne);
+  --color-champagne-soft: var(--color-champagne-soft);
+
+  --color-ivory: var(--color-ivory);
+  --color-ivory-dark: var(--color-ivory-dark);
+  --color-ink: var(--color-ink);
+  --color-pure-white: var(--color-pure-white);
+
+  --color-theme-dark: var(--color-theme-dark);
+  --color-theme-dark-accent: var(--color-theme-dark-accent);
+  --color-theme-dark-deep: var(--color-theme-dark-deep);
+  --color-theme-light: var(--color-theme-light);
+  --color-theme-light-muted: var(--color-theme-light-muted);
+  --color-theme-border: var(--color-theme-border);
+  --color-theme-ink: var(--color-theme-ink);
+  --color-theme-on-dark: var(--color-theme-on-dark);
+  --color-theme-highlight: var(--color-theme-highlight);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-theme-dark);
+    color: var(--color-theme-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    background-color: var(--color-theme-light);
+    color: var(--color-theme-ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: var(--color-theme-highlight);
+    color: var(--color-theme-dark);
+  }
+}
+
+.hero-split {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  background-color: var(--color-theme-dark);
+}
+
+.hero-split__media {
+  position: relative;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 240px;
+  z-index: 0;
+}
+
+.hero-split__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.hero-split__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--color-theme-dark) 0%,
+    color-mix(in srgb, var(--color-theme-dark) 80%, transparent) 10%,
+    color-mix(in srgb, var(--color-theme-dark) 40%, transparent) 24%,
+    color-mix(in srgb, var(--color-theme-dark) 12%, transparent) 44%,
+    transparent 60%
+  );
+}
+
+.hero-split__content {
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .hero-split__media {
+    position: absolute;
+    inset: 0;
+    flex: none;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    z-index: 0;
+  }
+
+  .hero-split__media::after {
+    display: none;
+  }
+
+  .hero-split::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      var(--color-theme-dark) 0%,
+      var(--color-theme-dark) 38%,
+     color-mix(in srgb, var(--color-theme-dark) 96%, transparent) 50%,
+      color-mix(in srgb, var(--color-theme-dark) 82%, transparent) 52%,
+      color-mix(in srgb, var(--color-theme-dark) 55%, transparent) 54%,
+      color-mix(in srgb, var(--color-theme-dark) 25%, transparent) 56%,
+      color-mix(in srgb, var(--color-theme-dark) 6%, transparent) 58%,
+      transparent 60%
+    );
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-split::after {
+    background: linear-gradient(
+      90deg,
+      var(--color-theme-dark) 0%,
+      var(--color-theme-dark) 36%,
+     color-mix(in srgb, var(--color-theme-dark) 96%, transparent) 50%,
+      color-mix(in srgb, var(--color-theme-dark) 82%, transparent) 52%,
+      color-mix(in srgb, var(--color-theme-dark) 55%, transparent) 54%,
+      color-mix(in srgb, var(--color-theme-dark) 25%, transparent) 56%,
+      color-mix(in srgb, var(--color-theme-dark) 6%, transparent) 58%,
+      transparent 60%
+    );
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 3px;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-viewport:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes flow-pulse {
+  0% {
+    transform: translateX(0%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.flow-pulse-track {
+  position: relative;
+  overflow: hidden;
+}
+
+.flow-pulse-dot {
+  animation: flow-pulse 2.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
