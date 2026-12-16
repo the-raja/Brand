@@ -6,7 +6,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { ButtonLink } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 import { WhyWorkWithUs } from "@/components/WhyWorkWithUs";
-import { ServicePreview } from "@/components/ServicePreview";
+import { CapabilitiesShowcase } from "@/components/CapabilitiesShowcase";
 import { IndustryRow } from "@/components/IndustryRow";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -25,6 +25,11 @@ const HOMEPAGE_SERVICES = [
     title: "SEO, AEO & GEO",
     description:
       "Rank on Google, and show up when your customers ask ChatGPT, Gemini or Perplexity who to hire.",
+    deliverables: [
+      "Technical SEO audits & schema architecture",
+      "Answer-engine & AI citation optimization",
+      "High-intent commercial landing pages",
+    ],
     href: "/services/growth-marketing",
     previewSlug: "growth-marketing",
   },
@@ -33,6 +38,11 @@ const HOMEPAGE_SERVICES = [
     title: "Performance Marketing",
     description:
       "Meta and Google ads that bring buyers, not just clicks. We track every dollar to a lead or a sale.",
+    deliverables: [
+      "Google Search, Shopping & Meta ad campaigns",
+      "Conversion tracking & CRM pipeline attribution",
+      "Weekly creative testing & ROAS optimization",
+    ],
     href: "/services/data-intelligence",
     previewSlug: "data-intelligence",
   },
@@ -41,6 +51,11 @@ const HOMEPAGE_SERVICES = [
     title: "Website Development",
     description:
       "Fast, mobile-first websites built to turn visitors into calls and orders.",
+    deliverables: [
+      "Custom Next.js & headless CMS builds",
+      "Core Web Vitals & mobile speed optimization",
+      "Conversion-focused UX & lead capture flows",
+    ],
     href: "/services/web-development",
     previewSlug: "web-development",
   },
@@ -49,6 +64,11 @@ const HOMEPAGE_SERVICES = [
     title: "Software Development",
     description:
       "Custom tools, dashboards and apps, built by our in-house developers.",
+    deliverables: [
+      "Client portals & internal operations dashboards",
+      "API integrations & custom backend services",
+      "Scalable web applications & MVPs",
+    ],
     href: "/services/technology-partnerships",
     previewSlug: "technology-partnerships",
   },
@@ -57,6 +77,11 @@ const HOMEPAGE_SERVICES = [
     title: "Workflow Automation",
     description:
       "We connect your CRM, email, WhatsApp and spreadsheets with n8n so the busywork runs on its own.",
+    deliverables: [
+      "n8n workflow orchestration & webhook routing",
+      "WhatsApp, email & CRM lead follow-up automation",
+      "Automated reporting & billing sync",
+    ],
     href: "/services/ai-automation",
     previewSlug: "ai-automation",
   },
@@ -65,6 +90,11 @@ const HOMEPAGE_SERVICES = [
     title: "Media Planning & Films",
     description:
       "TV spots, brand films and media buys planned around your budget, not ours.",
+    deliverables: [
+      "Brand films, commercial shoots & ad creative",
+      "Cross-channel TV, digital & OOH media buying",
+      "Budget-first reach & frequency planning",
+    ],
     href: "/services/creative-branding",
     previewSlug: "creative-branding",
   },
@@ -251,56 +281,7 @@ export default function HomePage() {
       </Section>
 
       {/* SECTION 06 — SERVICES */}
-      <Section id="capabilities" theme="white" topDivider>
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-            <Reveal className="lg:col-span-4 lg:sticky lg:top-28">
-              <p className="text-[12px] md:text-[13px] font-medium uppercase tracking-[0.14em] text-theme-ink/60">
-                OUR CAPABILITIES
-              </p>
-             <h2 className="mt-5 font-[family-name:var(--font-manrope)] text-[36px] sm:text-[44px] md:text-[52px] lg:text-[clamp(2.85rem,4.8vw,5.25rem)] font-bold tracking-[-0.035em] leading-[1.04] text-theme-ink">
-                Everything you need to grow, from one team
-              </h2>
-            </Reveal>
-
-            <div className="lg:col-span-8 border-t border-theme-ink/15">
-              {HOMEPAGE_SERVICES.map((service) => (
-                <Link
-                  key={service.number}
-                  href={service.href}
-                  className="group block border-b border-theme-ink/15 py-7 md:py-9 transition-colors duration-200 hover:border-theme-ink/45"
-                >
-                  <div className="flex items-start sm:items-center gap-4 md:gap-6">
-                    <span className="w-7 shrink-0 pt-1.5 sm:pt-0 text-[12px] font-medium tracking-[0.1em] text-theme-ink/45">
-                      {service.number}
-                    </span>
-
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-[family-name:var(--font-manrope)] text-[22px] sm:text-[24px] md:text-[27px] font-semibold tracking-[-0.025em] leading-[1.15] text-theme-ink transition-transform duration-200 group-hover:translate-x-1">
-                        {service.title}
-                      </h3>
-                      <p className="mt-2 max-w-[440px] text-[14px] md:text-[15px] font-normal leading-[1.6] text-theme-ink/68">
-                        {service.description}
-                      </p>
-                    </div>
-
-                    <div className="hidden sm:block w-[144px] md:w-[168px] shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5">
-                      <ServicePreview slug={service.previewSlug} size="compact" />
-                    </div>
-
-                    <span
-                      aria-hidden="true"
-                      className="w-6 shrink-0 pt-1 sm:pt-0 text-right text-[20px] text-theme-ink/65 transition-all duration-200 group-hover:translate-x-1.5 group-hover:text-theme-ink"
-                    >
-                      →
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </Container>
-      </Section>
+      <CapabilitiesShowcase services={HOMEPAGE_SERVICES} />
 
       {/* SECTION 07 — INDUSTRY SOLUTIONS */}
       <Section theme="navy">
@@ -339,7 +320,7 @@ export default function HomePage() {
                   What we build
                 </p>
                 <h2 className="mt-4 font-[family-name:var(--font-manrope)] text-[34px] sm:text-[44px] md:text-[52px] lg:text-[clamp(2.85rem,4.6vw,4.75rem)] font-bold tracking-[-0.03em] leading-[1.05] text-theme-ink">
-                  Work that speaks for itself. 
+                  Work that speaks for itself.
                 </h2>
               </div>
 

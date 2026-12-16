@@ -73,7 +73,7 @@
     font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
     background-color: var(--color-theme-light);
     color: var(--color-theme-ink);
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -182,6 +182,15 @@
       transparent 60%
     );
   }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 :focus-visible {

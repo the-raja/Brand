@@ -10,21 +10,11 @@ export function ConceptMockup({ project }: ConceptMockupProps) {
 
   if (variant === "web-platform") {
     return (
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] border border-theme-ink/15 bg-theme-dark p-4 sm:p-6 flex flex-col justify-between text-theme-on-dark">
-        {/* Header Bar */}
-        <div className="flex items-center justify-between border-b border-theme-on-dark/15 pb-2.5">
-          <span className="text-[10px] uppercase tracking-[0.12em] text-theme-on-dark/60">
-            DESKTOP &amp; MOBILE WEB SYSTEM
-          </span>
-          <span className="border border-theme-on-dark/20 px-2 py-0.5 text-[9px] uppercase tracking-[0.1em] text-theme-on-dark/70">
-            Concept Project
-          </span>
-        </div>
-
+      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-theme-ink/15 bg-theme-light p-4 sm:p-5 flex flex-col justify-start text-theme-ink">
         {/* Desktop + Mobile Mockup Composition */}
-        <div className="my-auto py-3 grid grid-cols-12 gap-3 sm:gap-4 items-end h-[80%]">
+        <div className="grid grid-cols-12 gap-3 items-end h-[66%]">
           {/* Desktop Browser Frame */}
-          <div className="col-span-9 h-full border border-theme-on-dark/20 bg-theme-light text-theme-ink rounded-[2px] flex flex-col overflow-hidden">
+          <div className="col-span-9 h-full border border-theme-ink/20 bg-theme-light text-theme-ink rounded-[2px] flex flex-col overflow-hidden">
             <div className="flex items-center justify-between border-b border-theme-ink/12 px-3 py-1.5 bg-theme-light">
               <div className="flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-theme-ink/30" />
@@ -66,7 +56,7 @@ export function ConceptMockup({ project }: ConceptMockupProps) {
           </div>
 
           {/* Mobile Viewport Frame */}
-          <div className="col-span-3 h-[88%] border border-theme-on-dark/25 bg-theme-light text-theme-ink rounded-[2px] flex flex-col overflow-hidden">
+          <div className="col-span-3 h-[88%] border border-theme-ink/20 bg-theme-light text-theme-ink rounded-[2px] flex flex-col overflow-hidden">
             <div className="border-b border-theme-ink/12 px-2 py-1 flex items-center justify-between">
               <span className="text-[7px] font-bold tracking-tight text-theme-ink">
                 BRAND
@@ -100,29 +90,14 @@ export function ConceptMockup({ project }: ConceptMockupProps) {
             </div>
           </div>
         </div>
-
-        {/* Footer Spec */}
-        <div className="border-t border-theme-on-dark/15 pt-2.5 flex items-center justify-between text-[10px] text-theme-on-dark/55">
-          <span>Responsive Desktop + Mobile Viewport</span>
-          <span>Internal Demonstration</span>
-        </div>
       </div>
     );
   }
 
   if (variant === "automation-system") {
     return (
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] border border-theme-ink/15 bg-theme-light p-4 sm:p-6 flex flex-col justify-between text-theme-ink">
-        <div className="flex items-center justify-between border-b border-theme-ink/12 pb-2.5">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-theme-ink/70">
-            APPLICATION INTERFACE · WORKFLOW ENGINE
-          </span>
-          <span className="border border-theme-ink/20 px-2 py-0.5 text-[9px] uppercase tracking-[0.1em] text-theme-ink/60">
-            Concept Project
-          </span>
-        </div>
-
-        <div className="my-auto py-3 grid grid-cols-12 gap-3 sm:gap-4 items-stretch h-[80%]">
+      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-theme-ink/15 bg-theme-light p-4 sm:p-5 flex flex-col justify-start text-theme-ink">
+        <div className="grid grid-cols-12 gap-3 items-stretch h-[66%]">
           {/* Workspace Environment Visual */}
           <div className="col-span-4 relative rounded-[2px] overflow-hidden border border-theme-ink/12 bg-theme-dark">
             <Image
@@ -141,8 +116,8 @@ export function ConceptMockup({ project }: ConceptMockupProps) {
           </div>
 
           {/* Application Interface Panel */}
-          <div className="col-span-8 border border-theme-ink/15 rounded-[2px] p-3 sm:p-4 flex flex-col justify-between bg-theme-light">
-            <div className="grid grid-cols-2 gap-2">
+          <div className="col-span-8 border border-theme-ink/15 rounded-[2px] p-2.5 flex flex-col justify-between bg-theme-light">
+            <div className="grid grid-cols-2 gap-1.5">
               {[
                 { step: "01", title: "Webhook Intake", sub: "Schema validated", active: false },
                 { step: "02", title: "AI Triage", sub: "Priority & brief", active: true },
@@ -151,7 +126,7 @@ export function ConceptMockup({ project }: ConceptMockupProps) {
               ].map((node) => (
                 <div
                   key={node.step}
-                  className={`p-2 sm:p-2.5 border rounded-[1px] flex flex-col justify-between ${
+                  className={`p-1.5 sm:p-2 border rounded-[1px] flex flex-col justify-between ${
                     node.active
                       ? "bg-theme-dark border-theme-dark text-theme-on-dark"
                       : "bg-theme-light border-theme-ink/15 text-theme-ink"
@@ -186,28 +161,14 @@ export function ConceptMockup({ project }: ConceptMockupProps) {
             </div>
           </div>
         </div>
-
-        <div className="border-t border-theme-ink/12 pt-2.5 flex items-center justify-between text-[10px] text-theme-ink/55">
-          <span>Application UI + Operational Environment</span>
-          <span>Internal Demonstration</span>
-        </div>
       </div>
     );
   }
 
   if (variant === "growth-architecture") {
     return (
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] border border-theme-ink/15 bg-theme-dark p-4 sm:p-6 flex flex-col justify-between text-theme-on-dark">
-        <div className="flex items-center justify-between border-b border-theme-on-dark/15 pb-2.5">
-          <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-theme-on-dark/80">
-            CAMPAIGN CREATIVE &amp; ATTRIBUTION
-          </span>
-          <span className="border border-theme-on-dark/20 px-2 py-0.5 text-[9px] uppercase tracking-[0.1em] text-theme-on-dark/70">
-            Concept Project
-          </span>
-        </div>
-
-        <div className="my-auto py-3 grid grid-cols-12 gap-3 sm:gap-4 items-stretch h-[80%]">
+      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-[#202225] p-4 sm:p-5 flex flex-col justify-start text-theme-on-dark">
+        <div className="grid grid-cols-12 gap-3 items-stretch h-[66%]">
           {/* Campaign Creative Preview Card */}
           <div className="col-span-5 relative rounded-[2px] overflow-hidden border border-theme-on-dark/20 bg-theme-light text-theme-ink flex flex-col">
             <div className="relative flex-1 bg-theme-ink/5">
@@ -230,13 +191,13 @@ export function ConceptMockup({ project }: ConceptMockupProps) {
           </div>
 
           {/* Attribution Architecture Panel */}
-          <div className="col-span-7 flex flex-col justify-between space-y-2">
+          <div className="col-span-7 flex flex-col justify-between space-y-1.5">
             {[
               { label: "01 — High-Intent Search Capture", width: "w-[88%]", tag: "Demand" },
               { label: "02 — Matched Landing Architecture", width: "w-[72%]", tag: "Conversion" },
               { label: "03 — Server-Side CRM Attribution", width: "w-[56%]", tag: "Pipeline" },
             ].map((row) => (
-              <div key={row.label} className="border border-theme-on-dark/15 p-2.5 sm:p-3 flex-1 flex flex-col justify-between">
+              <div key={row.label} className="border border-theme-on-dark/15 p-2 flex-1 flex flex-col justify-between">
                 <div className="flex items-center justify-between text-[10px] sm:text-[11px] text-theme-on-dark/85">
                   <span className="truncate pr-2">{row.label}</span>
                   <span className="text-[8px] uppercase tracking-[0.1em] text-theme-on-dark/55 shrink-0">
@@ -250,27 +211,13 @@ export function ConceptMockup({ project }: ConceptMockupProps) {
             ))}
           </div>
         </div>
-
-        <div className="border-t border-theme-on-dark/15 pt-2.5 flex items-center justify-between text-[10px] text-theme-on-dark/55">
-          <span>Creative Unit + Attribution Schema</span>
-          <span>Internal Demonstration</span>
-        </div>
       </div>
     );
   }
 
   return (
-    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[2px] border border-theme-ink/15 bg-theme-light p-4 sm:p-6 flex flex-col justify-between text-theme-ink">
-      <div className="flex items-center justify-between border-b border-theme-ink/12 pb-2.5">
-        <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-theme-ink/70">
-          BRAND IDENTITY COMPOSITION
-        </span>
-        <span className="border border-theme-ink/20 px-2 py-0.5 text-[9px] uppercase tracking-[0.1em] text-theme-ink/60">
-          Concept Project
-        </span>
-      </div>
-
-      <div className="my-auto py-3 grid grid-cols-12 gap-3 sm:gap-4 items-stretch h-[80%]">
+    <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-theme-ink/15 bg-theme-light p-4 sm:p-5 flex flex-col justify-start text-theme-ink">
+      <div className="grid grid-cols-12 gap-3 items-stretch h-[66%]">
         {/* Editorial Print / Brand Specimen Photograph */}
         <div className="col-span-6 relative rounded-[2px] overflow-hidden border border-theme-ink/12 bg-theme-ink/5">
           <Image
@@ -283,20 +230,20 @@ export function ConceptMockup({ project }: ConceptMockupProps) {
         </div>
 
         {/* Typographic & Colour System Spec */}
-        <div className="col-span-6 border border-theme-ink/15 rounded-[2px] p-3 sm:p-4 flex flex-col justify-between bg-theme-light">
+        <div className="col-span-6 border border-theme-ink/15 rounded-[2px] p-2.5 sm:p-3 flex flex-col justify-between bg-theme-light">
           <div>
             <p className="text-[8px] uppercase tracking-[0.12em] text-theme-ink/50">
               TYPOGRAPHIC SCALE
             </p>
-            <p className="mt-1.5 font-[family-name:var(--font-manrope)] text-[28px] sm:text-[34px] font-bold tracking-[-0.03em] leading-none text-theme-ink">
+            <p className="mt-1 font-[family-name:var(--font-manrope)] text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] leading-none text-theme-ink">
               Aa Bb
             </p>
-            <p className="mt-1.5 text-[10px] text-theme-ink/65 leading-snug">
+            <p className="mt-1 text-[9px] text-theme-ink/65 leading-snug">
               Manrope Display + Inter Body
             </p>
           </div>
 
-          <div className="space-y-1.5 border-t border-theme-ink/12 pt-2.5">
+          <div className="space-y-1 border-t border-theme-ink/12 pt-2">
             <div className="flex items-center justify-between text-[10px]">
               <div className="flex items-center gap-2">
                 <span className="h-3.5 w-3.5 bg-theme-dark shrink-0" />
@@ -320,11 +267,6 @@ export function ConceptMockup({ project }: ConceptMockupProps) {
             </div>
           </div>
         </div>
-      </div>
-
-      <div className="border-t border-theme-ink/12 pt-2.5 flex items-center justify-between text-[10px] text-theme-ink/55">
-        <span>Editorial Print + Three-Colour Tokens</span>
-        <span>Internal Demonstration</span>
       </div>
     </div>
   );
