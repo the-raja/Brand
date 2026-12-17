@@ -22,13 +22,15 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
   const total = services.length;
+  const isAtStart = activeIndex === 0;
+  const isAtEnd = activeIndex === total - 1;
 
   const goPrev = useCallback(() => {
-    setActiveIndex((prev) => (prev - 1 + total) % total);
-  }, [total]);
+    setActiveIndex((prev) => Math.max(0, prev - 1));
+  }, []);
 
   const goNext = useCallback(() => {
-    setActiveIndex((prev) => (prev + 1) % total);
+    setActiveIndex((prev) => Math.min(total - 1, prev + 1));
   }, [total]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -88,8 +90,13 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
           <button
             type="button"
             onClick={goPrev}
+            disabled={isAtStart}
             aria-label="Previous capability"
-            className="hidden sm:inline-flex items-center justify-center absolute left-0 lg:left-2 z-30 h-11 w-11 rounded-full border border-theme-ink/20 bg-theme-light/90 text-theme-ink hover:bg-theme-dark hover:text-theme-on-dark hover:border-theme-dark transition-colors duration-200 cursor-pointer"
+            className={`hidden sm:inline-flex items-center justify-center absolute left-0 lg:left-2 z-30 h-11 w-11 rounded-full border border-theme-ink/20 bg-theme-light/90 text-theme-ink transition-colors duration-200 ${
+              isAtStart
+                ? "opacity-30 cursor-not-allowed pointer-events-none"
+                : "hover:bg-theme-dark hover:text-theme-on-dark hover:border-theme-dark cursor-pointer"
+            }`}
           >
             <span aria-hidden="true" className="text-lg leading-none">
               ←
@@ -106,6 +113,8 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
               const isPrev = offset === -1;
               const isNext = offset === 1;
               const isVisible = isActive || isPrev || isNext;
+              const isSideInteractive =
+                (isPrev && !isAtStart) || (isNext && !isAtEnd);
 
               const xValue =
                 offset === 0
@@ -125,7 +134,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                   animate={{
                     x: xValue,
                     scale: isActive ? 1 : isVisible ? 0.88 : 0.75,
-                    opacity: isActive ? 1 : isVisible ? 0.65 : 0,
+                    opacity: isActive ? 1 : isVisible ? 0.45 : 0,
                     filter: isActive ? "blur(0px)" : isVisible ? "blur(3px)" : "blur(6px)",
                   }}
                   transition={{
@@ -138,7 +147,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                     zIndex: isActive ? 20 : isVisible ? 10 : 0,
                   }}
                   onClick={() => {
-                    if (!isActive && isVisible) {
+                    if (isSideInteractive) {
                       setActiveIndex(index);
                     }
                   }}
@@ -146,9 +155,9 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                   className={`absolute w-[340px] sm:w-[440px] lg:w-[500px] rounded-2xl bg-[#14161A] text-theme-on-dark border border-white/10 p-6 sm:p-7 lg:p-8 flex flex-col justify-between gap-5 sm:gap-6 ${
                     isActive
                       ? "shadow-2xl"
-                      : isVisible
+                      : isSideInteractive
                         ? "cursor-pointer shadow-lg"
-                        : "pointer-events-none"
+                        : "pointer-events-none cursor-default shadow-lg"
                   }`}
                 >
                   {/* Top Half: Full-Width Visual */}
@@ -221,8 +230,13 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
           <button
             type="button"
             onClick={goNext}
+            disabled={isAtEnd}
             aria-label="Next capability"
-            className="hidden sm:inline-flex items-center justify-center absolute right-0 lg:right-2 z-30 h-11 w-11 rounded-full border border-theme-ink/20 bg-theme-light/90 text-theme-ink hover:bg-theme-dark hover:text-theme-on-dark hover:border-theme-dark transition-colors duration-200 cursor-pointer"
+            className={`hidden sm:inline-flex items-center justify-center absolute right-0 lg:right-2 z-30 h-11 w-11 rounded-full border border-theme-ink/20 bg-theme-light/90 text-theme-ink transition-colors duration-200 ${
+              isAtEnd
+                ? "opacity-30 cursor-not-allowed pointer-events-none"
+                : "hover:bg-theme-dark hover:text-theme-on-dark hover:border-theme-dark cursor-pointer"
+            }`}
           >
             <span aria-hidden="true" className="text-lg leading-none">
               →
@@ -235,8 +249,13 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
           <button
             type="button"
             onClick={goPrev}
+            disabled={isAtStart}
             aria-label="Previous capability"
-            className="sm:hidden inline-flex items-center justify-center h-9 w-9 rounded-full border border-theme-ink/20 bg-theme-light text-theme-ink hover:bg-theme-dark hover:text-theme-on-dark transition-colors"
+            className={`sm:hidden inline-flex items-center justify-center h-9 w-9 rounded-full border border-theme-ink/20 bg-theme-light text-theme-ink transition-colors ${
+              isAtStart
+                ? "opacity-30 cursor-not-allowed pointer-events-none"
+                : "hover:bg-theme-dark hover:text-theme-on-dark cursor-pointer"
+            }`}
           >
             <span aria-hidden="true" className="text-base leading-none">
               ←
@@ -271,8 +290,13 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
           <button
             type="button"
             onClick={goNext}
+            disabled={isAtEnd}
             aria-label="Next capability"
-            className="sm:hidden inline-flex items-center justify-center h-9 w-9 rounded-full border border-theme-ink/20 bg-theme-light text-theme-ink hover:bg-theme-dark hover:text-theme-on-dark transition-colors"
+            className={`sm:hidden inline-flex items-center justify-center h-9 w-9 rounded-full border border-theme-ink/20 bg-theme-light text-theme-ink transition-colors ${
+              isAtEnd
+                ? "opacity-30 cursor-not-allowed pointer-events-none"
+                : "hover:bg-theme-dark hover:text-theme-on-dark cursor-pointer"
+            }`}
           >
             <span aria-hidden="true" className="text-base leading-none">
               →
