@@ -91,11 +91,13 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
             type="button"
             onClick={goPrev}
             disabled={isAtStart}
+            aria-hidden={isAtStart}
+            tabIndex={isAtStart ? -1 : 0}
             aria-label="Previous capability"
-            className={`hidden sm:inline-flex items-center justify-center absolute left-0 lg:left-2 z-30 h-11 w-11 rounded-full border border-theme-ink/20 bg-theme-light/90 text-theme-ink transition-colors duration-200 ${
+            className={`hidden sm:inline-flex items-center justify-center absolute left-0 lg:left-2 z-30 h-11 w-11 rounded-full border border-theme-ink/20 bg-theme-light/90 text-theme-ink transition-all duration-200 ${
               isAtStart
-                ? "opacity-30 cursor-not-allowed pointer-events-none"
-                : "hover:bg-theme-dark hover:text-theme-on-dark hover:border-theme-dark cursor-pointer"
+                ? "opacity-0 pointer-events-none invisible"
+                : "opacity-100 hover:bg-theme-dark hover:text-theme-on-dark hover:border-theme-dark cursor-pointer"
             }`}
           >
             <span aria-hidden="true" className="text-lg leading-none">
@@ -231,11 +233,13 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
             type="button"
             onClick={goNext}
             disabled={isAtEnd}
+            aria-hidden={isAtEnd}
+            tabIndex={isAtEnd ? -1 : 0}
             aria-label="Next capability"
-            className={`hidden sm:inline-flex items-center justify-center absolute right-0 lg:right-2 z-30 h-11 w-11 rounded-full border border-theme-ink/20 bg-theme-light/90 text-theme-ink transition-colors duration-200 ${
+            className={`hidden sm:inline-flex items-center justify-center absolute right-0 lg:right-2 z-30 h-11 w-11 rounded-full border border-theme-ink/20 bg-theme-light/90 text-theme-ink transition-all duration-200 ${
               isAtEnd
-                ? "opacity-30 cursor-not-allowed pointer-events-none"
-                : "hover:bg-theme-dark hover:text-theme-on-dark hover:border-theme-dark cursor-pointer"
+                ? "opacity-0 pointer-events-none invisible"
+                : "opacity-100 hover:bg-theme-dark hover:text-theme-on-dark hover:border-theme-dark cursor-pointer"
             }`}
           >
             <span aria-hidden="true" className="text-lg leading-none">
@@ -250,11 +254,13 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
             type="button"
             onClick={goPrev}
             disabled={isAtStart}
+            aria-hidden={isAtStart}
+            tabIndex={isAtStart ? -1 : 0}
             aria-label="Previous capability"
-            className={`sm:hidden inline-flex items-center justify-center h-9 w-9 rounded-full border border-theme-ink/20 bg-theme-light text-theme-ink transition-colors ${
+            className={`sm:hidden inline-flex items-center justify-center h-9 w-9 rounded-full border border-theme-ink/20 bg-theme-light text-theme-ink transition-all duration-200 ${
               isAtStart
-                ? "opacity-30 cursor-not-allowed pointer-events-none"
-                : "hover:bg-theme-dark hover:text-theme-on-dark cursor-pointer"
+                ? "opacity-0 pointer-events-none invisible"
+                : "opacity-100 hover:bg-theme-dark hover:text-theme-on-dark cursor-pointer"
             }`}
           >
             <span aria-hidden="true" className="text-base leading-none">
@@ -291,11 +297,13 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
             type="button"
             onClick={goNext}
             disabled={isAtEnd}
+            aria-hidden={isAtEnd}
+            tabIndex={isAtEnd ? -1 : 0}
             aria-label="Next capability"
-            className={`sm:hidden inline-flex items-center justify-center h-9 w-9 rounded-full border border-theme-ink/20 bg-theme-light text-theme-ink transition-colors ${
+            className={`sm:hidden inline-flex items-center justify-center h-9 w-9 rounded-full border border-theme-ink/20 bg-theme-light text-theme-ink transition-all duration-200 ${
               isAtEnd
-                ? "opacity-30 cursor-not-allowed pointer-events-none"
-                : "hover:bg-theme-dark hover:text-theme-on-dark cursor-pointer"
+                ? "opacity-0 pointer-events-none invisible"
+                : "opacity-100 hover:bg-theme-dark hover:text-theme-on-dark cursor-pointer"
             }`}
           >
             <span aria-hidden="true" className="text-base leading-none">
