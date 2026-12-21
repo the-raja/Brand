@@ -32,6 +32,8 @@ const HOMEPAGE_SERVICES = [
     ],
     href: "/services/growth-marketing",
     previewSlug: "growth-marketing",
+    imageSrc: "/assets/services/seo aeo geo.png",
+    imageAlt: "SEO, AEO and GEO search visibility visual",
   },
   {
     number: "02",
@@ -45,6 +47,8 @@ const HOMEPAGE_SERVICES = [
     ],
     href: "/services/data-intelligence",
     previewSlug: "data-intelligence",
+    imageSrc: "/assets/services/performance-marketing.jpg",
+    imageAlt: "Performance marketing campaign and analytics visual",
   },
   {
     number: "03",
@@ -58,6 +62,8 @@ const HOMEPAGE_SERVICES = [
     ],
     href: "/services/web-development",
     previewSlug: "web-development",
+    imageSrc: "/assets/services/web-development.jpg",
+    imageAlt: "Website development interface and engineering visual",
   },
   {
     number: "04",
@@ -71,6 +77,8 @@ const HOMEPAGE_SERVICES = [
     ],
     href: "/services/technology-partnerships",
     previewSlug: "technology-partnerships",
+    imageSrc: "/assets/services/software dev.jpg",
+    imageAlt: "Custom software development workspace visual",
   },
   {
     number: "05",
@@ -84,6 +92,8 @@ const HOMEPAGE_SERVICES = [
     ],
     href: "/services/ai-automation",
     previewSlug: "ai-automation",
+    imageSrc: "/assets/services/automation.jpg",
+    imageAlt: "Workflow automation and systems integration visual",
   },
   {
     number: "06",
@@ -97,6 +107,8 @@ const HOMEPAGE_SERVICES = [
     ],
     href: "/services/creative-branding",
     previewSlug: "creative-branding",
+    imageSrc: "/assets/services/media planner.webp",
+    imageAlt: "Media planning and brand film production visual",
   },
 ] as const;
 

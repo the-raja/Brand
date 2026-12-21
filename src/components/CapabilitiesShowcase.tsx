@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ServicePreview } from "@/components/ServicePreview";
@@ -12,6 +13,8 @@ export interface CapabilityCardItem {
   deliverables: readonly string[];
   href: string;
   previewSlug: string;
+  imageSrc?: string;
+  imageAlt?: string;
 }
 
 interface CapabilitiesShowcaseProps {
@@ -84,7 +87,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
           onKeyDown={handleKeyDown}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="relative flex items-center justify-center min-h-[550px] sm:min-h-[520px] lg:min-h-[530px] focus:outline-none"
+          className="relative flex items-center justify-center min-h-[500px] sm:min-h-[460px] lg:min-h-[470px] focus:outline-none"
         >
           {/* Left Arrow Control */}
           <button
@@ -104,7 +107,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
           </button>
 
           {/* Cards Track */}
-          <div className="relative w-full flex items-center justify-center min-h-[550px] sm:min-h-[520px] lg:min-h-[530px]">
+          <div className="relative w-full flex items-center justify-center min-h-[500px] sm:min-h-[460px] lg:min-h-[470px]">
             {services.map((service, index) => {
               let offset = (index - activeIndex + total) % total;
               if (offset > total / 2) offset -= total;
@@ -152,7 +155,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                     }
                   }}
                   aria-hidden={!isActive}
-                  className={`absolute w-[340px] sm:w-[440px] lg:w-[500px] rounded-2xl bg-[#14161A] text-theme-on-dark border border-white/10 p-6 sm:p-7 lg:p-8 flex flex-col justify-between gap-5 sm:gap-6 ${
+                  className={`absolute w-[340px] sm:w-[440px] lg:w-[500px] rounded-2xl bg-[#14161A] text-theme-on-dark border border-white/10 p-4 sm:p-5 flex flex-col justify-between gap-4 ${
                     isActive
                       ? "shadow-2xl"
                       : isSideInteractive
@@ -161,12 +164,24 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                   }`}
                 >
                   {/* Top Half: Full-Width Visual */}
-                  <div className="w-full h-[175px] sm:h-[195px] lg:h-[210px] rounded-xl overflow-hidden border border-white/10 bg-theme-dark-deep/50 shrink-0 [&>div]:!aspect-auto [&>div]:h-full [&>div]:p-4">
-                    <ServicePreview slug={service.previewSlug} size="featured" />
+                  <div className="relative w-full h-[175px] sm:h-[195px] lg:h-[210px] rounded-xl overflow-hidden border border-white/10 bg-theme-dark-deep/50 shrink-0">
+                    {service.imageSrc ? (
+                      <Image
+                        src={service.imageSrc}
+                        alt={service.imageAlt ?? service.title}
+                        fill
+                        sizes="(max-width: 640px) 300px, 440px"
+                        className="object-cover object-center"
+                      />
+                    ) : (
+                      <div className="h-full w-full [&>div]:!aspect-auto [&>div]:h-full [&>div]:p-4">
+                        <ServicePreview slug={service.previewSlug} size="featured" />
+                      </div>
+                    )}
                   </div>
 
                   {/* Divider + Bottom Half: 2-Column Text Grid */}
-                  <div className="border-t border-white/10 pt-5">
+                  <div className="border-t border-white/10 pt-4 px-1 pb-1">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-start">
                       {/* Left Column: Warm-Gold Number, Title, Description */}
                       <div>

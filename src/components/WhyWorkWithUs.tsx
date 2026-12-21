@@ -1,9 +1,13 @@
 import { Reveal } from "./Reveal";
 import styles from "./WhyWorkWithUs.module.css";
 
-export function WhyWorkWithUs() {
+interface WhyWorkWithUsProps {
+  elevateCards?: boolean;
+}
+
+export function WhyWorkWithUs({ elevateCards = false }: WhyWorkWithUsProps) {
   return (
-    <div>
+    <div style={{ transformStyle: "preserve-3d" }}>
       {/* 1. Centered Editorial Introduction */}
       <Reveal>
         <div className="mx-auto max-w-[780px] text-center">
@@ -21,11 +25,22 @@ export function WhyWorkWithUs() {
       </Reveal>
 
       {/* 2. Three Equal-Width Cards in a Single Row on Desktop */}
-      <div className="mt-14 md:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch">
+      <div
+        className="mt-14 md:mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 items-stretch"
+        style={{ transformStyle: "preserve-3d" }}
+      >
         {/* CARD 01 — LEANER BY DESIGN (Obsidian Card) */}
         <Reveal delay={0.02} className="md:col-span-2 lg:col-span-1 flex">
           <article
-            className={`${styles.editorialCard} group w-full rounded-[6px] bg-theme-dark text-theme-on-dark border border-theme-on-dark/10 hover:border-champagne/35 p-7 sm:p-8 flex flex-col justify-between min-h-[450px] lg:min-h-[500px] overflow-hidden`}
+            style={
+              elevateCards
+                ? {
+                    transform: "translateZ(30px)",
+                    boxShadow: "0 24px 48px -12px rgba(20, 18, 15, 0.45)",
+                  }
+                : undefined
+            }
+            className={`${styles.editorialCard} group w-full rounded-[6px] bg-theme-dark text-theme-on-dark border border-theme-on-dark/10 hover:border-champagne/35 p-7 sm:p-8 flex flex-col justify-between min-h-[450px] lg:min-h-[500px] overflow-hidden transition-transform duration-300 hover:-translate-y-1.5`}
           >
             {/* Top Subtle Header */}
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] font-medium uppercase tracking-[0.14em]">
@@ -141,10 +156,18 @@ export function WhyWorkWithUs() {
           </article>
         </Reveal>
 
-        {/* CARD 02 — DIRECT BY DEFAULT (Obsidian Card, Text Top + Sculptural Visual Bottom) */}
+        {/* CARD 02 — DIRECT BY DEFAULT (Obsidian Card, Extra Z-Lift) */}
         <Reveal delay={0.08} className="flex">
           <article
-            className={`${styles.editorialCard} group w-full rounded-[6px] bg-theme-dark text-theme-on-dark border border-theme-on-dark/10 hover:border-champagne/35 p-7 sm:p-8 flex flex-col justify-between min-h-[450px] lg:min-h-[500px] overflow-hidden`}
+            style={
+              elevateCards
+                ? {
+                    transform: "translateZ(46px) translateY(-8px)",
+                    boxShadow: "0 32px 60px -14px rgba(20, 18, 15, 0.52)",
+                  }
+                : undefined
+            }
+            className={`${styles.editorialCard} group w-full rounded-[6px] bg-theme-dark text-theme-on-dark border border-theme-on-dark/10 hover:border-champagne/35 p-7 sm:p-8 flex flex-col justify-between min-h-[450px] lg:min-h-[500px] overflow-hidden transition-transform duration-300 hover:-translate-y-1.5`}
           >
             {/* Top Copy */}
             <div>
@@ -240,10 +263,18 @@ export function WhyWorkWithUs() {
           </article>
         </Reveal>
 
-        {/* CARD 03 — AUTOMATION WITH PURPOSE (Obsidian Card, Layered Kinetic Visual Top + Copy Bottom) */}
+        {/* CARD 03 — AUTOMATION WITH PURPOSE (Obsidian Card) */}
         <Reveal delay={0.14} className="flex">
           <article
-            className={`${styles.editorialCard} group w-full rounded-[6px] bg-theme-dark text-theme-on-dark border border-theme-on-dark/10 hover:border-champagne/35 p-7 sm:p-8 flex flex-col justify-between min-h-[450px] lg:min-h-[500px] overflow-hidden`}
+            style={
+              elevateCards
+                ? {
+                    transform: "translateZ(30px)",
+                    boxShadow: "0 24px 48px -12px rgba(20, 18, 15, 0.45)",
+                  }
+                : undefined
+            }
+            className={`${styles.editorialCard} group w-full rounded-[6px] bg-theme-dark text-theme-on-dark border border-theme-on-dark/10 hover:border-champagne/35 p-7 sm:p-8 flex flex-col justify-between min-h-[450px] lg:min-h-[500px] overflow-hidden transition-transform duration-300 hover:-translate-y-1.5`}
           >
             <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.14em]">
               <span className="text-champagne">03 — Automation with Purpose</span>
