@@ -1,13 +1,14 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { ServicePreview } from "@/components/ServicePreview";
 
 export interface CapabilityCardItem {
   number: string;
+  category?: string;
   title: string;
   description: string;
   deliverables: readonly string[];
@@ -23,17 +24,14 @@ interface CapabilitiesShowcaseProps {
 
 export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const touchStartX = useRef<number | null>(null);
   const total = services.length;
-  const isAtStart = activeIndex === 0;
-  const isAtEnd = activeIndex === total - 1;
 
   const goPrev = useCallback(() => {
-    setActiveIndex((prev) => Math.max(0, prev - 1));
-  }, []);
+    setActiveIndex((prev) => (prev - 1 + total) % total);
+  }, [total]);
 
   const goNext = useCallback(() => {
-    setActiveIndex((prev) => Math.min(total - 1, prev + 1));
+    setActiveIndex((prev) => (prev + 1) % total);
   }, [total]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -46,28 +44,15 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
     }
   };
 
-  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    touchStartX.current = e.touches[0]?.clientX ?? null;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (touchStartX.current === null) return;
-    const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
-    const delta = endX - touchStartX.current;
-    touchStartX.current = null;
-    if (Math.abs(delta) > 40) {
-      if (delta > 0) goPrev();
-      else goNext();
-    }
-  };
+  const totalLabel = String(total).padStart(2, "0");
 
   return (
     <section
       id="capabilities"
       data-theme="white"
-      className="relative bg-theme-light text-theme-ink border-t border-theme-ink/12 py-[72px] md:py-[96px] lg:py-[112px] overflow-hidden"
+      className="relative bg-theme-light text-theme-ink border-t border-theme-ink/12 py-[72px] md:py-[96px] lg:py-[112px]"
     >
-      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-8 lg:px-12">
+      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-8 lg:px-10 xl:px-12">
         {/* Centered Header */}
         <div className="text-center mb-10 md:mb-12">
           <p className="text-[12px] md:text-[13px] font-medium uppercase tracking-[0.14em] text-theme-ink/60">
@@ -78,245 +63,287 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
           </h2>
         </div>
 
-        {/* Interactive Depth Carousel Stage */}
+        {/* Interactive Horizontal Accordion Dock (Desktop lg+) */}
         <div
           role="region"
-          aria-roledescription="carousel"
-          aria-label="Our capabilities"
-          tabIndex={0}
+          aria-label="Our capabilities showcase"
           onKeyDown={handleKeyDown}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-          className="relative flex items-center justify-center min-h-[500px] sm:min-h-[460px] lg:min-h-[470px] focus:outline-none"
+          className="hidden lg:flex items-stretch gap-2.5 xl:gap-3 h-[416px] xl:h-[480px] w-full rounded-[26px] xl:rounded-[30px] bg-[#111316] p-2.5 xl:p-3 border border-white/10 shadow-[0_36px_90px_-32px_rgba(12,14,18,0.55)]"
         >
-          {/* Left Arrow Control */}
-          <button
-            type="button"
-            onClick={goPrev}
-            disabled={isAtStart}
-            aria-label="Previous capability"
-            className={`hidden sm:inline-flex items-center justify-center absolute left-0 lg:left-2 z-30 h-11 w-11 rounded-full border border-theme-ink/20 bg-theme-light/90 text-theme-ink transition-colors duration-200 ${
-              isAtStart
-                ? "opacity-30 cursor-not-allowed pointer-events-none"
-                : "hover:bg-theme-dark hover:text-theme-on-dark hover:border-theme-dark cursor-pointer"
-            }`}
-          >
-            <span aria-hidden="true" className="text-lg leading-none">
-              ←
-            </span>
-          </button>
+          {services.map((service, index) => {
+            const isActive = index === activeIndex;
+            const categoryLabel = service.category ?? "Capability";
 
-          {/* Cards Track */}
-          <div className="relative w-full flex items-center justify-center min-h-[500px] sm:min-h-[460px] lg:min-h-[470px]">
-            {services.map((service, index) => {
-              let offset = (index - activeIndex + total) % total;
-              if (offset > total / 2) offset -= total;
-
-              const isActive = offset === 0;
-              const isPrev = offset === -1;
-              const isNext = offset === 1;
-              const isVisible = isActive || isPrev || isNext;
-              const isSideInteractive =
-                (isPrev && !isAtStart) || (isNext && !isAtEnd);
-
-              const xValue =
-                offset === 0
-                  ? "0%"
-                  : offset < 0
-                    ? offset === -1
-                      ? "-74%"
-                      : "-110%"
-                    : offset === 1
-                      ? "74%"
-                      : "110%";
-
-              return (
-                <motion.article
-                  key={service.number}
-                  initial={false}
-                  animate={{
-                    x: xValue,
-                    scale: isActive ? 1 : isVisible ? 0.88 : 0.75,
-                    opacity: isActive ? 1 : isVisible ? 0.45 : 0,
-                    filter: isActive ? "blur(0px)" : isVisible ? "blur(3px)" : "blur(6px)",
-                  }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 260,
-                    damping: 28,
-                    mass: 0.9,
-                  }}
-                  style={{
-                    zIndex: isActive ? 20 : isVisible ? 10 : 0,
-                  }}
-                  onClick={() => {
-                    if (isSideInteractive) {
-                      setActiveIndex(index);
-                    }
-                  }}
-                  aria-hidden={!isActive}
-                  className={`absolute w-[340px] sm:w-[440px] lg:w-[500px] rounded-2xl bg-[#14161A] text-theme-on-dark border border-white/10 p-4 sm:p-5 flex flex-col justify-between gap-4 ${
+            return (
+              <article
+                key={service.number}
+                tabIndex={0}
+                aria-expanded={isActive}
+                onMouseEnter={() => setActiveIndex(index)}
+                onClick={() => setActiveIndex(index)}
+                onFocus={() => setActiveIndex(index)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveIndex(index);
+                  }
+                }}
+                className={`group relative overflow-hidden rounded-[18px] xl:rounded-[20px] border transition-[flex-grow,border-color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne ${
+                  isActive
+                    ? "flex-[4.8] xl:flex-[5.2] bg-[#1A1D21] border-white/15 cursor-default"
+                    : "flex-[1] bg-[#15181C] border-white/10 hover:border-champagne/40 cursor-pointer"
+                }`}
+              >
+                {/* Collapsed Background Layer (Full-bleed dimmed image + scrim + top number + bottom title) */}
+                <div
+                  aria-hidden={isActive}
+                  className={`absolute inset-0 transition-opacity duration-300 ${
                     isActive
-                      ? "shadow-2xl"
-                      : isSideInteractive
-                        ? "cursor-pointer shadow-lg"
-                        : "pointer-events-none cursor-default shadow-lg"
+                      ? "opacity-0 pointer-events-none delay-0"
+                      : "opacity-100 delay-100"
                   }`}
                 >
-                  {/* Top Half: Full-Width Visual */}
-                  <div className="relative w-full h-[175px] sm:h-[195px] lg:h-[210px] rounded-xl overflow-hidden border border-white/10 bg-theme-dark-deep/50 shrink-0">
-                    {service.imageSrc ? (
-                      <Image
-                        src={service.imageSrc}
-                        alt={service.imageAlt ?? service.title}
-                        fill
-                        sizes="(max-width: 640px) 300px, 440px"
-                        className="object-cover object-center"
-                      />
-                    ) : (
-                      <div className="h-full w-full [&>div]:!aspect-auto [&>div]:h-full [&>div]:p-4">
-                        <ServicePreview slug={service.previewSlug} size="featured" />
-                      </div>
-                    )}
-                  </div>
+                  {service.imageSrc ? (
+                    <Image
+                      src={service.imageSrc}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 18vw, 100vw"
+                      className="object-cover object-center brightness-[0.68] saturate-[0.75] transition-[transform,filter] duration-500 ease-out group-hover:scale-[1.04] group-hover:brightness-[0.82] group-hover:saturate-100"
+                    />
+                  ) : (
+                    <div className="h-full w-full opacity-50">
+                      <ServicePreview slug={service.previewSlug} size="featured" />
+                    </div>
+                  )}
 
-                  {/* Divider + Bottom Half: 2-Column Text Grid */}
-                  <div className="border-t border-white/10 pt-4 px-1 pb-1">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-start">
-                      {/* Left Column: Warm-Gold Number, Title, Description */}
-                      <div>
-                        <span className="inline-block text-[11px] font-medium uppercase tracking-[0.16em] text-champagne">
-                          {service.number}
+                  {/* Rich dark gradient scrim for crisp legibility on bright and dark images */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B0D10]/95 via-[#0B0D10]/45 to-[#0B0D10]/80" />
+
+                  {/* Collapsed Content */}
+                  <div className="relative z-10 flex h-full flex-col justify-between p-3 xl:p-4">
+                    <div className="space-y-1">
+                      <span className="block font-[family-name:var(--font-manrope)] text-[12px] font-semibold tracking-[0.06em] text-white/95 tabular-nums">
+                        {service.number}
+                      </span>
+                      <span className="block text-[10px] font-medium uppercase tracking-[0.1em] text-white/55 truncate">
+                        {categoryLabel.split(" ")[0]}
+                      </span>
+                    </div>
+
+                    <h3 className="font-[family-name:var(--font-manrope)] text-[11.5px] xl:text-[13.5px] font-semibold tracking-[-0.02em] leading-[1.18] text-white/95">
+                      {service.title}
+                    </h3>
+                  </div>
+                </div>
+
+                {/* Expanded Active Card Layer */}
+                <div
+                  aria-hidden={!isActive}
+                  className={`relative z-10 flex h-full w-full flex-col justify-between p-4 xl:p-5 transition-opacity ${
+                    isActive
+                      ? "opacity-100 duration-300 delay-150"
+                      : "opacity-0 duration-150 pointer-events-none"
+                  }`}
+                >
+                  <div className="flex h-full min-w-[360px] xl:min-w-[490px] flex-col gap-3.5 xl:gap-4">
+                    {/* Top Meta + Header Row */}
+                    <div className="shrink-0 space-y-1.5">
+                      <div className="flex items-center justify-between gap-4 text-[11px] xl:text-[12px] tracking-[0.02em]">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="font-semibold text-champagne tabular-nums">
+                            {service.number}
+                          </span>
+                          <span className="text-white/30" aria-hidden="true">
+                            •
+                          </span>
+                          <span className="text-white/60 truncate">
+                            {categoryLabel}
+                          </span>
+                        </div>
+                        <span className="text-white/45 tabular-nums shrink-0">
+                          {service.number} / {totalLabel}
                         </span>
-                        <h3 className="mt-1.5 font-[family-name:var(--font-manrope)] text-[20px] sm:text-[22px] font-bold tracking-[-0.025em] leading-[1.15] text-theme-on-dark">
+                      </div>
+
+                      <div className="flex items-center justify-between gap-4">
+                        <h3 className="font-[family-name:var(--font-manrope)] text-[22px] xl:text-[26px] font-semibold tracking-[-0.03em] leading-[1.12] text-white truncate">
                           {service.title}
                         </h3>
-                        <p className="mt-2 text-[13px] font-normal leading-[1.52] text-theme-on-dark/74">
-                          {service.description}
-                        </p>
-                      </div>
 
-                      {/* Right Column: 3 Bullet Deliverables + Explore Link */}
-                      <div>
-                        <ul className="space-y-1.5 sm:space-y-2">
-                          {service.deliverables.map((item) => (
-                            <li
-                              key={item}
-                              className="flex items-start gap-2 text-[12px] sm:text-[12.5px] leading-[1.42] text-theme-on-dark/72"
-                            >
-                              <span
-                                aria-hidden="true"
-                                className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-champagne"
-                              />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-
-                        <div className="mt-4">
-                          <Link
-                            href={service.href}
-                            tabIndex={isActive ? 0 : -1}
-                            onClick={(e) => {
-                              if (!isActive) {
-                                e.preventDefault();
-                              }
-                            }}
-                            className="group/link inline-flex items-center gap-1.5 text-[13px] font-medium text-champagne hover:text-theme-on-dark transition-colors duration-200"
-                          >
-                            <span>Explore</span>
-                            <span
-                              aria-hidden="true"
-                              className="inline-block transition-transform duration-200 group-hover/link:translate-x-1"
-                            >
-                              →
-                            </span>
-                          </Link>
-                        </div>
+                        <Link
+                          href={service.href}
+                          tabIndex={isActive ? 0 : -1}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (!isActive) e.preventDefault();
+                          }}
+                          className="group/cta inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-medium text-white bg-white/[0.06] border border-white/12 hover:bg-champagne hover:text-[#111316] hover:border-champagne transition-colors duration-200 whitespace-nowrap"
+                        >
+                          <span>Explore service</span>
+                          <ArrowUpRight
+                            className="h-3.5 w-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
+                            aria-hidden="true"
+                          />
+                        </Link>
                       </div>
                     </div>
-                  </div>
-                </motion.article>
-              );
-            })}
-          </div>
 
-          {/* Right Arrow Control */}
-          <button
-            type="button"
-            onClick={goNext}
-            disabled={isAtEnd}
-            aria-label="Next capability"
-            className={`hidden sm:inline-flex items-center justify-center absolute right-0 lg:right-2 z-30 h-11 w-11 rounded-full border border-theme-ink/20 bg-theme-light/90 text-theme-ink transition-colors duration-200 ${
-              isAtEnd
-                ? "opacity-30 cursor-not-allowed pointer-events-none"
-                : "hover:bg-theme-dark hover:text-theme-on-dark hover:border-theme-dark cursor-pointer"
-            }`}
-          >
-            <span aria-hidden="true" className="text-lg leading-none">
-              →
-            </span>
-          </button>
+                    {/* Dominant Rounded Media Frame */}
+                    <div className="relative flex-1 min-h-0 w-full overflow-hidden rounded-[14px] border border-white/10 bg-[#0D0F12]">
+                      {service.imageSrc ? (
+                        <Image
+                          src={service.imageSrc}
+                          alt={service.imageAlt ?? service.title}
+                          fill
+                          sizes="(min-width: 1280px) 660px, (min-width: 1024px) 520px, 100vw"
+                          priority={index === 0}
+                          className="object-cover object-center"
+                        />
+                      ) : (
+                        <div className="h-full w-full [&>div]:!aspect-auto [&>div]:h-full [&>div]:p-4">
+                          <ServicePreview slug={service.previewSlug} size="featured" />
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Compact Bottom Description */}
+                    <div className="shrink-0 flex items-center justify-between gap-4 border-t border-white/[0.08] pt-3">
+                      <p className="text-[13px] xl:text-[13.5px] leading-[1.45] text-white/72 line-clamp-2">
+                        {service.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
-        {/* Pagination Dots + Mobile Arrows */}
-        <div className="mt-8 flex items-center justify-center gap-4">
-          <button
-            type="button"
-            onClick={goPrev}
-            disabled={isAtStart}
-            aria-label="Previous capability"
-            className={`sm:hidden inline-flex items-center justify-center h-9 w-9 rounded-full border border-theme-ink/20 bg-theme-light text-theme-ink transition-colors ${
-              isAtStart
-                ? "opacity-30 cursor-not-allowed pointer-events-none"
-                : "hover:bg-theme-dark hover:text-theme-on-dark cursor-pointer"
-            }`}
-          >
-            <span aria-hidden="true" className="text-base leading-none">
-              ←
-            </span>
-          </button>
+        {/* Responsive Vertical Accordion Dock (Mobile & Tablet < lg) */}
+        <div
+          role="region"
+          aria-label="Our capabilities showcase"
+          onKeyDown={handleKeyDown}
+          className="flex lg:hidden flex-col gap-2.5 w-full rounded-[22px] sm:rounded-[26px] bg-[#111316] p-2.5 sm:p-3 border border-white/10 shadow-[0_28px_70px_-28px_rgba(12,14,18,0.5)]"
+        >
+          {services.map((service, index) => {
+            const isActive = index === activeIndex;
+            const categoryLabel = service.category ?? "Capability";
 
-          <div
-            className="flex items-center justify-center gap-2.5"
-            role="tablist"
-            aria-label="Select capability"
-          >
-            {services.map((service, index) => {
-              const active = index === activeIndex;
-              return (
-                <button
-                  key={service.number}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  aria-label={`${service.number} — ${service.title}`}
-                  onClick={() => setActiveIndex(index)}
-                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                    active
-                      ? "w-6 bg-theme-ink"
-                      : "w-2 bg-theme-ink/25 hover:bg-theme-ink/50"
-                  }`}
-                />
-              );
-            })}
-          </div>
+            return (
+              <article
+                key={service.number}
+                tabIndex={0}
+                aria-expanded={isActive}
+                onClick={() => setActiveIndex(index)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveIndex(index);
+                  }
+                }}
+                className={`relative overflow-hidden rounded-[16px] sm:rounded-[18px] border transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne ${
+                  isActive
+                    ? "bg-[#1A1D21] border-white/15"
+                    : "bg-[#15181C] border-white/10 cursor-pointer"
+                }`}
+              >
+                {isActive ? (
+                  <div className="flex flex-col gap-3.5 p-4 sm:p-5">
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-3 text-[11px]">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="font-semibold text-champagne tabular-nums">
+                            {service.number}
+                          </span>
+                          <span className="text-white/30" aria-hidden="true">
+                            •
+                          </span>
+                          <span className="text-white/60 truncate">
+                            {categoryLabel}
+                          </span>
+                        </div>
+                        <span className="text-white/45 tabular-nums shrink-0">
+                          {service.number} / {totalLabel}
+                        </span>
+                      </div>
 
-          <button
-            type="button"
-            onClick={goNext}
-            disabled={isAtEnd}
-            aria-label="Next capability"
-            className={`sm:hidden inline-flex items-center justify-center h-9 w-9 rounded-full border border-theme-ink/20 bg-theme-light text-theme-ink transition-colors ${
-              isAtEnd
-                ? "opacity-30 cursor-not-allowed pointer-events-none"
-                : "hover:bg-theme-dark hover:text-theme-on-dark cursor-pointer"
-            }`}
-          >
-            <span aria-hidden="true" className="text-base leading-none">
-              →
-            </span>
-          </button>
+                      <div className="flex items-center justify-between gap-3 flex-wrap">
+                        <h3 className="font-[family-name:var(--font-manrope)] text-[20px] sm:text-[23px] font-semibold tracking-[-0.025em] leading-[1.14] text-white">
+                          {service.title}
+                        </h3>
+                        <Link
+                          href={service.href}
+                          onClick={(e) => e.stopPropagation()}
+                          className="group/cta inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-medium text-white bg-white/[0.06] border border-white/12 hover:bg-champagne hover:text-[#111316] hover:border-champagne transition-colors duration-200"
+                        >
+                          <span>Explore</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Link>
+                      </div>
+                    </div>
+
+                    <div className="relative w-full aspect-[16/9] overflow-hidden rounded-[12px] border border-white/10 bg-[#0D0F12]">
+                      {service.imageSrc ? (
+                        <Image
+                          src={service.imageSrc}
+                          alt={service.imageAlt ?? service.title}
+                          fill
+                          sizes="(max-width: 1024px) 92vw, 660px"
+                          className="object-cover object-center"
+                        />
+                      ) : (
+                        <div className="h-full w-full [&>div]:!aspect-auto [&>div]:h-full [&>div]:p-4">
+                          <ServicePreview slug={service.previewSlug} size="featured" />
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="border-t border-white/[0.08] pt-3 space-y-2.5">
+                      <p className="text-[13px] leading-[1.5] text-white/74">
+                        {service.description}
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="relative flex items-center justify-between gap-4 px-4 py-4 sm:px-5 sm:py-4.5 min-h-[68px]">
+                    {service.imageSrc && (
+                      <Image
+                        src={service.imageSrc}
+                        alt=""
+                        fill
+                        sizes="95vw"
+                        className="object-cover object-center brightness-[0.5] saturate-[0.7]"
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#0B0D10]/95 via-[#0B0D10]/78 to-[#0B0D10]/55" />
+
+                    <div className="relative z-10 flex items-center gap-3.5 min-w-0">
+                      <span className="font-[family-name:var(--font-manrope)] text-[12px] font-semibold tracking-[0.06em] text-champagne tabular-nums shrink-0">
+                        {service.number}
+                      </span>
+                      <div className="min-w-0">
+                        <h3 className="font-[family-name:var(--font-manrope)] text-[16px] sm:text-[17px] font-semibold tracking-[-0.02em] leading-[1.2] text-white truncate">
+                          {service.title}
+                        </h3>
+                        <span className="block text-[11px] text-white/55 truncate">
+                          {categoryLabel}
+                        </span>
+                      </div>
+                    </div>
+
+                    <span
+                      aria-hidden="true"
+                      className="relative z-10 text-white/55 text-[18px] leading-none shrink-0"
+                    >
+                      +
+                    </span>
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

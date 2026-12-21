@@ -22,6 +22,7 @@ import {
 const HOMEPAGE_SERVICES = [
   {
     number: "01",
+    category: "Search & AI",
     title: "SEO, AEO & GEO",
     description:
       "Rank on Google, and show up when your customers ask ChatGPT, Gemini or Perplexity who to hire.",
@@ -37,6 +38,7 @@ const HOMEPAGE_SERVICES = [
   },
   {
     number: "02",
+    category: "Paid Acquisition",
     title: "Performance Marketing",
     description:
       "Meta and Google ads that bring buyers, not just clicks. We track every dollar to a lead or a sale.",
@@ -52,6 +54,7 @@ const HOMEPAGE_SERVICES = [
   },
   {
     number: "03",
+    category: "Web Engineering",
     title: "Website Development",
     description:
       "Fast, mobile-first websites built to turn visitors into calls and orders.",
@@ -67,6 +70,7 @@ const HOMEPAGE_SERVICES = [
   },
   {
     number: "04",
+    category: "Custom Software",
     title: "Software Development",
     description:
       "Custom tools, dashboards and apps, built by our in-house developers.",
@@ -82,6 +86,7 @@ const HOMEPAGE_SERVICES = [
   },
   {
     number: "05",
+    category: "Automation",
     title: "Workflow Automation",
     description:
       "We connect your CRM, email, WhatsApp and spreadsheets with n8n so the busywork runs on its own.",
@@ -97,6 +102,7 @@ const HOMEPAGE_SERVICES = [
   },
   {
     number: "06",
+    category: "Media & Film",
     title: "Media Planning & Films",
     description:
       "TV spots, brand films and media buys planned around your budget, not ours.",
