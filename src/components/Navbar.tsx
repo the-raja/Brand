@@ -38,7 +38,7 @@ export function Navbar() {
     for (const section of sections) {
       const rect = section.getBoundingClientRect();
       if (rect.top <= probeY && rect.bottom > probeY) {
-        const nextTheme = section.dataset.theme === "navy" ? "navy" : "navy";
+        const nextTheme = section.dataset.theme === "navy" ? "navy" : "white";
         setTheme(nextTheme);
         return;
       }
@@ -49,6 +49,9 @@ export function Navbar() {
   useEffect(() => {
     setTheme(getInitialThemeForPath(pathname));
     setMobileOpen(false);
+    if (!window.location.hash) {
+      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    }
     // Run after route DOM updates
     const raf = requestAnimationFrame(() => detectSectionTheme());
     return () => cancelAnimationFrame(raf);
@@ -80,10 +83,14 @@ export function Navbar() {
   const isNavy = effectiveTheme === "navy";
 
   const headerBg = isNavy
-    ? mobileOpen || scrolled
+    ? mobileOpen
       ? "bg-theme-dark text-theme-on-dark"
-      : "bg-transparent text-theme-on-dark"
-    : "bg-theme-light text-theme-ink";
+      : scrolled
+        ? "bg-theme-dark/95 backdrop-blur-md text-theme-on-dark"
+        : "bg-transparent text-theme-on-dark"
+    : scrolled
+      ? "bg-theme-light/95 backdrop-blur-md text-theme-ink"
+      : "bg-theme-light/90 backdrop-blur-sm text-theme-ink";
 
   const borderClass = isNavy
     ? scrolled
@@ -135,9 +142,9 @@ export function Navbar() {
 
             <Link
               href="/contact"
-              className={`inline-flex items-center justify-center px-5 py-2.5 text-[14px] font-semibold tracking-[-0.01em] rounded-[2px] transition-colors duration-200 ${
+              className={`inline-flex items-center justify-center px-5 py-2.5 text-[14px] font-semibold tracking-[-0.01em] rounded-[4px] transition-colors duration-200 ${
                 isNavy
-                  ? "bg-theme-on-dark text-theme-dark hover:bg-theme-on-dark/90"
+                  ? "bg-champagne text-theme-dark hover:bg-[var(--color-champagne-deep)]"
                   : "bg-theme-dark text-theme-on-dark hover:bg-theme-dark-accent"
               }`}
             >
@@ -152,7 +159,7 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className={`lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-[2px] transition-colors duration-200 ${
+            className={`lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-[4px] transition-colors duration-200 ${
               isNavy
                 ? "text-theme-on-dark hover:bg-theme-on-dark/10"
                 : "text-theme-ink hover:bg-theme-ink/5"
@@ -167,7 +174,7 @@ export function Navbar() {
       {mobileOpen ? (
         <div
           id="mobile-navigation-drawer"
-          className="lg:hidden fixed inset-x-0 top-[76px] bottom-0 bg-theme-dark text-theme-on-dark border-t border-theme-on-dark/15 overflow-y-auto"
+          className="lg:hidden fixed inset-x-0 top-[65px] md:top-[75px] bottom-0 bg-theme-dark text-theme-on-dark border-t border-theme-on-dark/15 overflow-y-auto"
         >
           <Container className="py-10 flex flex-col justify-between min-h-full">
             <ul className="divide-y divide-theme-on-dark/15 border-b border-theme-on-dark/15">
@@ -198,7 +205,7 @@ export function Navbar() {
               <Link
                 href="/contact"
                 onClick={() => setMobileOpen(false)}
-                className="flex w-full items-center justify-center bg-theme-on-dark text-theme-dark px-6 py-4 text-[16px] font-semibold rounded-[2px] hover:bg-theme-on-dark/90 transition-colors duration-200"
+                className="flex w-full items-center justify-center bg-champagne text-theme-dark px-6 py-4 text-[16px] font-semibold rounded-[4px] hover:bg-[var(--color-champagne-deep)] transition-colors duration-200"
               >
                 Let&apos;s Talk
               </Link>

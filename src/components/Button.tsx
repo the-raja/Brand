@@ -37,13 +37,13 @@ export function ButtonLink({
   }
 
   const primaryColors = isNavy
-    ? "bg-theme-on-dark text-theme-dark hover:bg-theme-on-dark/90"
+    ? "bg-champagne text-theme-dark hover:bg-[var(--color-champagne-deep)]"
     : "bg-theme-dark text-theme-on-dark hover:bg-theme-dark-accent";
 
   return (
     <Link
       href={href}
-      className={`inline-flex items-center justify-center gap-2.5 px-7 py-4 text-[15px] font-semibold tracking-[-0.01em] rounded-[2px] transition-colors duration-200 ${primaryColors} ${className}`}
+      className={`inline-flex items-center justify-center gap-2.5 px-7 py-4 text-[15px] font-semibold tracking-[-0.01em] rounded-[4px] transition-colors duration-200 ${primaryColors} ${className}`}
     >
       {children}
     </Link>

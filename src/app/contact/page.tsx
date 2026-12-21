@@ -64,13 +64,13 @@ export default function ContactPage() {
 
               <div className="pt-8 border-t border-theme-ink/15 space-y-3">
                 <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-theme-ink/55">
-                  DIRECT DETAILS (PLACEHOLDERS)
+                  AVAILABILITY
                 </p>
                 <p className="text-[15px] text-theme-ink/80">
-                  Email: {SITE_CONFIG.contactEmailPlaceholder}
+                  Response time: within one business day
                 </p>
-                <p className="text-[15px] text-theme-ink/80">
-                  {SITE_CONFIG.linkedInPlaceholder}
+                <p className="text-[15px] text-theme-ink/75">
+                  {SITE_CONFIG.linkedInText}
                 </p>
                 <p className="text-[14px] text-theme-ink/60 pt-2">
                   {SITE_CONFIG.locationSummary}

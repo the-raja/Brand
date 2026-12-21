@@ -19,12 +19,11 @@ const SHORT_SUBTITLES: Record<string, string> = {
 };
 
 function getBentoClasses(index: number): string {
-  // Row 1: Card 1 (7) + Card 4 (5)
-  // Row 2: Card 2 (5) + Card 3 (7)
-  if (index === 0) return "lg:col-span-7 lg:order-1";
-  if (index === 3) return "lg:col-span-5 lg:order-2";
-  if (index === 1) return "lg:col-span-5 lg:order-3";
-  if (index === 2) return "lg:col-span-7 lg:order-4";
+  // Sequential reading order: Row 1 (01, 02) / Row 2 (03, 04)
+  if (index === 0) return "lg:col-span-7";
+  if (index === 1) return "lg:col-span-5";
+  if (index === 2) return "lg:col-span-5";
+  if (index === 3) return "lg:col-span-7";
   return "lg:col-span-6";
 }
 
@@ -42,7 +41,7 @@ export function ProjectShowcase({
             <article
               key={project.id}
               id={project.id}
-              className={`scroll-mt-28 group h-full flex flex-col rounded-2xl bg-theme-dark text-theme-on-dark border border-theme-on-dark/12 p-5 sm:p-6 ${bentoClasses}`}
+              className={`scroll-mt-28 group h-full flex flex-col rounded-[12px] bg-theme-dark text-theme-on-dark border border-theme-on-dark/12 p-5 sm:p-6 ${bentoClasses}`}
             >
               <div className="rounded-xl overflow-hidden mb-5">
                 <ConceptMockup project={project} />
@@ -89,48 +88,40 @@ export function ProjectShowcase({
             key={project.id}
             id={project.id}
             href={`/work#${project.id}`}
-            className={`scroll-mt-28 group relative block overflow-hidden rounded-2xl h-[380px] lg:h-[420px] cursor-pointer bg-theme-dark border border-theme-on-dark/12 ${bentoClasses}`}
+            className={`scroll-mt-28 group flex flex-col overflow-hidden rounded-[12px] cursor-pointer bg-theme-dark border border-theme-on-dark/12 transition-colors duration-200 hover:border-champagne/45 ${bentoClasses}`}
           >
-            {/* Full-Bleed Top-Anchored Visual Background */}
-            <div className="absolute inset-0 w-full h-full transition-transform duration-500 ease-out group-hover:scale-105 [&>div]:!aspect-auto [&>div]:!h-full [&>div]:!w-full [&>div]:!rounded-none [&>div]:!border-0 [&>div]:pt-4 [&_img]:object-top">
-              <ConceptMockup project={project} />
+            {/* Clean Unobstructed Visual Mockup Frame (zero scrim smear) */}
+            <div className="relative h-[240px] sm:h-[268px] w-full overflow-hidden border-b border-white/10 bg-[#14161A] shrink-0">
+              <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03] [&>div]:!aspect-auto [&>div]:!h-full [&>div]:!w-full [&>div]:!rounded-none [&>div]:!border-0">
+                <ConceptMockup project={project} />
+              </div>
             </div>
 
-            {/* Tight Bottom-Anchored Gradient Scrim (Top Half Untinted) */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-[1]"
-              style={{
-                background:
-                  "linear-gradient(0deg, color-mix(in srgb, var(--color-theme-dark) 98%, transparent) 0%, color-mix(in srgb, var(--color-theme-dark) 82%, transparent) 24%, color-mix(in srgb, var(--color-theme-dark) 36%, transparent) 40%, transparent 52%)",
-              }}
-            />
-
-            {/* Compact Bottom-Left Text Overlay */}
-            <div className="relative z-10 h-full flex flex-col justify-end p-6">
-              <div className="max-w-md">
-                <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-theme-on-dark/70">
-                  {project.number}
+            {/* Crisp Editorial Metadata Footer */}
+            <div className="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-champagne tabular-nums">
+                  {project.number} · {project.category}
                 </span>
 
-                <h3 className="mt-1 font-[family-name:var(--font-manrope)] text-xl lg:text-2xl font-semibold tracking-[-0.025em] leading-tight text-theme-on-dark">
+                <h3 className="mt-2 font-[family-name:var(--font-manrope)] text-xl lg:text-[22px] font-semibold tracking-[-0.025em] leading-tight text-theme-on-dark">
                   {project.title}
                 </h3>
 
-                <p className="mt-1.5 text-sm leading-snug text-theme-on-dark/80">
+                <p className="mt-2 text-sm leading-relaxed text-theme-on-dark/75 max-w-[480px]">
                   {shortSubtitle}
                 </p>
-
-                <span className="mt-3.5 inline-flex items-center gap-1.5 text-xs font-medium text-champagne transition-colors duration-200 group-hover:text-theme-on-dark">
-                  <span>View concept architecture</span>
-                  <span
-                    aria-hidden="true"
-                    className="inline-block transition-transform duration-200 group-hover:translate-x-1"
-                  >
-                    →
-                  </span>
-                </span>
               </div>
+
+              <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-champagne transition-colors duration-200 group-hover:text-theme-on-dark">
+                <span>View concept architecture</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+                >
+                  →
+                </span>
+              </span>
             </div>
           </Link>
         );

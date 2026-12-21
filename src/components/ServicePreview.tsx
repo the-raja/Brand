@@ -63,6 +63,95 @@ export function ServicePreview({
 }: ServicePreviewProps) {
   const isFeatured = size === "featured";
 
+  if (slug === "ecommerce") {
+    return (
+      <PreviewFrame label="Commerce Engine" theme="navy" size={size}>
+        <div className="my-auto grid grid-cols-12 gap-2 py-1 items-stretch">
+          <div className="col-span-7 border border-theme-on-dark/15 p-2 flex flex-col justify-between gap-2">
+            <div className={`w-full bg-theme-on-dark/12 ${isFeatured ? "h-12" : "h-6"} flex items-center justify-center`}>
+              <span className={`${isFeatured ? "text-[9px]" : "text-[6px]"} uppercase tracking-[0.12em] text-theme-on-dark/55`}>
+                Product Detail
+              </span>
+            </div>
+            <div className="space-y-1">
+              <div className="h-1.5 w-[80%] bg-theme-on-dark/75" />
+              <div className="h-1 w-[55%] bg-champagne/80" />
+            </div>
+          </div>
+          <div className="col-span-5 flex flex-col justify-between gap-1.5">
+            {[
+              { label: "Checkout", state: "Fast" },
+              { label: "Inventory", state: "Synced" },
+              { label: "Retention", state: "Active" },
+            ].map((row) => (
+              <div
+                key={row.label}
+                className={`border border-theme-on-dark/15 flex items-center justify-between ${
+                  isFeatured ? "px-2.5 py-1.5 text-[10px]" : "px-1.5 py-1 text-[7px]"
+                }`}
+              >
+                <span className="text-theme-on-dark/80 truncate pr-1">{row.label}</span>
+                <span className="text-champagne shrink-0">{row.state}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div
+          className={`border-t border-theme-on-dark/15 flex items-center justify-between text-theme-on-dark/50 ${
+            isFeatured ? "pt-2.5 text-[10px]" : "pt-1.5 text-[7px]"
+          }`}
+        >
+          <span>Storefront → ERP → Lifecycle</span>
+          <span>D2C Stack</span>
+        </div>
+      </PreviewFrame>
+    );
+  }
+
+  if (slug === "events-hospitality") {
+    return (
+      <PreviewFrame label="Direct Booking Flow" theme="light" size={size}>
+        <div className="my-auto grid grid-cols-3 gap-1.5 py-1 items-stretch">
+          {[
+            { num: "01", label: "Venue", active: false },
+            { num: "02", label: "Dates", active: true },
+            { num: "03", label: "Confirm", active: false },
+          ].map((step) => (
+            <div
+              key={step.num}
+              className={`border rounded-[2px] flex flex-col justify-between ${
+                isFeatured ? "p-3 min-h-[76px]" : "p-1.5 min-h-[42px]"
+              } ${
+                step.active
+                  ? "bg-theme-dark border-theme-dark text-theme-on-dark"
+                  : "bg-theme-light border-theme-ink/18 text-theme-ink"
+              }`}
+            >
+              <span
+                className={`${isFeatured ? "text-[9px]" : "text-[6px]"} tracking-[0.1em] ${
+                  step.active ? "text-champagne" : "text-theme-ink/45"
+                }`}
+              >
+                {step.num}
+              </span>
+              <span className={`font-semibold ${isFeatured ? "text-[12px]" : "text-[8px]"}`}>
+                {step.label}
+              </span>
+            </div>
+          ))}
+        </div>
+        <div
+          className={`border-t border-theme-ink/12 flex items-center justify-between text-theme-ink/55 ${
+            isFeatured ? "pt-2.5 text-[10px]" : "pt-1.5 text-[7px]"
+          }`}
+        >
+          <span>Direct Reservation · Concierge</span>
+          <span>Zero OTA Fee</span>
+        </div>
+      </PreviewFrame>
+    );
+  }
+
   if (slug === "growth-marketing") {
     return (
       <PreviewFrame label="Search & Demand" theme="navy" size={size}>

@@ -35,7 +35,7 @@ export function FinalCta({
             </div>
 
             <div className="lg:col-span-4 max-w-[420px] lg:pb-1">
-              <p className="text-[clamp(0.95rem,1.15vw,1.12rem)] font-normal leading-[1.68] text-theme-on-dark/75">
+              <p className="text-[clamp(0.95rem,1.15vw,1.12rem)] font-normal leading-[1.68] text-theme-on-dark/75 text-balance">
                 {description}
               </p>
               <div className="mt-8">

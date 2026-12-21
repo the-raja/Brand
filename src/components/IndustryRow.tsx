@@ -34,7 +34,7 @@ export function IndustryRow({
   return (
     <Link
       href={`/solutions/${solution.slug}`}
-      className={`group relative flex flex-col justify-end overflow-hidden rounded-[6px] bg-theme-dark-deep ${spanClasses}`}
+      className={`group relative flex flex-col justify-end overflow-hidden rounded-[10px] bg-theme-dark-deep ${spanClasses}`}
     >
       <Image
         src={solution.imageSrc}
@@ -45,21 +45,21 @@ export function IndustryRow({
             ? "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 50vw"
             : "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
         }
-        className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+        className="object-cover object-center saturate-[0.7] contrast-[1.05] brightness-[0.88] transition-transform duration-500 ease-out group-hover:scale-[1.04] group-hover:saturate-[0.85]"
       />
 
-      {/* Bottom dark gradient overlay for legible white typography */}
+      {/* Stronger bottom dark gradient overlay for crisp legibility on bright photos */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, transparent 20%, color-mix(in srgb, var(--color-theme-dark) 50%, transparent) 58%, color-mix(in srgb, var(--color-theme-dark) 92%, transparent) 100%)",
+            "linear-gradient(180deg, rgba(16,18,21,0.12) 0%, rgba(16,18,21,0.38) 42%, rgba(16,18,21,0.82) 68%, rgba(16,18,21,0.96) 100%)",
         }}
       />
 
-      <div className="relative z-10 p-6 md:p-7">
-        <span className="block text-[11px] font-medium tracking-[0.14em] text-champagne">
+      <div className="relative z-10 p-6 md:p-7 flex flex-col justify-start min-h-[156px]">
+        <span className="block text-[11px] font-semibold tracking-[0.14em] text-champagne tabular-nums">
           {solution.number}
         </span>
 
@@ -73,11 +73,11 @@ export function IndustryRow({
           {solution.title}
         </h3>
 
-        <p className="mt-1.5 max-w-[420px] text-[14px] font-normal leading-[1.55] text-theme-on-dark/80">
+        <p className="mt-1.5 max-w-[420px] text-[14px] font-normal leading-[1.52] text-theme-on-dark/82 line-clamp-2">
           {solution.shortDescription}
         </p>
 
-        <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-champagne transition-colors duration-200 group-hover:text-theme-on-dark">
+        <span className="mt-auto pt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-champagne transition-colors duration-200 group-hover:text-theme-on-dark">
           <span>Explore</span>
           <span
             aria-hidden="true"

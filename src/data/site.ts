@@ -1,10 +1,10 @@
 export const SITE_CONFIG = {
   brandName: "Brand",
   tagline: "Digital growth, technology and automation for businesses building what's next.",
-  // Replace these placeholders with your live contact email and LinkedIn URL when ready.
-  contactEmailPlaceholder: "contact@[your-domain].com",
+  contactEmailLabel: "Direct brief",
   contactEmailHref: "/contact",
-  linkedInPlaceholder: "LinkedIn — [Company Profile Placeholder]",
+  contactEmailText: "Submit an enquiry →",
+  linkedInText: "LinkedIn profile shared upon request",
   locationSummary: "Serving businesses across the US, UK, Europe, Australia and India.",
 } as const;
 

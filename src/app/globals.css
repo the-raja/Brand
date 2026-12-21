@@ -11,8 +11,8 @@
   --color-champagne: #C5A77D;
   --color-champagne-soft: #DFCCAD;
 
-  --color-ivory: #e2e2d7;
-  --color-ivory-dark: #e2e2d7;
+  --color-ivory: #F4F1EA;
+  --color-ivory-dark: #ECE7DC;
   --color-ink: #171717;
   --color-pure-white: #FFFFFF;
 
@@ -23,7 +23,7 @@
 
   --color-theme-light: var(--color-ivory);
   --color-theme-light-muted: var(--color-ivory-dark);
-  --color-theme-border: #D8D0C3;
+  --color-theme-border: #DBD4C6;
 
   --color-theme-ink: var(--color-ink);
   --color-theme-on-dark: var(--color-pure-white);
@@ -130,7 +130,7 @@
 
 .hero-split__content {
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
 @media (min-width: 768px) {
@@ -146,6 +146,21 @@
 
   .hero-split__media::after {
     display: none;
+  }
+
+  .hero-split::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 150px;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-theme-dark) 78%, transparent) 0%,
+      color-mix(in srgb, var(--color-theme-dark) 36%, transparent) 55%,
+      transparent 100%
+    );
   }
 
   .hero-split::after {
@@ -169,6 +184,21 @@
 }
 
 @media (min-width: 1024px) {
+  .hero-split::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 150px;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-theme-dark) 78%, transparent) 0%,
+      color-mix(in srgb, var(--color-theme-dark) 36%, transparent) 55%,
+      transparent 100%
+    );
+  }
+
   .hero-split::after {
     background: linear-gradient(
       90deg,
@@ -194,8 +224,8 @@
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-champagne);
-  outline-offset: 3px;
+  outline: 1.5px solid var(--color-champagne);
+  outline-offset: 2px;
 }
 
 @keyframes marquee-scroll {
@@ -208,19 +238,21 @@
 }
 
 .marquee-viewport {
+  width: 100%;
+  max-width: 100%;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
-    #000 6%,
-    #000 94%,
+    #000 8%,
+    #000 92%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     transparent 0%,
-    #000 6%,
-    #000 94%,
+    #000 8%,
+    #000 92%,
     transparent 100%
   );
 }

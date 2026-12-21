@@ -42,7 +42,7 @@ export default function ServicesPage() {
             theme="white"
             displayScale="editorial"
             label="CORE DISCIPLINES"
-            headline="Six ways we help businesses grow and operate."
+            headline="Eight ways we help businesses grow and operate."
           />
 
           <div className="mt-14 border-t border-theme-ink/15">

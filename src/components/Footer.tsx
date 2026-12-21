@@ -25,17 +25,17 @@ export function Footer() {
             </p>
 
             <div className="mt-7 space-y-2.5 text-[14px]">
-              <p className="text-theme-on-dark/60">
-                Email placeholder:{" "}
+              <p className="text-theme-on-dark/65">
+                {SITE_CONFIG.contactEmailLabel}:{" "}
                 <Link
                   href={SITE_CONFIG.contactEmailHref}
-                  className="text-theme-on-dark underline underline-offset-4 decoration-theme-on-dark/30 hover:decoration-theme-on-dark transition-colors duration-200"
+                  className="text-champagne underline underline-offset-4 decoration-champagne/40 hover:text-theme-on-dark hover:decoration-theme-on-dark transition-colors duration-200"
                 >
-                  {SITE_CONFIG.contactEmailPlaceholder}
+                  {SITE_CONFIG.contactEmailText}
                 </Link>
               </p>
-              <p className="text-theme-on-dark/60">
-                {SITE_CONFIG.linkedInPlaceholder}
+              <p className="text-theme-on-dark/55">
+                {SITE_CONFIG.locationSummary}
               </p>
             </div>
           </div>

@@ -40,7 +40,7 @@ export function WhyWorkWithUs({ elevateCards = false }: WhyWorkWithUsProps) {
                   }
                 : undefined
             }
-            className={`${styles.editorialCard} group w-full rounded-[6px] bg-theme-dark text-theme-on-dark border border-theme-on-dark/10 hover:border-champagne/35 p-7 sm:p-8 flex flex-col justify-between min-h-[450px] lg:min-h-[500px] overflow-hidden transition-transform duration-300 hover:-translate-y-1.5`}
+            className={`${styles.editorialCard} group w-full rounded-[10px] bg-theme-dark text-theme-on-dark border border-theme-on-dark/10 hover:border-champagne/35 p-7 sm:p-8 flex flex-col justify-between min-h-[450px] lg:min-h-[490px] overflow-hidden transition-transform duration-300 hover:-translate-y-1.5`}
           >
             {/* Top Subtle Header */}
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] font-medium uppercase tracking-[0.14em]">
@@ -54,7 +54,7 @@ export function WhyWorkWithUs({ elevateCards = false }: WhyWorkWithUsProps) {
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
                 role="img"
-                aria-label="Global client horizons connected to our Jaipur execution team"
+                aria-label="Global client horizons connected to our execution team"
                 className="w-full h-auto"
               >
                 {/* Sweeping horizon arcs */}
@@ -167,7 +167,7 @@ export function WhyWorkWithUs({ elevateCards = false }: WhyWorkWithUsProps) {
                   }
                 : undefined
             }
-            className={`${styles.editorialCard} group w-full rounded-[6px] bg-theme-dark text-theme-on-dark border border-theme-on-dark/10 hover:border-champagne/35 p-7 sm:p-8 flex flex-col justify-between min-h-[450px] lg:min-h-[500px] overflow-hidden transition-transform duration-300 hover:-translate-y-1.5`}
+            className={`${styles.editorialCard} group w-full rounded-[10px] bg-theme-dark text-theme-on-dark border border-theme-on-dark/10 hover:border-champagne/35 p-7 sm:p-8 flex flex-col justify-between min-h-[450px] lg:min-h-[490px] overflow-hidden transition-transform duration-300 hover:-translate-y-1.5`}
           >
             {/* Top Copy */}
             <div>
@@ -205,8 +205,8 @@ export function WhyWorkWithUs({ elevateCards = false }: WhyWorkWithUsProps) {
                     strokeWidth="1.25"
                   />
                   <text
-                    x="104"
-                    y="77"
+                    x="108"
+                    y="78"
                     textAnchor="middle"
                     fill="var(--color-theme-on-dark)"
                     fillOpacity="0.82"
@@ -231,8 +231,8 @@ export function WhyWorkWithUs({ elevateCards = false }: WhyWorkWithUsProps) {
                     strokeWidth="1.25"
                   />
                   <text
-                    x="236"
-                    y="77"
+                    x="232"
+                    y="78"
                     textAnchor="middle"
                     fill="var(--color-theme-on-dark)"
                     fontSize="11"
@@ -274,7 +274,7 @@ export function WhyWorkWithUs({ elevateCards = false }: WhyWorkWithUsProps) {
                   }
                 : undefined
             }
-            className={`${styles.editorialCard} group w-full rounded-[6px] bg-theme-dark text-theme-on-dark border border-theme-on-dark/10 hover:border-champagne/35 p-7 sm:p-8 flex flex-col justify-between min-h-[450px] lg:min-h-[500px] overflow-hidden transition-transform duration-300 hover:-translate-y-1.5`}
+            className={`${styles.editorialCard} group w-full rounded-[10px] bg-theme-dark text-theme-on-dark border border-theme-on-dark/10 hover:border-champagne/35 p-7 sm:p-8 flex flex-col justify-between min-h-[450px] lg:min-h-[490px] overflow-hidden transition-transform duration-300 hover:-translate-y-1.5`}
           >
             <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.14em]">
               <span className="text-champagne">03 — Automation with Purpose</span>

@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 
 const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["500", "600", "700"],
   variable: "--font-manrope",
   display: "swap",
 });
@@ -48,7 +48,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${manrope.variable} ${inter.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${manrope.variable} ${inter.variable}`}>
       <body className="min-h-screen flex flex-col bg-theme-light text-theme-ink">
         <MotionProvider>
           <Navbar />
