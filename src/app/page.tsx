@@ -13,6 +13,7 @@ import { PricingPreview } from "@/components/PricingPreview";
 import { PartnershipSystem } from "@/components/PartnershipSystem";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FinalCta } from "@/components/FinalCta";
+import { ArchitecturalHero3D } from "@/components/ArchitecturalHero3D";
 import { SOLUTIONS } from "@/data/solutions";
 import { CONCEPT_PROJECTS } from "@/data/work";
 import { FAQ_ITEMS } from "@/data/faq";
@@ -124,16 +125,9 @@ export default function HomePage() {
         data-theme="navy"
         className="hero-split flex flex-col justify-between text-theme-on-dark md:flex-row md:items-center"
       >
-        {/* Layer 0: Full-width background image */}
+        {/* Layer 0: Architectural 3D Glass & Champagne Light Stage */}
         <div className="hero-split__media order-2 md:order-none">
-          <Image
-            src="/assets/hero/hero-studio.webp"
-            alt="Architectural glass-partitioned creative and technology consultancy studio"
-            fill
-            priority
-            sizes="10vw"
-            className="object-cover object-center"
-          />
+          <ArchitecturalHero3D />
         </div>
 
         {/* Layer 2: Hero text content (Layer 1 gradient sits in .hero-split::after) */}
