@@ -10,15 +10,12 @@ import { CapabilitiesShowcase } from "@/components/CapabilitiesShowcase";
 import { IndustryRow } from "@/components/IndustryRow";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
 import { PricingPreview } from "@/components/PricingPreview";
+import { PartnershipSystem } from "@/components/PartnershipSystem";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FinalCta } from "@/components/FinalCta";
 import { SOLUTIONS } from "@/data/solutions";
 import { CONCEPT_PROJECTS } from "@/data/work";
 import { FAQ_ITEMS } from "@/data/faq";
-import {
-  PROCESS_STEPS,
-  PARTNER_PRINCIPLES,
-} from "@/data/site";
 
 const HOMEPAGE_SERVICES = [
   {
@@ -372,135 +369,8 @@ export default function HomePage() {
       {/* PRICING PREVIEW */}
       <PricingPreview />
 
-      {/* SECTION 09 — PARTNERSHIPS */}
-      <Section theme="white" topDivider>
-        <Container>
-          <Reveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-              <div className="lg:col-span-6">
-                <p className="text-[12px] md:text-[13px] font-medium uppercase tracking-[0.14em] text-theme-ink/60">
-                  FOR AGENCIES &amp; PARTNERS
-                </p>
-                <h2 className="mt-4 font-[family-name:var(--font-manrope)] text-[28px] sm:text-[34px] md:text-[40px] font-semibold tracking-[-0.025em] leading-[1.15] text-theme-ink">
-                  Run an agency? We&rsquo;ll be the team behind your team.
-                </h2>
-              </div>
-
-              <div className="lg:col-span-5 lg:col-start-8 lg:pt-8 max-w-[520px]">
-                <p className="text-[clamp(0.95rem,1.15vw,1.15rem)] font-normal leading-[1.7] text-theme-ink/75">
-                  Offer SEO, ads, websites, and automation under your own brand.
-                  We handle the delivery quietly in the background with your
-                  logo on every report&mdash;your clients never hear our name.
-                </p>
-                <ul className="mt-6 space-y-2.5 border-t border-theme-ink/12 pt-5 text-[14px] md:text-[15px] text-theme-ink/80">
-                  {[
-                    "Fully white-labeled reports and dashboards",
-                    "NDA signed before the first brief",
-                    "Partner pricing that protects your margins",
-                    "Expand your services without adding headcount",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <span
-                        aria-hidden="true"
-                        className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-champagne"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-8">
-                  <ButtonLink href="/partnerships" theme="white" variant="text">
-                    Explore partnership opportunities →
-                  </ButtonLink>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </Container>
-      </Section>
-
-      {/* SECTION 10 — HOW WE WORK */}
-      <Section id="how-we-work" theme="white" topDivider>
-        <Container>
-          <Reveal>
-            <SectionHeader
-              theme="white"
-              displayScale="editorial"
-              label="HOW WE WORK"
-              headline="Clear from the first conversation."
-            />
-          </Reveal>
-
-          <div className="mt-14 grid grid-cols-1 items-center md:grid-cols-3 border-t border-theme-ink/15">
-            {PROCESS_STEPS.map((step, idx) => (
-              <Reveal key={step.number} delay={idx * 0.05}>
-                <div
-                  className={`py-8 md:py-12 ${
-                    idx < PROCESS_STEPS.length - 1
-                      ? "border-b md:border-b-0 md:border-r border-theme-ink/15 md:pr-8"
-                      : ""
-                  } ${idx > 0 ? "md:pl-8" : ""}`}
-                >
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-[family-name:var(--font-manrope)] text-[36px] md:text-[44px] font-bold tracking-[-0.03em] leading-none text-theme-ink/20">
-                      {step.number}{". "}{step.title}
-                    </span>
-                    <span className="text-[12px] md:text-[13px] font-semibold uppercase tracking-[0.14em] text-theme-ink/55">
-                      
-                    </span>
-                  </div>
-                  <h3 className="mt-6 font-[family-name:var(--font-manrope)] text-[26px] md:text-[32px] font-semibold tracking-[-0.025em] leading-[1.15] text-theme-ink">
-                    {step.subtitle}
-                  </h3>
-                  <p className="mt-3.5 max-w-[340px] text-[14px] md:text-[15px] font-normal leading-[1.65] text-theme-ink/70">
-                    {step.description}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      {/* SECTION 11 — ENGAGEMENT & PRICING */}
-      <Section theme="white" topDivider>
-        <Container>
-          <Reveal>
-            <SectionHeader
-              theme="white"
-              layout="split"
-              displayScale="editorial"
-              label="What “Partner” Means Here"
-              headline="We don’t do “agency.” We do partnership."
-              description="Your goals go in the contract. Before we start, we agree on the numbers that matter to you: leads, sales, traffic or cost per lead. We write them into the agreement we both sign."
-            />
-          </Reveal>
-
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 border-t border-theme-ink/15">
-            {PARTNER_PRINCIPLES.map((item, idx) => (
-              <div
-                key={item.label}
-                className={`border-b border-theme-ink/15 py-6 md:py-7 ${
-                  idx % 2 === 0 ? "md:border-r md:pr-8" : "md:pl-8"
-                }`}
-              >
-                <h3 className="text-[12px] md:text-[13px] font-semibold uppercase tracking-[0.14em] text-theme-ink">
-                  {item.label}
-                </h3>
-                <p className="mt-2 max-w-[460px] text-[14px] md:text-[15px] font-normal leading-[1.6] text-theme-ink/72">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8">
-            <ButtonLink href="/contact" theme="white" variant="text">
-              Discuss your requirements →
-            </ButtonLink>
-          </div>
-        </Container>
-      </Section>
+      {/* SECTIONS 09–11 — UNIFIED PARTNERSHIP, PROCESS & COMMITMENT SYSTEM */}
+      <PartnershipSystem />
 
       {/* SECTION 12 — FAQ */}
       <Section theme="navy">

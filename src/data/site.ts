@@ -80,22 +80,22 @@ export const PROCESS_STEPS = [
 
 export const PARTNER_PRINCIPLES = [
   {
-    label: "NO LOCK-IN. EVER.",
+    label: "NO LOCK-IN.",
     description:
-      "Stay because it’s working. If it isn’t, leave with [X] days’ notice. No exit fees, no hostage logins.",
+      "Stay because it works. Leave anytime with [X] days’ notice—no fees, no hostage logins.",
   },
   {
-    label: "YOUR SECRETS STAY SECRET.",
+    label: "TOTAL CONFIDENTIALITY.",
     description: "We sign an NDA before you share a single file.",
   },
   {
-    label: "UPDATES EVERY WEEK, IN PLAIN ENGLISH.",
+    label: "PLAIN-ENGLISH UPDATES.",
     description:
-      "You’ll know what we did, what changed and what’s next, without a 40-page report.",
+      "Weekly recaps on what changed and what’s next. No 40-page reports.",
   },
   {
-    label: "YOUR WEBSITE AND CONTENT ARE YOURS.",
-    description: "Every page, post and design we create belongs to you.",
+    label: "100% OWNERSHIP.",
+    description: "Every page, post, and design belongs to you.",
   },
 ] as const;
 
