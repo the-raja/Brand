@@ -89,7 +89,7 @@ export function ArchitecturalHero3D() {
 
       {/* 3D Perspective Stage */}
       <div
-        className="relative flex h-full w-full items-center justify-center md:justify-end md:pr-[7vw] lg:pr-[10vw]"
+        className="relative flex h-full w-full items-center justify-center md:justify-end md:pr-[10vw] lg:pr-[13vw]"
         style={{ perspective: "1450px" }}
       >
         <motion.div
