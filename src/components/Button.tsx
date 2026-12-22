@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 interface ButtonLinkProps {
   href: string;
-  theme: "navy" | "white";
+  theme: "navy" | "white" | "stone";
   variant?: "primary" | "text";
   children: ReactNode;
   className?: string;

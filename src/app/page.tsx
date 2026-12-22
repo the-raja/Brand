@@ -9,22 +9,22 @@ import { WhyWorkWithUs } from "@/components/WhyWorkWithUs";
 import { CapabilitiesShowcase } from "@/components/CapabilitiesShowcase";
 import { IndustryRow } from "@/components/IndustryRow";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
+import { PricingPreview } from "@/components/PricingPreview";
+import { PartnershipSystem } from "@/components/PartnershipSystem";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FinalCta } from "@/components/FinalCta";
+import { ArchitecturalHero3D } from "@/components/ArchitecturalHero3D";
 import { SOLUTIONS } from "@/data/solutions";
 import { CONCEPT_PROJECTS } from "@/data/work";
 import { FAQ_ITEMS } from "@/data/faq";
-import {
-  PROCESS_STEPS,
-  ENGAGEMENT_MODELS,
-} from "@/data/site";
 
 const HOMEPAGE_SERVICES = [
   {
     number: "01",
+    category: "Search & AI",
     title: "SEO, AEO & GEO",
     description:
-      "Rank on Google, and show up when your customers ask ChatGPT, Gemini or Perplexity who to hire.",
+      "Rank on Google—and show up when customers ask ChatGPT, Gemini, or Perplexity who to hire.",
     deliverables: [
       "Technical SEO audits & schema architecture",
       "Answer-engine & AI citation optimization",
@@ -32,12 +32,15 @@ const HOMEPAGE_SERVICES = [
     ],
     href: "/services/growth-marketing",
     previewSlug: "growth-marketing",
+    imageSrc: "/assets/services/seo aeo geo.png",
+    imageAlt: "SEO, AEO and GEO search visibility visual",
   },
   {
     number: "02",
+    category: "Paid Acquisition",
     title: "Performance Marketing",
     description:
-      "Meta and Google ads that bring buyers, not just clicks. We track every dollar to a lead or a sale.",
+      "Meta and Google ads built for buyers, not just clicks. Every dollar is tracked to a real lead or sale.",
     deliverables: [
       "Google Search, Shopping & Meta ad campaigns",
       "Conversion tracking & CRM pipeline attribution",
@@ -45,12 +48,15 @@ const HOMEPAGE_SERVICES = [
     ],
     href: "/services/data-intelligence",
     previewSlug: "data-intelligence",
+    imageSrc: "/assets/services/performance-marketing.jpg",
+    imageAlt: "Performance marketing campaign and analytics visual",
   },
   {
     number: "03",
+    category: "Web Engineering",
     title: "Website Development",
     description:
-      "Fast, mobile-first websites built to turn visitors into calls and orders.",
+      "Fast, mobile-first websites engineered to turn visitors into calls and orders.",
     deliverables: [
       "Custom Next.js & headless CMS builds",
       "Core Web Vitals & mobile speed optimization",
@@ -58,12 +64,15 @@ const HOMEPAGE_SERVICES = [
     ],
     href: "/services/web-development",
     previewSlug: "web-development",
+    imageSrc: "/assets/services/web-development.jpg",
+    imageAlt: "Website development interface and engineering visual",
   },
   {
     number: "04",
+    category: "Custom Software",
     title: "Software Development",
     description:
-      "Custom tools, dashboards and apps, built by our in-house developers.",
+      "Custom tools, dashboards, and apps built directly by our in-house developers.",
     deliverables: [
       "Client portals & internal operations dashboards",
       "API integrations & custom backend services",
@@ -71,12 +80,15 @@ const HOMEPAGE_SERVICES = [
     ],
     href: "/services/technology-partnerships",
     previewSlug: "technology-partnerships",
+    imageSrc: "/assets/services/software dev.jpg",
+    imageAlt: "Custom software development workspace visual",
   },
   {
     number: "05",
+    category: "Automation",
     title: "Workflow Automation",
     description:
-      "We connect your CRM, email, WhatsApp and spreadsheets with n8n so the busywork runs on its own.",
+      "We connect your CRM, email, WhatsApp, and spreadsheets with n8n so the busywork runs itself.",
     deliverables: [
       "n8n workflow orchestration & webhook routing",
       "WhatsApp, email & CRM lead follow-up automation",
@@ -84,12 +96,15 @@ const HOMEPAGE_SERVICES = [
     ],
     href: "/services/ai-automation",
     previewSlug: "ai-automation",
+    imageSrc: "/assets/services/automation.jpg",
+    imageAlt: "Workflow automation and systems integration visual",
   },
   {
     number: "06",
+    category: "Media & Film",
     title: "Media Planning & Films",
     description:
-      "TV spots, brand films and media buys planned around your budget, not ours.",
+      "TV spots, brand films, and media buys built around your budget, not ours.",
     deliverables: [
       "Brand films, commercial shoots & ad creative",
       "Cross-channel TV, digital & OOH media buying",
@@ -97,6 +112,8 @@ const HOMEPAGE_SERVICES = [
     ],
     href: "/services/creative-branding",
     previewSlug: "creative-branding",
+    imageSrc: "/assets/services/media planner.webp",
+    imageAlt: "Media planning and brand film production visual",
   },
 ] as const;
 
@@ -108,16 +125,9 @@ export default function HomePage() {
         data-theme="navy"
         className="hero-split flex flex-col justify-between text-theme-on-dark md:flex-row md:items-center"
       >
-        {/* Layer 0: Full-width background image */}
+        {/* Layer 0: Architectural 3D Glass & Champagne Light Stage */}
         <div className="hero-split__media order-2 md:order-none">
-          <Image
-            src="/assets/hero/hero-studio.webp"
-            alt="Architectural glass-partitioned creative and technology consultancy studio"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
+          <ArchitecturalHero3D />
         </div>
 
         {/* Layer 2: Hero text content (Layer 1 gradient sits in .hero-split::after) */}
@@ -138,7 +148,7 @@ export default function HomePage() {
 
             <div className="mt-9 flex flex-wrap items-center gap-4 sm:gap-5">
               <Link
-                href="/contact"
+                href="/contact#schedule-a-call"
                 className="inline-flex items-center justify-center bg-champagne text-theme-dark px-7 py-4 text-[15px] font-semibold tracking-[-0.01em] rounded-[2px] hover:bg-[var(--color-champagne-deep)] transition-colors duration-200"
               >
                 Let&apos;s talk about growth
@@ -204,26 +214,29 @@ export default function HomePage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <div className="lg:col-span-7">
           <p className="text-[12px] md:text-[13px] font-medium uppercase tracking-[0.14em] text-theme-ink/55">
-            THE CHALLENGE
+            The Challenge
           </p>
           <h2 className="mt-5 font-[family-name:var(--font-manrope)] text-[36px] sm:text-[44px] md:text-[52px] lg:text-[clamp(2.85rem,4.8vw,5.25rem)] font-bold tracking-[-0.035em] leading-[1.04] text-theme-ink">
-            You&rsquo;ve probably been facing this Before.
+            Chances are, you&rsquo;ve been down this road before.
           </h2>
         </div>
 
         <div className="lg:col-span-5 lg:pt-10 max-w-[520px] space-y-6 text-[clamp(0.95rem,1.15vw,1.15rem)] font-normal leading-[1.68] text-theme-ink/75">
           <p>
-            You&apos;ve got one team handling your website, another running ads,
-            someone else managing SEO and a collection of tools that barely talk
-            to each other.
+            You pay an agency $3,000 a month and get a junior manager, a monthly
+            PDF, and vague talk of &ldquo;optimizing&rdquo;&mdash;while your
+            phone barely rings.
           </p>
           <p>
-            Leads get missed. Reports don&apos;t tell the whole story. Routine
-            work takes up hours that could be spent growing the business.
+            So you hire a freelancer. Cheaper, until they vanish halfway through.
+          </p>
+          <p>
+            Now it&rsquo;s 11 pm, and you&rsquo;re running your own marketing
+            between invoices and calls, wondering if any of it works.
           </p>
           <p className="pt-1 font-medium text-theme-ink">
-            It isn&apos;t a lack of tools. It&apos;s a lack of connection
-            between them.
+            It does. You just need a partner who treats your business like their
+            own.
           </p>
         </div>
       </div>
@@ -239,7 +252,7 @@ export default function HomePage() {
         {/* Moved to Right on Desktop (cols 8–12) */}
         <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1">
           <h2 className="mt-5 font-[family-name:var(--font-manrope)] text-[36px] sm:text-[44px] md:text-[52px] lg:text-[clamp(2.85rem,4.8vw,5.25rem)] font-bold tracking-[-0.035em] leading-[1.04] text-theme-ink">
-            Everyone working towards the same goal.
+            Built for businesses your size.
           </h2>
         </div>
 
@@ -247,18 +260,17 @@ export default function HomePage() {
         <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:pt-8 max-w-[560px]">
           <div className="space-y-6 text-[clamp(0.95rem,1.15vw,1.15rem)] font-normal leading-[1.7] text-theme-ink/75">
             <p className="text-[12px] md:text-[13px] font-medium uppercase tracking-[0.14em] text-theme-ink/60">
-              A BETTER WAY TO WORK
+              The Solution
             </p>
             <p>
-              We connect the pieces that move your business forward. From
-              attracting the right customers to building the websites,
-              technology and automated systems that help you serve them.
+              Big agencies need $10,000-a-month retainers to survive. We built
+              our model for owners who watch every dollar&mdash;because
+              we&rsquo;re business owners too.
             </p>
             <p>
-              No disconnected efforts. No unnecessary complexity.{" "}
-              <span className="font-medium text-theme-ink">
-                Just a clearer way to get things done.
-              </span>
+              Instead of leaving you to juggle scattered vendors and
+              disconnected tools, we act as one integrated partner&mdash;bringing
+              automation, tech, and growth marketing under one roof.
             </p>
           </div>
 
@@ -343,116 +355,11 @@ export default function HomePage() {
         </Container>
       </Section>
 
-      {/* SECTION 09 — PARTNERSHIPS */}
-      <Section theme="white" topDivider>
-        <Container>
-          <Reveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-              <div className="lg:col-span-6">
-                <p className="text-[12px] md:text-[13px] font-medium uppercase tracking-[0.14em] text-theme-ink/60">
-                  FOR AGENCIES &amp; PARTNERS
-                </p>
-                <h2 className="mt-4 font-[family-name:var(--font-manrope)] text-[28px] sm:text-[34px] md:text-[40px] font-semibold tracking-[-0.025em] leading-[1.15] text-theme-ink">
-                  You bring the clients. We&apos;ll help deliver the work.
-                </h2>
-              </div>
+      {/* PRICING PREVIEW */}
+      <PricingPreview />
 
-              <div className="lg:col-span-5 lg:col-start-8 lg:pt-8 max-w-[520px]">
-                <p className="text-[clamp(0.95rem,1.15vw,1.15rem)] font-normal leading-[1.7] text-theme-ink/75">
-                  Expand your services without expanding your team. We provide
-                  the technical and creative execution behind your brand, with
-                  clear scopes and dependable delivery.
-                </p>
-                <div className="mt-8">
-                  <ButtonLink href="/partnerships" theme="white" variant="text">
-                    Explore partnership opportunities →
-                  </ButtonLink>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-        </Container>
-      </Section>
-
-      {/* SECTION 10 — HOW WE WORK */}
-      <Section id="how-we-work" theme="white" topDivider>
-        <Container>
-          <Reveal>
-            <SectionHeader
-              theme="white"
-              displayScale="editorial"
-              label="HOW WE WORK"
-              headline="Clear from the first conversation."
-            />
-          </Reveal>
-
-          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 border-t border-theme-ink/15">
-            {PROCESS_STEPS.map((step, idx) => (
-              <Reveal key={step.number} delay={idx * 0.05}>
-                <div
-                  className={`py-8 md:py-12 ${
-                    idx < PROCESS_STEPS.length - 1
-                      ? "border-b md:border-b-0 md:border-r border-theme-ink/15 md:pr-8"
-                      : ""
-                  } ${idx > 0 ? "md:pl-8" : ""}`}
-                >
-                  <span className="block font-[family-name:var(--font-manrope)] text-[36px] md:text-[44px] font-bold tracking-[-0.03em] leading-none text-theme-ink/20">
-                    {step.number}
-                  </span>
-                  <h3 className="mt-6 font-[family-name:var(--font-manrope)] text-[26px] md:text-[32px] font-semibold tracking-[-0.025em] leading-[1.15] text-theme-ink">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3.5 max-w-[340px] text-[14px] md:text-[15px] font-normal leading-[1.65] text-theme-ink/70">
-                    {step.description}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      {/* SECTION 11 — ENGAGEMENT & PRICING */}
-      <Section theme="white" topDivider>
-        <Container>
-          <Reveal>
-            <SectionHeader
-              theme="white"
-              layout="split"
-              displayScale="editorial"
-              label="WORKING TOGETHER"
-              headline="A setup that makes sense for your business."
-              description="Start with a focused requirement or bring us in as your ongoing growth partner."
-            />
-          </Reveal>
-
-          <div className="mt-14 border-t border-theme-ink/15">
-            {ENGAGEMENT_MODELS.map((model) => (
-              <div
-                key={model.label}
-                className="border-b border-theme-ink/15 py-8 md:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
-              >
-                <div className="md:col-span-4">
-                  <h3 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-theme-ink">
-                    {model.label}
-                  </h3>
-                </div>
-                <div className="md:col-span-8">
-                  <p className="max-w-[580px] text-[clamp(0.95rem,1.1vw,1.08rem)] font-normal leading-[1.68] text-theme-ink/72">
-                    {model.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10">
-            <ButtonLink href="/contact" theme="white" variant="text">
-              Discuss your requirements →
-            </ButtonLink>
-          </div>
-        </Container>
-      </Section>
+      {/* SECTIONS 09–11 — UNIFIED PARTNERSHIP, PROCESS & COMMITMENT SYSTEM */}
+      <PartnershipSystem />
 
       {/* SECTION 12 — FAQ */}
       <Section theme="navy">

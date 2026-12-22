@@ -3,6 +3,7 @@ import { Section } from "@/components/Section";
 import { Container } from "@/components/Container";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ContactForm } from "@/components/ContactForm";
+import { BookingEmbed } from "@/components/BookingEmbed";
 import { SITE_CONFIG } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -21,10 +22,28 @@ export default function ContactPage() {
             as="h1"
             layout="split"
             displayScale="editorial"
-            label="CONTACT"
-            headline="Have something in mind? Let's make it work."
+            label="SCHEDULE A CALL or SEND ENQUIRY."
+            headline="Have something in mind?"
             description="Tell us where your business is today and what you'd like to improve. We'll review your note carefully and respond within one business day."
           />
+        </Container>
+      </Section>
+
+      <Section id="schedule-a-call" theme="white" topDivider className="scroll-mt-24">
+        <Container >
+          <div className="mb-8 md:mb-10 max-w-2xl">
+            <p className="text-[12px] md:text-[13px] font-semibold uppercase tracking-[0.14em] text-theme-ink/55">
+              SCHEDULE A CALL
+            </p>
+            <h2 className="mt-3 font-[family-name:var(--font-manrope)] text-[28px] sm:text-[34px] font-bold tracking-[-0.03em] leading-[1.12] text-theme-ink">
+              Book a free 30-minute discovery call.
+            </h2>
+            <p className="mt-3 text-[15px] leading-[1.65] text-theme-ink/75">
+              Pick a date and time that works for you. You&rsquo;ll leave with
+              a clear plan, whether you hire us or not.
+            </p>
+          </div>
+          <BookingEmbed />
         </Container>
       </Section>
 

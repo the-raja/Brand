@@ -6,12 +6,16 @@ export const SITE_CONFIG = {
   contactEmailHref: "/contact",
   linkedInPlaceholder: "LinkedIn — [Company Profile Placeholder]",
   locationSummary: "Serving businesses across the US, UK, Europe, Australia and India.",
+  calNamespace: "30min",
+  calLink: process.env.NEXT_PUBLIC_CAL_LINK || "workwithus/30min",
+  calConfig: '{"layout":"month_view","theme":"dark","name":"","email":""}',
 } as const;
 
 export const NAV_LINKS = [
   { label: "Services", href: "/services" },
   { label: "Solutions", href: "/solutions" },
   { label: "Our Work", href: "/work" },
+  { label: "Pricing", href: "/#pricing" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -56,21 +60,100 @@ export const WHY_BRAND_PILLARS = [
 export const PROCESS_STEPS = [
   {
     number: "01",
-    title: "Understand",
+    title: "UNDERSTAND",
+    subtitle: "A free 30-minute call",
     description:
-      "We learn about your business, your goals and what's getting in the way.",
+      "To learn your goals, current setup, and what’s standing in the way.",
   },
   {
     number: "02",
-    title: "Plan & Build",
+    title: "SCOPE",
+    subtitle: "Clear plan, in writing",
     description:
-      "We agree on the scope, priorities and timeline before work begins.",
+      "Within 3 working days, you get a fixed price, deliverables, and timeline before we start.",
   },
   {
     number: "03",
-    title: "Improve",
+    title: "DELIVER",
+    subtitle: "Weekly progress",
     description:
-      "We deliver, review progress and identify what should happen next.",
+      "We build, launch, review weekly progress, and plan what happens next.",
+  },
+] as const;
+
+export const PARTNER_PRINCIPLES = [
+  {
+    icon: "lock",
+    label: "NO LOCK-IN.",
+    description:
+      "Stay because it works. Leave anytime with 30 days’ notice—no fees, no hostage logins.",
+  },
+  {
+    icon: "shield",
+    label: "TOTAL CONFIDENTIALITY.",
+    description: "We sign an NDA before you share a single file.",
+  },
+  {
+    icon: "file-text",
+    label: "PLAIN-ENGLISH UPDATES.",
+    description:
+      "Weekly recaps on what changed and what’s next. No 40-page reports.",
+  },
+  {
+    icon: "key",
+    label: "100% OWNERSHIP.",
+    description: "Every page, post, and design belongs to you.",
+  },
+] as const;
+
+export const PRICING_PLANS = [
+  {
+    id: "starter",
+    name: "Starter",
+    badge: null,
+    price: "From $149",
+    period: "/month",
+    bestFor: "Local businesses getting started",
+    included: [
+      "SEO foundations",
+      "AEO & GEO visibility",
+      "Inbound marketing",
+      "Monthly performance report",
+    ],
+    ctaLabel: "Start with Starter",
+    popular: false,
+  },
+  {
+    id: "growth",
+    name: "Growth",
+    badge: "Most popular",
+    price: "From $399",
+    period: "/month",
+    bestFor: "Startups and D2C brands ready to scale",
+    included: [
+      "Everything in Starter",
+      "Performance marketing",
+      "Conversion tracking",
+      "Monthly growth review",
+    ],
+    ctaLabel: "Choose Growth",
+    popular: true,
+  },
+  {
+    id: "partner",
+    name: "Partner",
+    badge: null,
+    price: "Up to $1,500",
+    period: "/month",
+    bestFor: "Growing brands and agency partners",
+    included: [
+      "Everything in Growth",
+      "Website development",
+      "Workflow automation",
+      "Dedicated strategy support",
+    ],
+    ctaLabel: "Discuss Partner plan",
+    popular: false,
   },
 ] as const;
 

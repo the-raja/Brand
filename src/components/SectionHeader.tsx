@@ -2,7 +2,7 @@ interface SectionHeaderProps {
   label: string;
   headline: string;
   description?: string;
-  theme: "navy" | "white";
+  theme: "navy" | "white" | "stone";
   as?: "h1" | "h2";
   layout?: "stacked" | "split";
   displayScale?: "default" | "editorial";

@@ -4,6 +4,7 @@ import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { CalModalInit } from "@/components/CalModalInit";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -49,8 +50,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${manrope.variable} ${inter.variable}`}>
+      <head>
+        <link rel="preconnect" href="https://app.cal.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://app.cal.com" />
+      </head>
       <body className="min-h-screen flex flex-col bg-theme-light text-theme-ink">
         <MotionProvider>
+          <CalModalInit />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

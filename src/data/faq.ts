@@ -44,4 +44,14 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer:
       "Yes. Our processes, communication standards and delivery schedules are built for businesses across the US, UK, Europe, Australia and India, with structured asynchronous updates and overlapping meeting windows.",
   },
+  {
+    question: "What are AEO and GEO?",
+    answer:
+      "AEO (answer engine optimization) gets your business into direct answers on Google and voice search. GEO (generative engine optimization) gets you mentioned when people ask AI tools like ChatGPT or Perplexity for a recommendation. Both sit on top of regular SEO.",
+  },
+  {
+    question: "How do we get started?",
+    answer:
+      "Book a free 30-minute call. You’ll leave with a clear plan, whether you hire us or not.",
+  },
 ];
