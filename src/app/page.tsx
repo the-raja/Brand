@@ -148,7 +148,7 @@ export default function HomePage() {
 
             <div className="mt-9 flex flex-wrap items-center gap-4 sm:gap-5">
               <Link
-                href="/contact"
+                href="/contact#schedule-a-call"
                 className="inline-flex items-center justify-center bg-champagne text-theme-dark px-7 py-4 text-[15px] font-semibold tracking-[-0.01em] rounded-[2px] hover:bg-[var(--color-champagne-deep)] transition-colors duration-200"
               >
                 Let&apos;s talk about growth

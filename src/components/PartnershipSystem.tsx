@@ -174,7 +174,7 @@ export function PartnershipSystem() {
 
                 <div className="mt-6">
                   <Link
-                    href="/contact"
+                    href="/contact#schedule-a-call"
                     className="group inline-flex items-center gap-2 rounded-full border border-theme-ink/25 px-6 py-3 text-[14px] font-medium text-theme-ink hover:bg-theme-dark hover:text-theme-on-dark hover:border-theme-dark transition-colors duration-200"
                   >
                     <span>Discuss your requirements</span>
@@ -193,7 +193,7 @@ export function PartnershipSystem() {
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch">
               {PARTNER_PRINCIPLES.map((item, idx) => (
                 <Reveal key={item.label} delay={idx * 0.05} className="flex">
-                  <article className="w-full rounded-2xl border border-theme-ink/12 bg-theme-on-dark/55 p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200 hover:border-theme-ink/30">
+                  <article className="w-full rounded-2xl border border-theme-ink/12 bg-theme-light-card p-6 sm:p-7 flex flex-col justify-between transition-colors duration-200 hover:border-theme-ink/30">
                     <div>
                       <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-theme-ink/15 bg-theme-light">
                         <PrincipleIcon icon={item.icon} />

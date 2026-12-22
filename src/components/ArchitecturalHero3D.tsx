@@ -66,7 +66,7 @@ export function ArchitecturalHero3D() {
         className="absolute inset-0 opacity-[0.22]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(197, 167, 125, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(197, 167, 125, 0.14) 1px, transparent 1px)",
+            "linear-gradient(to right, rgba(185, 169, 138, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(185, 169, 138, 0.14) 1px, transparent 1px)",
           backgroundSize: "72px 72px",
           maskImage:
             "radial-gradient(ellipse 75% 75% at 68% 50%, #000 20%, transparent 85%)",
@@ -80,7 +80,7 @@ export function ArchitecturalHero3D() {
         className="pointer-events-none absolute -top-[18%] right-[-8%] h-[78%] w-[72%] rounded-full blur-[110px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(197,167,125,0.22) 0%, rgba(81,70,59,0.12) 45%, transparent 72%)",
+            "radial-gradient(circle, rgba(185,169,138,0.22) 0%, rgba(81,70,59,0.12) 45%, transparent 72%)",
           left: shouldReduceMotion ? undefined : glareX,
           top: shouldReduceMotion ? undefined : glareY,
           transform: "translate(-35%, -35%)",
@@ -175,13 +175,13 @@ export function ArchitecturalHero3D() {
                 >
                   <defs>
                     <linearGradient id="champagneRibbonA" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#DFCCAD" stopOpacity="0.45" />
-                      <stop offset="50%" stopColor="#C5A77D" stopOpacity="0.18" />
-                      <stop offset="100%" stopColor="#51463B" stopOpacity="0.04" />
+                      <stop offset="0%" stopColor="var(--color-champagne-soft)" stopOpacity="0.45" />
+                      <stop offset="50%" stopColor="var(--color-champagne)" stopOpacity="0.18" />
+                      <stop offset="100%" stopColor="var(--color-bronze)" stopOpacity="0.04" />
                     </linearGradient>
                     <linearGradient id="champagneRibbonB" x1="1" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#C5A77D" stopOpacity="0.35" />
-                      <stop offset="100%" stopColor="#1a1d20" stopOpacity="0" />
+                      <stop offset="0%" stopColor="var(--color-champagne)" stopOpacity="0.35" />
+                      <stop offset="100%" stopColor="var(--color-obsidian)" stopOpacity="0" />
                     </linearGradient>
                   </defs>
                   <path
@@ -190,13 +190,13 @@ export function ArchitecturalHero3D() {
                   />
                   <path
                     d="M-20 132 C 110 95, 220 120, 420 55"
-                    stroke="#C5A77D"
+                    stroke="var(--color-champagne)"
                     strokeOpacity="0.55"
                     strokeWidth="1.25"
                   />
                   <path
                     d="M-20 164 C 125 135, 240 162, 420 108"
-                    stroke="#DFCCAD"
+                    stroke="var(--color-champagne-soft)"
                     strokeOpacity="0.28"
                     strokeWidth="1"
                   />
@@ -207,7 +207,7 @@ export function ArchitecturalHero3D() {
                     height="62"
                     rx="4"
                     fill="url(#champagneRibbonB)"
-                    stroke="#C5A77D"
+                    stroke="var(--color-champagne)"
                     strokeOpacity="0.22"
                   />
                 </svg>

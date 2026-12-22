@@ -17,7 +17,7 @@ export function FinalCta({
   headline = "Have something in mind? Let's make it work.",
   description = "Tell us where your business is today and what you'd like to improve. We'll help you figure out the next step.",
   ctaText = "Start a conversation →",
-  ctaHref = "/contact",
+  ctaHref = "/contact#schedule-a-call",
   topDivider = true,
 }: FinalCtaProps) {
   return (

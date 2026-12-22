@@ -34,7 +34,7 @@ export function IndustryRow({
   return (
     <Link
       href={`/solutions/${solution.slug}`}
-      className={`group relative flex flex-col justify-end overflow-hidden rounded-[6px] bg-theme-dark-deep ${spanClasses}`}
+      className={`group relative flex flex-col justify-end overflow-hidden rounded-[6px] bg-theme-dark-card border border-theme-on-dark/12 ${spanClasses}`}
     >
       <Image
         src={solution.imageSrc}

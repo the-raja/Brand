@@ -2,28 +2,34 @@
 @import "tailwindcss";
 
 :root {
-  /* Core Palette — Obsidian & Champagne */
-  --color-obsidian: #1a1d20;
-  --color-obsidian-light: #242424;
+  /* Core Palette — Obsidian, Stone & Champagne */
+  --color-obsidian: #1A1D20;
+  --color-obsidian-light: #25282A;
   --color-obsidian-soft: #353535;
 
   --color-bronze: #51463B;
-  --color-champagne: #C5A77D;
-  --color-champagne-soft: #DFCCAD;
+  --color-champagne: #B9A98A;
+  --color-champagne-soft: #D6CBB4;
 
-  --color-ivory: #e2e2d7;
-  --color-ivory-dark: #e2e2d7;
+  --color-ivory: #E2E2D7;
+  --color-stone: #D2D0C4;
+  --color-ivory-dark: var(--color-stone);
+  --color-card-dark: #25282A;
+  --color-card-light: #EAEAE1;
   --color-ink: #171717;
   --color-pure-white: #FFFFFF;
 
   /* Semantic Theme Tokens */
   --color-theme-dark: var(--color-obsidian);
-  --color-theme-dark-accent: var(--color-obsidian-light);
+  --color-theme-dark-accent: var(--color-card-dark);
+  --color-theme-dark-card: var(--color-card-dark);
   --color-theme-dark-deep: #090909;
 
   --color-theme-light: var(--color-ivory);
-  --color-theme-light-muted: var(--color-ivory-dark);
-  --color-theme-border: #D8D0C3;
+  --color-theme-light-card: var(--color-card-light);
+  --color-theme-stone: var(--color-stone);
+  --color-theme-light-muted: var(--color-stone);
+  --color-theme-border: #C8C4B6;
 
   --color-theme-ink: var(--color-ink);
   --color-theme-on-dark: var(--color-pure-white);
@@ -45,14 +51,20 @@
   --color-champagne-soft: var(--color-champagne-soft);
 
   --color-ivory: var(--color-ivory);
+  --color-stone: var(--color-stone);
   --color-ivory-dark: var(--color-ivory-dark);
+  --color-card-dark: var(--color-card-dark);
+  --color-card-light: var(--color-card-light);
   --color-ink: var(--color-ink);
   --color-pure-white: var(--color-pure-white);
 
   --color-theme-dark: var(--color-theme-dark);
   --color-theme-dark-accent: var(--color-theme-dark-accent);
+  --color-theme-dark-card: var(--color-theme-dark-card);
   --color-theme-dark-deep: var(--color-theme-dark-deep);
   --color-theme-light: var(--color-theme-light);
+  --color-theme-light-card: var(--color-theme-light-card);
+  --color-theme-stone: var(--color-theme-stone);
   --color-theme-light-muted: var(--color-theme-light-muted);
   --color-theme-border: var(--color-theme-border);
   --color-theme-ink: var(--color-theme-ink);

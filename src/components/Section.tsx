@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 interface SectionProps {
   id?: string;
-  theme: "navy" | "white";
+  theme: "navy" | "white" | "stone";
   spacing?: "default" | "compact" | "hero";
   topDivider?: boolean;
   className?: string;
@@ -20,7 +20,9 @@ export function Section({
   const themeClasses =
     theme === "navy"
       ? "bg-theme-dark text-theme-on-dark"
-      : "bg-theme-light text-theme-ink";
+      : theme === "stone"
+        ? "bg-theme-stone text-theme-ink"
+        : "bg-theme-light text-theme-ink";
 
   const spacingClasses =
     spacing === "hero"

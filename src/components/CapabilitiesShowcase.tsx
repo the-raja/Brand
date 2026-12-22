@@ -49,8 +49,8 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
   return (
     <section
       id="capabilities"
-      data-theme="white"
-      className="relative bg-theme-light text-theme-ink border-t border-theme-ink/12 py-[72px] md:py-[96px] lg:py-[112px]"
+      data-theme="stone"
+      className="relative bg-theme-stone text-theme-ink border-t border-theme-ink/12 py-[72px] md:py-[96px] lg:py-[112px]"
     >
       <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-10 xl:px-12">
         {/* Centered Header */}
@@ -68,7 +68,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
           role="region"
           aria-label="Our capabilities showcase"
           onKeyDown={handleKeyDown}
-          className="hidden lg:flex items-stretch gap-2.5 xl:gap-3 h-[450px] xl:h-[550px] w-full rounded-[26px] xl:rounded-[30px] bg-[#111316] p-2.5 xl:p-3 border border-white/10 shadow-[0_36px_90px_-32px_rgba(12,14,18,0.55)]"
+          className="hidden lg:flex items-stretch gap-2.5 xl:gap-3 h-[450px] xl:h-[550px] w-full rounded-[26px] xl:rounded-[30px] bg-theme-dark p-2.5 xl:p-3 border border-theme-on-dark/10 shadow-[0_36px_90px_-32px_rgba(12,14,18,0.45)]"
         >
           {services.map((service, index) => {
             const isActive = index === activeIndex;
@@ -90,8 +90,8 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                 }}
                 className={`group relative overflow-hidden rounded-[18px] xl:rounded-[20px] border transition-[flex-grow,border-color,background-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne ${
                   isActive
-                    ? "flex-[4.8] xl:flex-[5.2] bg-[#1A1D21] border-white/15 cursor-default"
-                    : "flex-[1] bg-[#15181C] border-white/10 hover:border-champagne/40 cursor-pointer"
+                    ? "flex-[4.8] xl:flex-[5.2] bg-theme-dark-card border-theme-on-dark/15 cursor-default"
+                    : "flex-[1] bg-theme-dark border-theme-on-dark/10 hover:border-champagne/40 cursor-pointer"
                 }`}
               >
                 {/* Collapsed Background Layer (Full-bleed dimmed image + scrim + top number + bottom title) */}
@@ -245,8 +245,8 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                 }}
                 className={`relative overflow-hidden rounded-[16px] sm:rounded-[18px] border transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne ${
                   isActive
-                    ? "bg-[#1A1D21] border-white/15"
-                    : "bg-[#15181C] border-white/10 cursor-pointer"
+                    ? "bg-theme-dark-card border-theme-on-dark/15"
+                    : "bg-theme-dark border-theme-on-dark/10 cursor-pointer"
                 }`}
               >
                 {isActive ? (
