@@ -39,19 +39,17 @@ export function PricingPreview() {
             return (
               <Reveal key={plan.id} delay={idx * 0.06} className="flex">
                 <article
-                  className={`w-full rounded-[8px] p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${
-                    isPopular
-                      ? "bg-theme-dark text-theme-on-dark border border-champagne/65 ring-1 ring-champagne/25"
-                      : "bg-theme-light-card text-theme-ink border border-theme-ink/12 hover:border-theme-ink/30"
-                  }`}
+                  className={`w-full rounded-[8px] p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 ${isPopular
+                    ? "bg-theme-dark text-theme-on-dark border border-champagne/65 ring-1 ring-champagne/25"
+                    : "bg-theme-light-card text-theme-ink border border-theme-ink/12 hover:border-theme-ink/30"
+                    }`}
                 >
                   <div>
                     {/* Plan Header + Popular Badge */}
                     <div className="flex items-center justify-between gap-3">
                       <h3
-                        className={`font-[family-name:var(--font-manrope)] text-[20px] font-semibold tracking-[-0.02em] ${
-                          isPopular ? "text-theme-on-dark" : "text-theme-ink"
-                        }`}
+                        className={`font-[family-name:var(--font-manrope)] text-[20px] font-semibold tracking-[-0.02em] ${isPopular ? "text-theme-on-dark" : "text-theme-ink"
+                          }`}
                       >
                         {plan.name}
                       </h3>
@@ -65,18 +63,16 @@ export function PricingPreview() {
                     {/* Price */}
                     <div className="mt-5 flex items-baseline gap-1.5">
                       <span
-                        className={`font-[family-name:var(--font-manrope)] text-[32px] sm:text-[36px] font-bold tracking-[-0.03em] leading-none ${
-                          isPopular ? "text-theme-on-dark" : "text-theme-ink"
-                        }`}
+                        className={`font-[family-name:var(--font-manrope)] text-[32px] sm:text-[36px] font-bold tracking-[-0.03em] leading-none ${isPopular ? "text-theme-on-dark" : "text-theme-ink"
+                          }`}
                       >
                         {plan.price}
                       </span>
                       <span
-                        className={`text-[14px] ${
-                          isPopular
-                            ? "text-theme-on-dark/60"
-                            : "text-theme-ink/60"
-                        }`}
+                        className={`text-[14px] ${isPopular
+                          ? "text-theme-on-dark/60"
+                          : "text-theme-ink/60"
+                          }`}
                       >
                         {plan.period}
                       </span>
@@ -85,18 +81,16 @@ export function PricingPreview() {
                     {/* Best For */}
                     <div className="mt-4">
                       <span
-                        className={`text-[11px] font-medium uppercase tracking-[0.14em] ${
-                          isPopular ? "text-champagne" : "text-bronze"
-                        }`}
+                        className={`text-[11px] font-medium uppercase tracking-[0.14em] ${isPopular ? "text-champagne" : "text-bronze"
+                          }`}
                       >
                         Best for
                       </span>
                       <p
-                        className={`mt-1 text-[14px] md:text-[15px] leading-[1.5] ${
-                          isPopular
-                            ? "text-theme-on-dark/80"
-                            : "text-theme-ink/78"
-                        }`}
+                        className={`mt-1 text-[14px] md:text-[15px] leading-[1.5] ${isPopular
+                          ? "text-theme-on-dark/80"
+                          : "text-theme-ink/78"
+                          }`}
                       >
                         {plan.bestFor}
                       </p>
@@ -104,18 +98,16 @@ export function PricingPreview() {
 
                     {/* What's Included */}
                     <div
-                      className={`mt-6 border-t pt-5 ${
-                        isPopular
-                          ? "border-theme-on-dark/12"
-                          : "border-theme-ink/12"
-                      }`}
+                      className={`mt-6 border-t pt-5 ${isPopular
+                        ? "border-theme-on-dark/12"
+                        : "border-theme-ink/12"
+                        }`}
                     >
                       <span
-                        className={`block text-[11px] font-medium uppercase tracking-[0.14em] ${
-                          isPopular
-                            ? "text-theme-on-dark/50"
-                            : "text-theme-ink/55"
-                        }`}
+                        className={`block text-[11px] font-medium uppercase tracking-[0.14em] ${isPopular
+                          ? "text-theme-on-dark/50"
+                          : "text-theme-ink/55"
+                          }`}
                       >
                         What&rsquo;s included
                       </span>
@@ -123,16 +115,14 @@ export function PricingPreview() {
                         {plan.included.map((item) => (
                           <li
                             key={item}
-                            className={`flex items-start gap-2.5 text-[14px] leading-[1.45] ${
-                              isPopular
-                                ? "text-theme-on-dark/85"
-                                : "text-theme-ink/85"
-                            }`}
+                            className={`flex items-start gap-2.5 text-[14px] leading-[1.45] ${isPopular
+                              ? "text-theme-on-dark/85"
+                              : "text-theme-ink/85"
+                              }`}
                           >
                             <Check
-                              className={`mt-[2px] h-4 w-4 shrink-0 ${
-                                isPopular ? "text-champagne" : "text-bronze"
-                              }`}
+                              className={`mt-[2px] h-4 w-4 shrink-0 ${isPopular ? "text-champagne" : "text-bronze"
+                                }`}
                               aria-hidden="true"
                             />
                             <span>{item}</span>
@@ -146,11 +136,10 @@ export function PricingPreview() {
                   <div className="mt-8 pt-2">
                     <Link
                       href={`/contact?plan=${plan.id}`}
-                      className={`inline-flex w-full items-center justify-center rounded-[4px] px-5 py-3.5 text-[14px] font-semibold tracking-[-0.01em] transition-colors duration-200 ${
-                        isPopular
-                          ? "bg-champagne text-theme-dark hover:bg-[var(--color-champagne-deep)]"
-                          : "bg-transparent text-theme-ink border border-theme-ink/25 hover:bg-theme-dark hover:text-theme-on-dark hover:border-theme-dark"
-                      }`}
+                      className={`inline-flex w-full items-center justify-center rounded-[4px] px-5 py-3.5 text-[14px] font-semibold tracking-[-0.01em] transition-colors duration-200 ${isPopular
+                        ? "bg-champagne text-theme-dark hover:bg-[var(--color-champagne-deep)]"
+                        : "bg-transparent text-theme-ink border border-theme-ink/25 hover:bg-theme-dark hover:text-theme-on-dark hover:border-theme-dark"
+                        }`}
                     >
                       {plan.ctaLabel} →
                     </Link>

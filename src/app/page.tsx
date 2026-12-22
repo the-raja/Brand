@@ -349,10 +349,12 @@ export default function HomePage() {
             </div>
           </Reveal>
 
-          <div className="mt-14 md:mt-16">
-            <ProjectShowcase projects={CONCEPT_PROJECTS} />
-          </div>
+          <div className="mt-14 md:mt-16" />
         </Container>
+
+        <div className="w-full px-3">
+          <ProjectShowcase projects={CONCEPT_PROJECTS} />
+        </div>
       </Section>
 
       {/* PRICING PREVIEW */}
