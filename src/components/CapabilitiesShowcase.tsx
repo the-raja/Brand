@@ -52,7 +52,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
       data-theme="white"
       className="relative bg-theme-light text-theme-ink border-t border-theme-ink/12 py-[72px] md:py-[96px] lg:py-[112px]"
     >
-      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-8 lg:px-10 xl:px-12">
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-10 xl:px-12">
         {/* Centered Header */}
         <div className="text-center mb-10 md:mb-12">
           <p className="text-[12px] md:text-[13px] font-medium uppercase tracking-[0.14em] text-theme-ink/60">
@@ -68,7 +68,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
           role="region"
           aria-label="Our capabilities showcase"
           onKeyDown={handleKeyDown}
-          className="hidden lg:flex items-stretch gap-2.5 xl:gap-3 h-[416px] xl:h-[480px] w-full rounded-[26px] xl:rounded-[30px] bg-[#111316] p-2.5 xl:p-3 border border-white/10 shadow-[0_36px_90px_-32px_rgba(12,14,18,0.55)]"
+          className="hidden lg:flex items-stretch gap-2.5 xl:gap-3 h-[450px] xl:h-[550px] w-full rounded-[26px] xl:rounded-[30px] bg-[#111316] p-2.5 xl:p-3 border border-white/10 shadow-[0_36px_90px_-32px_rgba(12,14,18,0.55)]"
         >
           {services.map((service, index) => {
             const isActive = index === activeIndex;

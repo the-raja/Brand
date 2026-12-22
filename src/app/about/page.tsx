@@ -141,11 +141,16 @@ export default function AboutPage() {
                     : ""
                 } ${idx > 0 ? "md:pl-8" : ""}`}
               >
-                <span className="block font-[family-name:var(--font-manrope)] text-[36px] md:text-[44px] font-bold tracking-[-0.03em] leading-none text-theme-ink/20">
-                  {step.number}
-                </span>
+                <div className="flex items-baseline gap-3">
+                  <span className="font-[family-name:var(--font-manrope)] text-[36px] md:text-[44px] font-bold tracking-[-0.03em] leading-none text-theme-ink/20">
+                    {step.number}
+                  </span>
+                  <span className="text-[12px] md:text-[13px] font-semibold uppercase tracking-[0.14em] text-theme-ink/55">
+                    {step.title}
+                  </span>
+                </div>
                 <h3 className="mt-6 font-[family-name:var(--font-manrope)] text-[26px] md:text-[32px] font-semibold tracking-[-0.025em] leading-[1.15] text-theme-ink">
-                  {step.title}
+                  {step.subtitle}
                 </h3>
                 <p className="mt-3.5 max-w-[340px] text-[14px] md:text-[15px] font-normal leading-[1.65] text-theme-ink/70">
                   {step.description}

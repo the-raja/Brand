@@ -9,6 +9,7 @@ import { WhyWorkWithUs } from "@/components/WhyWorkWithUs";
 import { CapabilitiesShowcase } from "@/components/CapabilitiesShowcase";
 import { IndustryRow } from "@/components/IndustryRow";
 import { ProjectShowcase } from "@/components/ProjectShowcase";
+import { PricingPreview } from "@/components/PricingPreview";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FinalCta } from "@/components/FinalCta";
 import { SOLUTIONS } from "@/data/solutions";
@@ -16,7 +17,7 @@ import { CONCEPT_PROJECTS } from "@/data/work";
 import { FAQ_ITEMS } from "@/data/faq";
 import {
   PROCESS_STEPS,
-  ENGAGEMENT_MODELS,
+  PARTNER_PRINCIPLES,
 } from "@/data/site";
 
 const HOMEPAGE_SERVICES = [
@@ -25,7 +26,7 @@ const HOMEPAGE_SERVICES = [
     category: "Search & AI",
     title: "SEO, AEO & GEO",
     description:
-      "Rank on Google, and show up when your customers ask ChatGPT, Gemini or Perplexity who to hire.",
+      "Rank on Google—and show up when customers ask ChatGPT, Gemini, or Perplexity who to hire.",
     deliverables: [
       "Technical SEO audits & schema architecture",
       "Answer-engine & AI citation optimization",
@@ -41,7 +42,7 @@ const HOMEPAGE_SERVICES = [
     category: "Paid Acquisition",
     title: "Performance Marketing",
     description:
-      "Meta and Google ads that bring buyers, not just clicks. We track every dollar to a lead or a sale.",
+      "Meta and Google ads built for buyers, not just clicks. Every dollar is tracked to a real lead or sale.",
     deliverables: [
       "Google Search, Shopping & Meta ad campaigns",
       "Conversion tracking & CRM pipeline attribution",
@@ -57,7 +58,7 @@ const HOMEPAGE_SERVICES = [
     category: "Web Engineering",
     title: "Website Development",
     description:
-      "Fast, mobile-first websites built to turn visitors into calls and orders.",
+      "Fast, mobile-first websites engineered to turn visitors into calls and orders.",
     deliverables: [
       "Custom Next.js & headless CMS builds",
       "Core Web Vitals & mobile speed optimization",
@@ -73,7 +74,7 @@ const HOMEPAGE_SERVICES = [
     category: "Custom Software",
     title: "Software Development",
     description:
-      "Custom tools, dashboards and apps, built by our in-house developers.",
+      "Custom tools, dashboards, and apps built directly by our in-house developers.",
     deliverables: [
       "Client portals & internal operations dashboards",
       "API integrations & custom backend services",
@@ -89,7 +90,7 @@ const HOMEPAGE_SERVICES = [
     category: "Automation",
     title: "Workflow Automation",
     description:
-      "We connect your CRM, email, WhatsApp and spreadsheets with n8n so the busywork runs on its own.",
+      "We connect your CRM, email, WhatsApp, and spreadsheets with n8n so the busywork runs itself.",
     deliverables: [
       "n8n workflow orchestration & webhook routing",
       "WhatsApp, email & CRM lead follow-up automation",
@@ -105,7 +106,7 @@ const HOMEPAGE_SERVICES = [
     category: "Media & Film",
     title: "Media Planning & Films",
     description:
-      "TV spots, brand films and media buys planned around your budget, not ours.",
+      "TV spots, brand films, and media buys built around your budget, not ours.",
     deliverables: [
       "Brand films, commercial shoots & ad creative",
       "Cross-channel TV, digital & OOH media buying",
@@ -133,7 +134,7 @@ export default function HomePage() {
             alt="Architectural glass-partitioned creative and technology consultancy studio"
             fill
             priority
-            sizes="100vw"
+            sizes="10vw"
             className="object-cover object-center"
           />
         </div>
@@ -222,26 +223,32 @@ export default function HomePage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         <div className="lg:col-span-7">
           <p className="text-[12px] md:text-[13px] font-medium uppercase tracking-[0.14em] text-theme-ink/55">
-            THE CHALLENGE
+            The Challenge
           </p>
           <h2 className="mt-5 font-[family-name:var(--font-manrope)] text-[36px] sm:text-[44px] md:text-[52px] lg:text-[clamp(2.85rem,4.8vw,5.25rem)] font-bold tracking-[-0.035em] leading-[1.04] text-theme-ink">
-            You&rsquo;ve probably been facing this Before.
+            Chances are, you&rsquo;ve been down this road before.
           </h2>
         </div>
 
         <div className="lg:col-span-5 lg:pt-10 max-w-[520px] space-y-6 text-[clamp(0.95rem,1.15vw,1.15rem)] font-normal leading-[1.68] text-theme-ink/75">
           <p>
-            You&apos;ve got one team handling your website, another running ads,
-            someone else managing SEO and a collection of tools that barely talk
-            to each other.
+            You bring on an agency at $3,000 a month. What you get is a junior
+            account manager, a monthly PDF report, and a lot of talk about
+            &ldquo;optimizing&rdquo;&mdash;while your phone isn&rsquo;t ringing
+            any more than it did before.
           </p>
           <p>
-            Leads get missed. Reports don&apos;t tell the whole story. Routine
-            work takes up hours that could be spent growing the business.
+            So you pivot to a freelancer. It saves money upfront, until they go
+            quiet halfway through the project.
+          </p>
+          <p>
+            Now it&rsquo;s 11 pm, and you&rsquo;re trying to figure out your own
+            marketing between invoices and customer calls&mdash;wondering if any
+            of it is actually moving the needle.
           </p>
           <p className="pt-1 font-medium text-theme-ink">
-            It isn&apos;t a lack of tools. It&apos;s a lack of connection
-            between them.
+            It does work. You just haven&rsquo;t worked with a partner who
+            treats your business like their own.
           </p>
         </div>
       </div>
@@ -257,7 +264,7 @@ export default function HomePage() {
         {/* Moved to Right on Desktop (cols 8–12) */}
         <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1">
           <h2 className="mt-5 font-[family-name:var(--font-manrope)] text-[36px] sm:text-[44px] md:text-[52px] lg:text-[clamp(2.85rem,4.8vw,5.25rem)] font-bold tracking-[-0.035em] leading-[1.04] text-theme-ink">
-            Everyone working towards the same goal.
+            Built for businesses your size.
           </h2>
         </div>
 
@@ -265,18 +272,19 @@ export default function HomePage() {
         <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:pt-8 max-w-[560px]">
           <div className="space-y-6 text-[clamp(0.95rem,1.15vw,1.15rem)] font-normal leading-[1.7] text-theme-ink/75">
             <p className="text-[12px] md:text-[13px] font-medium uppercase tracking-[0.14em] text-theme-ink/60">
-              A BETTER WAY TO WORK
+              The Solution
             </p>
             <p>
-              We connect the pieces that move your business forward. From
-              attracting the right customers to building the websites,
-              technology and automated systems that help you serve them.
+              Big agencies need $10,000-a-month retainers just to keep their
+              doors open. We built our model for owners who care about every
+              hard-earned dollar&mdash;because we&rsquo;re business owners
+              ourselves.
             </p>
             <p>
-              No disconnected efforts. No unnecessary complexity.{" "}
-              <span className="font-medium text-theme-ink">
-                Just a clearer way to get things done.
-              </span>
+              Instead of leaving you to juggle disconnected tools and scattered
+              vendors, we step in as your single, integrated
+              partner&mdash;bringing automation, technology, and growth
+              marketing together under one roof.
             </p>
           </div>
 
@@ -361,6 +369,9 @@ export default function HomePage() {
         </Container>
       </Section>
 
+      {/* PRICING PREVIEW */}
+      <PricingPreview />
+
       {/* SECTION 09 — PARTNERSHIPS */}
       <Section theme="white" topDivider>
         <Container>
@@ -371,16 +382,32 @@ export default function HomePage() {
                   FOR AGENCIES &amp; PARTNERS
                 </p>
                 <h2 className="mt-4 font-[family-name:var(--font-manrope)] text-[28px] sm:text-[34px] md:text-[40px] font-semibold tracking-[-0.025em] leading-[1.15] text-theme-ink">
-                  You bring the clients. We&apos;ll help deliver the work.
+                  Run an agency? We&rsquo;ll be the team behind your team.
                 </h2>
               </div>
 
               <div className="lg:col-span-5 lg:col-start-8 lg:pt-8 max-w-[520px]">
                 <p className="text-[clamp(0.95rem,1.15vw,1.15rem)] font-normal leading-[1.7] text-theme-ink/75">
-                  Expand your services without expanding your team. We provide
-                  the technical and creative execution behind your brand, with
-                  clear scopes and dependable delivery.
+                  Offer SEO, ads, websites, and automation under your own brand.
+                  We handle the delivery quietly in the background with your
+                  logo on every report&mdash;your clients never hear our name.
                 </p>
+                <ul className="mt-6 space-y-2.5 border-t border-theme-ink/12 pt-5 text-[14px] md:text-[15px] text-theme-ink/80">
+                  {[
+                    "Fully white-labeled reports and dashboards",
+                    "NDA signed before the first brief",
+                    "Partner pricing that protects your margins",
+                    "Expand your services without adding headcount",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="mt-[8px] h-1.5 w-1.5 shrink-0 rounded-full bg-champagne"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
                 <div className="mt-8">
                   <ButtonLink href="/partnerships" theme="white" variant="text">
                     Explore partnership opportunities →
@@ -404,7 +431,7 @@ export default function HomePage() {
             />
           </Reveal>
 
-          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 border-t border-theme-ink/15">
+          <div className="mt-14 grid grid-cols-1 items-center md:grid-cols-3 border-t border-theme-ink/15">
             {PROCESS_STEPS.map((step, idx) => (
               <Reveal key={step.number} delay={idx * 0.05}>
                 <div
@@ -414,11 +441,16 @@ export default function HomePage() {
                       : ""
                   } ${idx > 0 ? "md:pl-8" : ""}`}
                 >
-                  <span className="block font-[family-name:var(--font-manrope)] text-[36px] md:text-[44px] font-bold tracking-[-0.03em] leading-none text-theme-ink/20">
-                    {step.number}
-                  </span>
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-[family-name:var(--font-manrope)] text-[36px] md:text-[44px] font-bold tracking-[-0.03em] leading-none text-theme-ink/20">
+                      {step.number}{". "}{step.title}
+                    </span>
+                    <span className="text-[12px] md:text-[13px] font-semibold uppercase tracking-[0.14em] text-theme-ink/55">
+                      
+                    </span>
+                  </div>
                   <h3 className="mt-6 font-[family-name:var(--font-manrope)] text-[26px] md:text-[32px] font-semibold tracking-[-0.025em] leading-[1.15] text-theme-ink">
-                    {step.title}
+                    {step.subtitle}
                   </h3>
                   <p className="mt-3.5 max-w-[340px] text-[14px] md:text-[15px] font-normal leading-[1.65] text-theme-ink/70">
                     {step.description}
@@ -438,33 +470,31 @@ export default function HomePage() {
               theme="white"
               layout="split"
               displayScale="editorial"
-              label="WORKING TOGETHER"
-              headline="A setup that makes sense for your business."
-              description="Start with a focused requirement or bring us in as your ongoing growth partner."
+              label="What “Partner” Means Here"
+              headline="We don’t do “agency.” We do partnership."
+              description="Your goals go in the contract. Before we start, we agree on the numbers that matter to you: leads, sales, traffic or cost per lead. We write them into the agreement we both sign."
             />
           </Reveal>
 
-          <div className="mt-14 border-t border-theme-ink/15">
-            {ENGAGEMENT_MODELS.map((model) => (
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 border-t border-theme-ink/15">
+            {PARTNER_PRINCIPLES.map((item, idx) => (
               <div
-                key={model.label}
-                className="border-b border-theme-ink/15 py-8 md:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
+                key={item.label}
+                className={`border-b border-theme-ink/15 py-6 md:py-7 ${
+                  idx % 2 === 0 ? "md:border-r md:pr-8" : "md:pl-8"
+                }`}
               >
-                <div className="md:col-span-4">
-                  <h3 className="text-[13px] font-semibold uppercase tracking-[0.14em] text-theme-ink">
-                    {model.label}
-                  </h3>
-                </div>
-                <div className="md:col-span-8">
-                  <p className="max-w-[580px] text-[clamp(0.95rem,1.1vw,1.08rem)] font-normal leading-[1.68] text-theme-ink/72">
-                    {model.description}
-                  </p>
-                </div>
+                <h3 className="text-[12px] md:text-[13px] font-semibold uppercase tracking-[0.14em] text-theme-ink">
+                  {item.label}
+                </h3>
+                <p className="mt-2 max-w-[460px] text-[14px] md:text-[15px] font-normal leading-[1.6] text-theme-ink/72">
+                  {item.description}
+                </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-10">
+          <div className="mt-8">
             <ButtonLink href="/contact" theme="white" variant="text">
               Discuss your requirements →
             </ButtonLink>

@@ -146,11 +146,11 @@ export function WhyWorkWithUs({ elevateCards = false }: WhyWorkWithUsProps) {
             {/* Bottom Editorial Copy */}
             <div>
               <h3 className="font-[family-name:var(--font-manrope)] text-[24px] lg:text-[26px] font-bold tracking-[-0.025em] leading-[1.16] text-theme-on-dark">
-                Experienced people. Lower overhead.
+                Lower costs, same skills.
               </h3>
               <p className="mt-3 text-[14px] md:text-[15px] font-normal leading-[1.64] text-theme-on-dark/74">
-                Our team keeps operating costs lean. We pass that advantage on
-                to our clients, not just our margins.
+                We&rsquo;re based in India, where overhead is a fraction of New
+                York, London, or Dubai. We pass those savings straight to you.
               </p>
             </div>
           </article>
@@ -176,11 +176,12 @@ export function WhyWorkWithUs({ elevateCards = false }: WhyWorkWithUsProps) {
               </span>
 
               <h3 className="mt-5 font-[family-name:var(--font-manrope)] text-[24px] lg:text-[26px] font-bold tracking-[-0.025em] leading-[1.16] text-theme-on-dark">
-                Work with the people doing the work.
+                Nobody in the middle.
               </h3>
               <p className="mt-3 text-[14px] md:text-[15px] font-normal leading-[1.64] text-theme-on-dark/74">
-                No account-management layers or unnecessary handoffs. You work
-                directly with the team responsible for delivering your results.
+                You work directly with the people doing the job&mdash;not an
+                account manager forwarding emails. Automation handles the
+                coordination.
               </p>
             </div>
 
@@ -371,12 +372,11 @@ export function WhyWorkWithUs({ elevateCards = false }: WhyWorkWithUsProps) {
             {/* Bottom Editorial Copy */}
             <div>
               <h3 className="font-[family-name:var(--font-manrope)] text-[24px] lg:text-[26px] font-bold tracking-[-0.025em] leading-[1.16] text-theme-on-dark">
-                More thinking. Less busywork.
+                Machines do the busywork.
               </h3>
               <p className="mt-3 text-[14px] md:text-[15px] font-normal leading-[1.64] text-theme-on-dark/74">
-                We automate repetitive tasks and reporting, keeping our time
-                focused on strategy, problem-solving and work that moves your
-                business forward.
+                We automate reporting and repeat tasks so your budget pays for
+                real strategy and experience, not copy-pasted AI filler.
               </p>
             </div>
           </article>
