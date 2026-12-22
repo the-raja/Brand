@@ -6,6 +6,9 @@ export const SITE_CONFIG = {
   contactEmailHref: "/contact",
   linkedInPlaceholder: "LinkedIn — [Company Profile Placeholder]",
   locationSummary: "Serving businesses across the US, UK, Europe, Australia and India.",
+  calNamespace: "30min",
+  calLink: process.env.NEXT_PUBLIC_CAL_LINK || "workwithus/30min",
+  calConfig: '{"layout":"month_view","theme":"dark","name":"","email":""}',
 } as const;
 
 export const NAV_LINKS = [
@@ -57,43 +60,47 @@ export const WHY_BRAND_PILLARS = [
 export const PROCESS_STEPS = [
   {
     number: "01",
-    title: "Understand",
+    title: "UNDERSTAND",
     subtitle: "A free 30-minute call",
     description:
-      "A free 30-minute call to learn your goals and what’s in the way.",
+      "To learn your goals, current setup, and what’s standing in the way.",
   },
   {
     number: "02",
-    title: "BUILD",
-    subtitle: "Clear scope, in writing",
+    title: "SCOPE",
+    subtitle: "Clear plan, in writing",
     description:
-      "Within 3 working days, you get a written plan, fixed price, and clear timeline before we start.",
+      "Within 3 working days, you get a fixed price, deliverables, and timeline before we start.",
   },
   {
     number: "03",
     title: "DELIVER",
     subtitle: "Weekly progress",
     description:
-      "We deliver, review weekly progress, and identify what should happen next.",
+      "We build, launch, review weekly progress, and plan what happens next.",
   },
 ] as const;
 
 export const PARTNER_PRINCIPLES = [
   {
+    icon: "lock",
     label: "NO LOCK-IN.",
     description:
-      "Stay because it works. Leave anytime with [X] days’ notice—no fees, no hostage logins.",
+      "Stay because it works. Leave anytime with 30 days’ notice—no fees, no hostage logins.",
   },
   {
+    icon: "shield",
     label: "TOTAL CONFIDENTIALITY.",
     description: "We sign an NDA before you share a single file.",
   },
   {
+    icon: "file-text",
     label: "PLAIN-ENGLISH UPDATES.",
     description:
       "Weekly recaps on what changed and what’s next. No 40-page reports.",
   },
   {
+    icon: "key",
     label: "100% OWNERSHIP.",
     description: "Every page, post, and design belongs to you.",
   },

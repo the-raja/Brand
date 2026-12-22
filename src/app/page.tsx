@@ -229,23 +229,20 @@ export default function HomePage() {
 
         <div className="lg:col-span-5 lg:pt-10 max-w-[520px] space-y-6 text-[clamp(0.95rem,1.15vw,1.15rem)] font-normal leading-[1.68] text-theme-ink/75">
           <p>
-            You bring on an agency at $3,000 a month. What you get is a junior
-            account manager, a monthly PDF report, and a lot of talk about
-            &ldquo;optimizing&rdquo;&mdash;while your phone isn&rsquo;t ringing
-            any more than it did before.
+            You pay an agency $3,000 a month and get a junior manager, a monthly
+            PDF, and vague talk of &ldquo;optimizing&rdquo;&mdash;while your
+            phone barely rings.
           </p>
           <p>
-            So you pivot to a freelancer. It saves money upfront, until they go
-            quiet halfway through the project.
+            So you hire a freelancer. Cheaper, until they vanish halfway through.
           </p>
           <p>
-            Now it&rsquo;s 11 pm, and you&rsquo;re trying to figure out your own
-            marketing between invoices and customer calls&mdash;wondering if any
-            of it is actually moving the needle.
+            Now it&rsquo;s 11 pm, and you&rsquo;re running your own marketing
+            between invoices and calls, wondering if any of it works.
           </p>
           <p className="pt-1 font-medium text-theme-ink">
-            It does work. You just haven&rsquo;t worked with a partner who
-            treats your business like their own.
+            It does. You just need a partner who treats your business like their
+            own.
           </p>
         </div>
       </div>
@@ -272,16 +269,14 @@ export default function HomePage() {
               The Solution
             </p>
             <p>
-              Big agencies need $10,000-a-month retainers just to keep their
-              doors open. We built our model for owners who care about every
-              hard-earned dollar&mdash;because we&rsquo;re business owners
-              ourselves.
+              Big agencies need $10,000-a-month retainers to survive. We built
+              our model for owners who watch every dollar&mdash;because
+              we&rsquo;re business owners too.
             </p>
             <p>
-              Instead of leaving you to juggle disconnected tools and scattered
-              vendors, we step in as your single, integrated
-              partner&mdash;bringing automation, technology, and growth
-              marketing together under one roof.
+              Instead of leaving you to juggle scattered vendors and
+              disconnected tools, we act as one integrated partner&mdash;bringing
+              automation, tech, and growth marketing under one roof.
             </p>
           </div>
 
