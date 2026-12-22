@@ -9,23 +9,22 @@ interface ProjectShowcaseProps {
 
 const SHORT_SUBTITLES: Record<string, string> = {
   "concept-web-platform":
-    "Editorial corporate web architecture & consultation routing.",
+    "Editorial corporate web architecture and consultation routing.",
   "concept-automation-system":
-    "Automated inbound triage, AI summaries & CRM sync.",
+    "Automated inbound triage, AI summaries and CRM sync.",
   "concept-growth-architecture":
-    "High-contrast campaign creative & pipeline attribution.",
+    "High-contrast campaign creative and pipeline attribution.",
   "concept-brand-identity":
-    "Restrained typographic & grid identity for B2B brands.",
+    "Restrained typographic and grid identity for B2B brands.",
 };
 
-function getBentoClasses(index: number): string {
-  // Row 1: Card 1 (7) + Card 4 (5)
-  // Row 2: Card 2 (5) + Card 3 (7)
-  if (index === 0) return "lg:col-span-7 lg:order-1";
-  if (index === 3) return "lg:col-span-5 lg:order-2";
-  if (index === 1) return "lg:col-span-5 lg:order-3";
-  if (index === 2) return "lg:col-span-7 lg:order-4";
-  return "lg:col-span-6";
+// Checkerboard rhythm matching Apple's 2-column 520px promo grid:
+// Row 1: Light (top copy + bottom visual) | Dark (top title + center visual + bottom copy/CTAs)
+// Row 2: Dark (top title + center visual + bottom copy/CTAs) | Light (top copy + bottom visual)
+function isDarkTile(index: number): boolean {
+  const row = Math.floor(index / 2);
+  const col = index % 2;
+  return (row + col) % 2 === 1;
 }
 
 export function ProjectShowcase({
@@ -33,106 +32,122 @@ export function ProjectShowcase({
   showFullDetails = false,
 }: ProjectShowcaseProps) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-stretch">
       {projects.map((project, index) => {
-        const bentoClasses = getBentoClasses(index);
+        const dark = isDarkTile(index);
+        const subtitle = SHORT_SUBTITLES[project.id] ?? project.summary;
 
-        if (showFullDetails) {
+        // Shared Apple-style pill CTAs in Obsidian & Champagne theme
+        const ctaGroup = (
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+            {showFullDetails ? (
+              <Link
+                href="/contact"
+                className={`inline-flex items-center justify-center rounded-full px-4.5 py-[7px] text-[13px] font-medium tracking-[-0.01em] transition-colors duration-200 ${
+                  dark
+                    ? "bg-champagne text-theme-dark hover:bg-champagne-soft"
+                    : "bg-theme-dark text-theme-on-dark hover:bg-theme-dark-accent"
+                }`}
+              >
+                Build similar
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href={`/work#${project.id}`}
+                  className={`inline-flex items-center justify-center rounded-full px-4.5 py-[7px] text-[13px] font-medium tracking-[-0.01em] transition-colors duration-200 ${
+                    dark
+                      ? "bg-champagne text-theme-dark hover:bg-champagne-soft"
+                      : "bg-theme-dark text-theme-on-dark hover:bg-theme-dark-accent"
+                  }`}
+                >
+                  Learn more
+                </Link>
+                <Link
+                  href="/contact"
+                  className={`inline-flex items-center justify-center rounded-full border px-4.5 py-[7px] text-[13px] font-medium tracking-[-0.01em] transition-colors duration-200 ${
+                    dark
+                      ? "border-champagne/60 text-champagne hover:bg-champagne hover:text-theme-dark"
+                      : "border-theme-ink/35 text-theme-ink hover:bg-theme-dark hover:text-theme-on-dark hover:border-theme-dark"
+                  }`}
+                >
+                  Build similar
+                </Link>
+              </>
+            )}
+          </div>
+        );
+
+        // Dark tile layout — matches Apple Watch Series 12 tile:
+        // Title at top -> centered visual in middle -> subtitle + CTAs at bottom
+        if (dark) {
           return (
             <article
               key={project.id}
               id={project.id}
-              className={`scroll-mt-28 group h-full flex flex-col rounded-2xl bg-theme-dark text-theme-on-dark border border-theme-on-dark/12 p-5 sm:p-6 ${bentoClasses}`}
+              className="scroll-mt-28 group relative flex flex-col items-center justify-between overflow-hidden rounded-none bg-[#0A0C0E] text-theme-on-dark h-[480px] md:h-[520px] px-6 sm:px-10 pt-9 sm:pt-10 pb-8 sm:pb-9"
             >
-              <div className="rounded-xl overflow-hidden mb-5">
-                <ConceptMockup project={project} />
-              </div>
-
-              <div className="flex flex-1 flex-col">
-                <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-theme-on-dark/65">
-                  {project.number} · {project.category}
-                </span>
-
-                <h3 className="mt-2 font-[family-name:var(--font-manrope)] text-xl lg:text-2xl font-semibold tracking-[-0.025em] leading-tight text-theme-on-dark">
+              {/* Top Title */}
+              <div className="relative z-10 text-center">
+                <h3 className="font-[family-name:var(--font-manrope)] text-[26px] sm:text-[32px] lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.08] text-white text-balance">
                   {project.title}
                 </h3>
+              </div>
 
-                <p className="mt-2 mb-5 text-sm text-theme-on-dark/80 leading-relaxed">
-                  {project.summary}
-                </p>
-
-                <div className="mt-auto pt-5 border-t border-theme-on-dark/12 space-y-4">
-                  <p className="text-sm leading-relaxed text-theme-on-dark/75">
-                    {project.architectureNote}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.scope.map((item) => (
-                      <span
-                        key={item}
-                        className="text-xs text-theme-on-dark/80 border border-theme-on-dark/15 rounded-md px-3 py-1"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
+              {/* Center Visual */}
+              <Link
+                href={`/work#${project.id}`}
+                aria-label={`View ${project.title}`}
+                className="relative z-10 my-auto w-[84%] sm:w-[76%] max-w-[400px] block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+              >
+                <div className="rounded-[10px] overflow-hidden border border-white/12 shadow-[0_18px_48px_-14px_rgba(0,0,0,0.8)] [&>div]:!rounded-none [&>div]:!border-0">
+                  <ConceptMockup project={project} />
                 </div>
+              </Link>
+
+              {/* Bottom Subtitle + CTAs */}
+              <div className="relative z-10 flex flex-col items-center text-center">
+                <p className="max-w-[380px] text-[15px] sm:text-[16px] font-normal leading-[1.38] text-white/82 text-balance">
+                  {subtitle}
+                </p>
+                {ctaGroup}
               </div>
             </article>
           );
         }
 
-        const shortSubtitle =
-          SHORT_SUBTITLES[project.id] ?? project.summary;
-
+        // Light tile layout — matches Apple iPad tile:
+        // Title + subtitle + CTAs at top -> centered visual rising cleanly below
         return (
-          <Link
+          <article
             key={project.id}
             id={project.id}
-            href={`/work#${project.id}`}
-            className={`scroll-mt-28 group relative block overflow-hidden rounded-2xl h-[380px] lg:h-[420px] cursor-pointer bg-theme-dark border border-theme-on-dark/12 ${bentoClasses}`}
+            className="scroll-mt-28 group relative flex flex-col items-center justify-between overflow-hidden rounded-none bg-[#F6F4ED] text-theme-ink h-[480px] md:h-[520px] px-6 sm:px-10 pt-9 sm:pt-11 pb-5 sm:pb-6"
           >
-            {/* Full-Bleed Top-Anchored Visual Background */}
-            <div className="absolute inset-0 w-full h-full transition-transform duration-500 ease-out group-hover:scale-105 [&>div]:!aspect-auto [&>div]:!h-full [&>div]:!w-full [&>div]:!rounded-none [&>div]:!border-0 [&>div]:pt-4 [&_img]:object-top">
-              <ConceptMockup project={project} />
+            {/* Top Centered Copy + CTAs */}
+            <div className="relative z-10 flex flex-col items-center text-center">
+              <h3 className="font-[family-name:var(--font-manrope)] text-[28px] sm:text-[34px] lg:text-[38px] font-bold tracking-[-0.03em] leading-[1.06] text-theme-ink text-balance">
+                {project.title}
+              </h3>
+
+              <p className="mt-2 max-w-[380px] text-[15px] sm:text-[17px] font-normal leading-[1.35] text-theme-ink/78 text-balance">
+                {subtitle}
+              </p>
+
+              {ctaGroup}
             </div>
 
-            {/* Tight Bottom-Anchored Gradient Scrim (Top Half Untinted) */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 z-[1]"
-              style={{
-                background:
-                  "linear-gradient(0deg, color-mix(in srgb, var(--color-theme-dark) 98%, transparent) 0%, color-mix(in srgb, var(--color-theme-dark) 82%, transparent) 24%, color-mix(in srgb, var(--color-theme-dark) 36%, transparent) 40%, transparent 52%)",
-              }}
-            />
-
-            {/* Compact Bottom-Left Text Overlay */}
-            <div className="relative z-10 h-full flex flex-col justify-end p-6">
-              <div className="max-w-md">
-                <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-theme-on-dark/70">
-                  {project.number}
-                </span>
-
-                <h3 className="mt-1 font-[family-name:var(--font-manrope)] text-xl lg:text-2xl font-semibold tracking-[-0.025em] leading-tight text-theme-on-dark">
-                  {project.title}
-                </h3>
-
-                <p className="mt-1.5 text-sm leading-snug text-theme-on-dark/80">
-                  {shortSubtitle}
-                </p>
-
-                <span className="mt-3.5 inline-flex items-center gap-1.5 text-xs font-medium text-champagne transition-colors duration-200 group-hover:text-theme-on-dark">
-                  <span>View concept architecture</span>
-                  <span
-                    aria-hidden="true"
-                    className="inline-block transition-transform duration-200 group-hover:translate-x-1"
-                  >
-                    →
-                  </span>
-                </span>
+            {/* Bottom Centered Floating Visual */}
+            <Link
+              href={`/work#${project.id}`}
+              aria-label={`View ${project.title}`}
+              className="relative z-10 mt-auto w-[84%] sm:w-[76%] max-w-[400px] block pt-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 group-hover:scale-[1.02]"
+            >
+              <div className="rounded-[10px] overflow-hidden border border-theme-ink/10 shadow-[0_14px_38px_-14px_rgba(23,23,23,0.22)] [&>div]:!rounded-none [&>div]:!border-0">
+                <ConceptMockup project={project} />
               </div>
-            </div>
-          </Link>
+            </Link>
+          </article>
         );
       })}
     </div>

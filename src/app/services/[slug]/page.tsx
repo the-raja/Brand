@@ -6,8 +6,10 @@ import { Container } from "@/components/Container";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ButtonLink } from "@/components/Button";
 import { FinalCta } from "@/components/FinalCta";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { ServicePreview } from "@/components/ServicePreview";
 import { SERVICES, getServiceBySlug } from "@/data/services";
+import { getServiceFaqs } from "@/data/faq";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -39,6 +41,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   const relatedServices = service.connectedWith
     .map((relSlug) => getServiceBySlug(relSlug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+  const faqs = getServiceFaqs(service.slug);
 
   return (
     <>
@@ -207,6 +211,24 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   </div>
                 </div>
               ) : null}
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section theme="navy">
+        <Container>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+            <div className="lg:col-span-4 lg:sticky lg:top-28">
+              <SectionHeader
+                theme="navy"
+                label="COMMON QUESTIONS"
+                headline={`${service.title} FAQs.`}
+              />
+            </div>
+
+            <div className="lg:col-span-7 lg:col-start-6">
+              <FaqAccordion items={faqs} />
             </div>
           </div>
         </Container>

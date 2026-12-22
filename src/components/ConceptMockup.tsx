@@ -10,9 +10,9 @@ export function ConceptMockup({ project }: ConceptMockupProps) {
 
   if (variant === "web-platform") {
     return (
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-theme-ink/15 bg-theme-light p-4 sm:p-5 flex flex-col justify-start text-theme-ink">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-theme-ink/15 bg-theme-light p-4 sm:p-5 flex flex-col justify-center text-theme-ink">
         {/* Desktop + Mobile Mockup Composition */}
-        <div className="grid grid-cols-12 gap-3 items-end h-[66%]">
+        <div className="grid grid-cols-12 gap-3 items-end h-full">
           {/* Desktop Browser Frame */}
           <div className="col-span-9 h-full border border-theme-ink/20 bg-theme-light text-theme-ink rounded-[2px] flex flex-col overflow-hidden">
             <div className="flex items-center justify-between border-b border-theme-ink/12 px-3 py-1.5 bg-theme-light">
@@ -96,8 +96,8 @@ export function ConceptMockup({ project }: ConceptMockupProps) {
 
   if (variant === "automation-system") {
     return (
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-theme-ink/15 bg-theme-light p-4 sm:p-5 flex flex-col justify-start text-theme-ink">
-        <div className="grid grid-cols-12 gap-3 items-stretch h-[66%]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-theme-ink/15 bg-theme-light p-4 sm:p-5 flex flex-col justify-center text-theme-ink">
+        <div className="grid grid-cols-12 gap-3 items-stretch h-full">
           {/* Workspace Environment Visual */}
           <div className="col-span-4 relative rounded-[2px] overflow-hidden border border-theme-ink/12 bg-theme-dark">
             <Image
@@ -167,8 +167,8 @@ export function ConceptMockup({ project }: ConceptMockupProps) {
 
   if (variant === "growth-architecture") {
     return (
-      <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-[#202225] p-4 sm:p-5 flex flex-col justify-start text-theme-on-dark">
-        <div className="grid grid-cols-12 gap-3 items-stretch h-[66%]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/10 bg-[#1B1D21] p-4 sm:p-5 flex flex-col justify-center text-theme-on-dark">
+        <div className="grid grid-cols-12 gap-3 items-stretch h-full">
           {/* Campaign Creative Preview Card */}
           <div className="col-span-5 relative rounded-[2px] overflow-hidden border border-theme-on-dark/20 bg-theme-light text-theme-ink flex flex-col">
             <div className="relative flex-1 bg-theme-ink/5">
@@ -216,8 +216,8 @@ export function ConceptMockup({ project }: ConceptMockupProps) {
   }
 
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-theme-ink/15 bg-theme-light p-4 sm:p-5 flex flex-col justify-start text-theme-ink">
-      <div className="grid grid-cols-12 gap-3 items-stretch h-[66%]">
+    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-theme-ink/15 bg-theme-light p-4 sm:p-5 flex flex-col justify-center text-theme-ink">
+      <div className="grid grid-cols-12 gap-3 items-stretch h-full">
         {/* Editorial Print / Brand Specimen Photograph */}
         <div className="col-span-6 relative rounded-[2px] overflow-hidden border border-theme-ink/12 bg-theme-ink/5">
           <Image

@@ -8,10 +8,8 @@ import { Logo } from "./Logo";
 import { Container } from "./Container";
 import { NAV_LINKS } from "@/data/site";
 
-type NavTheme = "navy" | "white" | "stone";
-
-function getInitialThemeForPath(pathname: string): NavTheme {
-  // Pages whose first section is Light (Ivory) instead of Obsidian
+function getInitialThemeForPath(pathname: string): "navy" | "white" {
+  // Pages whose first section is White instead of Midnight Navy
   if (
     pathname.startsWith("/work") ||
     pathname.startsWith("/about") ||
@@ -26,7 +24,7 @@ function getInitialThemeForPath(pathname: string): NavTheme {
 
 export function Navbar() {
   const pathname = usePathname();
-  const [theme, setTheme] = useState<NavTheme>(() =>
+  const [theme, setTheme] = useState<"navy" | "white">(() =>
     getInitialThemeForPath(pathname)
   );
   const [scrolled, setScrolled] = useState(false);
@@ -40,9 +38,7 @@ export function Navbar() {
     for (const section of sections) {
       const rect = section.getBoundingClientRect();
       if (rect.top <= probeY && rect.bottom > probeY) {
-        const raw = section.dataset.theme;
-        const nextTheme: NavTheme =
-          raw === "stone" ? "stone" : raw === "white" ? "white" : "navy";
+        const nextTheme = section.dataset.theme === "navy" ? "navy" : "navy";
         setTheme(nextTheme);
         return;
       }
@@ -80,19 +76,14 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
-  const effectiveTheme: NavTheme = mobileOpen ? "navy" : theme;
+  const effectiveTheme: "navy" | "white" = mobileOpen ? "navy" : theme;
   const isNavy = effectiveTheme === "navy";
-  const isStone = effectiveTheme === "stone";
 
   const headerBg = isNavy
     ? mobileOpen || scrolled
-      ? "bg-theme-dark/95 backdrop-blur-md text-theme-on-dark"
+      ? "bg-theme-dark text-theme-on-dark"
       : "bg-transparent text-theme-on-dark"
-    : isStone
-      ? "bg-theme-stone/95 backdrop-blur-md text-theme-ink"
-      : scrolled
-        ? "bg-theme-light/95 backdrop-blur-md text-theme-ink"
-        : "bg-theme-light text-theme-ink";
+    : "bg-theme-light text-theme-ink";
 
   const borderClass = isNavy
     ? scrolled
@@ -111,7 +102,7 @@ export function Navbar() {
           aria-label="Primary navigation"
           className="flex h-[65px] md:h-[75px] items-center justify-between"
         >
-          <Logo theme={isNavy ? "navy" : "white"} />
+          <Logo theme={effectiveTheme} />
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-8">
@@ -125,15 +116,13 @@ export function Navbar() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className={`relative py-1.5 text-[14px] font-medium tracking-[-0.01em] transition-opacity duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-full after:origin-left after:transition-transform after:duration-200 ${
-                        isNavy
-                          ? "text-theme-on-dark/85 hover:text-theme-on-dark after:bg-champagne"
-                          : "text-theme-ink/80 hover:text-theme-ink after:bg-theme-ink"
-                      } ${
-                        isActive
+                      className={`relative py-1.5 text-[14px] font-medium tracking-[-0.01em] transition-opacity duration-200 after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-full after:origin-left after:transition-transform after:duration-200 ${isNavy
+                        ? "text-theme-on-dark/85 hover:text-theme-on-dark after:bg-theme-on-dark"
+                        : "text-theme-ink/80 hover:text-theme-ink after:bg-theme-ink"
+                        } ${isActive
                           ? "opacity-100 after:scale-x-100"
                           : "after:scale-x-0 hover:after:scale-x-100"
-                      }`}
+                        }`}
                     >
                       {item.label}
                     </Link>
@@ -143,12 +132,11 @@ export function Navbar() {
             </ul>
 
             <Link
-              href="/contact#schedule-a-call"
-              className={`inline-flex items-center justify-center px-5 py-2.5 text-[14px] font-semibold tracking-[-0.01em] rounded-[2px] transition-colors duration-200 ${
-                isNavy
-                  ? "bg-theme-on-dark text-theme-dark hover:bg-champagne"
-                  : "bg-theme-dark text-theme-on-dark hover:bg-theme-dark-accent"
-              }`}
+              href="/contact"
+              className={`inline-flex items-center justify-center px-5 py-2.5 text-[14px] font-semibold tracking-[-0.01em] rounded-[2px] transition-colors duration-200 ${isNavy
+                ? "bg-theme-on-dark text-theme-dark hover:bg-theme-on-dark/90"
+                : "bg-theme-dark text-theme-on-dark hover:bg-theme-dark-accent"
+                }`}
             >
               Let&apos;s Talk
             </Link>
@@ -161,11 +149,10 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className={`lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-[2px] transition-colors duration-200 ${
-              isNavy
-                ? "text-theme-on-dark hover:bg-theme-on-dark/10"
-                : "text-theme-ink hover:bg-theme-ink/5"
-            }`}
+            className={`lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-[2px] transition-colors duration-200 ${isNavy
+              ? "text-theme-on-dark hover:bg-theme-on-dark/10"
+              : "text-theme-ink hover:bg-theme-ink/5"
+              }`}
           >
             {mobileOpen ? <X size={22} strokeWidth={1.75} /> : <Menu size={22} strokeWidth={1.75} />}
           </button>
@@ -189,9 +176,8 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex items-center justify-between py-5 font-[family-name:var(--font-manrope)] text-[24px] font-semibold tracking-[-0.02em] transition-opacity duration-200 ${
-                        isActive ? "text-theme-on-dark" : "text-theme-on-dark/80 hover:text-theme-on-dark"
-                      }`}
+                      className={`flex items-center justify-between py-5 font-[family-name:var(--font-manrope)] text-[24px] font-semibold tracking-[-0.02em] transition-opacity duration-200 ${isActive ? "text-theme-on-dark" : "text-theme-on-dark/80 hover:text-theme-on-dark"
+                        }`}
                     >
                       <span>{item.label}</span>
                       <span aria-hidden="true" className="text-[18px] text-theme-on-dark/50">
@@ -205,7 +191,7 @@ export function Navbar() {
 
             <div className="pt-8 pb-6">
               <Link
-                href="/contact#schedule-a-call"
+                href="/contact"
                 onClick={() => setMobileOpen(false)}
                 className="flex w-full items-center justify-center bg-theme-on-dark text-theme-dark px-6 py-4 text-[16px] font-semibold rounded-[2px] hover:bg-theme-on-dark/90 transition-colors duration-200"
               >

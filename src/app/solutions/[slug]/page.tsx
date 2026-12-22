@@ -7,8 +7,10 @@ import { Container } from "@/components/Container";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ButtonLink } from "@/components/Button";
 import { FinalCta } from "@/components/FinalCta";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { SOLUTIONS, getSolutionBySlug } from "@/data/solutions";
 import { getServiceBySlug } from "@/data/services";
+import { getSolutionFaqs } from "@/data/faq";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -40,6 +42,8 @@ export default async function SolutionDetailPage({ params }: PageProps) {
   const linkedServices = solution.relevantServices
     .map((sSlug) => getServiceBySlug(sSlug))
     .filter((item): item is NonNullable<typeof item> => Boolean(item));
+
+  const faqs = getSolutionFaqs(solution.slug);
 
   return (
     <>
@@ -202,6 +206,24 @@ export default async function SolutionDetailPage({ params }: PageProps) {
                   </Link>
                 ))}
               </div>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
+      <Section theme="navy">
+        <Container>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+            <div className="lg:col-span-4 lg:sticky lg:top-28">
+              <SectionHeader
+                theme="navy"
+                label="COMMON QUESTIONS"
+                headline={`${solution.title} FAQs.`}
+              />
+            </div>
+
+            <div className="lg:col-span-7 lg:col-start-6">
+              <FaqAccordion items={faqs} />
             </div>
           </div>
         </Container>
