@@ -101,19 +101,19 @@ const HOMEPAGE_SERVICES = [
   },
   {
     number: "06",
-    category: "Media & Film",
-    title: "Media Planning & Films",
+    category: "Creative & Video",
+    title: "Video Editing & Graphic Design",
     description:
-      "TV spots, brand films, and media buys built around your budget, not ours.",
+      "Scroll-stopping video edits, motion graphics, and brand visuals crafted to elevate every campaign.",
     deliverables: [
-      "Brand films, commercial shoots & ad creative",
-      "Cross-channel TV, digital & OOH media buying",
-      "Budget-first reach & frequency planning",
+      "Short-form reels, product videos & ad edits",
+      "Brand identity, social graphics & pitch decks",
+      "Motion design & conversion-ready ad creatives",
     ],
     href: "/services/creative-branding",
     previewSlug: "creative-branding",
-    imageSrc: "/assets/services/media planner.webp",
-    imageAlt: "Media planning and brand film production visual",
+    imageSrc: "/assets/services/video-graphic-design.jpg",
+    imageAlt: "Video editing and graphic design production visual",
   },
 ] as const;
 
