@@ -93,6 +93,28 @@ export function Navbar() {
       ? "border-b border-theme-ink/12"
       : "border-b border-transparent";
 
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+
+    setMobileOpen(false);
+
+    if (pathname === "/") {
+      e.preventDefault();
+      if (window.location.hash) {
+        window.history.replaceState(null, "", "/");
+      }
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+    }
+  };
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-250 ${headerBg} ${borderClass}`}
@@ -102,7 +124,7 @@ export function Navbar() {
           aria-label="Primary navigation"
           className="flex h-[65px] md:h-[75px] items-center justify-between"
         >
-          <Logo theme={effectiveTheme} />
+          <Logo theme={effectiveTheme} onClick={handleLogoClick} />
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-8">

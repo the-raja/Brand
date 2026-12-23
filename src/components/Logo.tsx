@@ -1,17 +1,20 @@
+import type { MouseEventHandler } from "react";
 import Link from "next/link";
 
 interface LogoProps {
   theme?: "navy" | "white";
   className?: string;
+  onClick?: MouseEventHandler<HTMLAnchorElement>;
 }
 
-export function Logo({ theme = "navy", className = "" }: LogoProps) {
+export function Logo({ theme = "navy", className = "", onClick }: LogoProps) {
   const isDarkBg = theme === "navy";
   const fg = isDarkBg ? "var(--color-theme-on-dark)" : "var(--color-theme-ink)";
 
   return (
     <Link
       href="/"
+      onClick={onClick}
       aria-label="Brand — Home"
       className={`inline-flex items-center gap-2.5 group focus-visible:outline-current ${className}`}
     >
