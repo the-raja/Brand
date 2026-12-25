@@ -164,8 +164,8 @@ export function Navbar() {
 
             <Link
               href="/contact#schedule-a-call"
-              className={`inline-flex items-center justify-center px-5 py-2.5 text-[14px] font-semibold tracking-[-0.01em] rounded-[2px] transition-colors duration-200 ${isNavy
-                ? "bg-theme-on-dark text-theme-dark hover:bg-champagne"
+              className={`inline-flex items-center justify-center px-5 py-2.5 text-[14px] font-medium tracking-[-0.01em] rounded-[2px] transition-colors duration-200 ${isNavy
+                ? "border border-theme-on-dark/28 text-theme-on-dark hover:border-champagne hover:text-champagne"
                 : "bg-theme-dark text-theme-on-dark hover:bg-theme-dark-accent"
                 }`}
             >
