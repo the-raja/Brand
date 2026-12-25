@@ -181,7 +181,14 @@ export default function ContactPage() {
                 {hasLiveEmail || hasLiveLinkedIn ? (
                   <div className="space-y-1 text-[13.5px] text-theme-ink/60">
                     {hasLiveEmail ? (
-                      <p>{SITE_CONFIG.contactEmailPlaceholder}</p>
+                      <p>
+                        <a
+                          href={SITE_CONFIG.contactEmailHref}
+                          className="text-theme-ink/80 underline underline-offset-4 decoration-theme-ink/25 hover:text-bronze hover:decoration-bronze transition-colors duration-200"
+                        >
+                          {SITE_CONFIG.contactEmailPlaceholder}
+                        </a>
+                      </p>
                     ) : null}
                     {hasLiveLinkedIn ? (
                       <p>{SITE_CONFIG.linkedInPlaceholder}</p>

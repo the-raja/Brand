@@ -26,17 +26,18 @@ export function Footer() {
 
             <div className="mt-7 space-y-2.5 text-[14px]">
               <p className="text-theme-on-dark/60">
-                Email placeholder:{" "}
-                <Link
+                <a
                   href={SITE_CONFIG.contactEmailHref}
-                  className="text-theme-on-dark underline underline-offset-4 decoration-theme-on-dark/30 hover:decoration-theme-on-dark transition-colors duration-200"
+                  className="text-theme-on-dark underline underline-offset-4 decoration-theme-on-dark/30 hover:text-champagne hover:decoration-champagne transition-colors duration-200"
                 >
                   {SITE_CONFIG.contactEmailPlaceholder}
-                </Link>
+                </a>
               </p>
-              <p className="text-theme-on-dark/60">
-                {SITE_CONFIG.linkedInPlaceholder}
-              </p>
+              {!SITE_CONFIG.linkedInPlaceholder.includes("[") && (
+                <p className="text-theme-on-dark/60">
+                  {SITE_CONFIG.linkedInPlaceholder}
+                </p>
+              )}
             </div>
           </div>
 

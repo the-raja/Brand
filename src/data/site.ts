@@ -5,9 +5,9 @@ export const SITE_CONFIG = {
   authorName: "Syncronates Strategy & Engineering Team",
   datePublished: "2026-01-15",
   dateModified: "2026-12-24",
-  // Replace these placeholders with your live contact email and LinkedIn URL when ready.
-  contactEmailPlaceholder: "contact@[your-domain].com",
-  contactEmailHref: "/contact",
+  // Contact details — update anytime and redeploy via git push.
+  contactEmailPlaceholder: "fteaseofficial@gmail.com",
+  contactEmailHref: "mailto:fteaseofficial@gmail.com",
   linkedInPlaceholder: "LinkedIn — [Company Profile Placeholder]",
   locationSummary: "Serving businesses across the US, UK, Europe, Australia and India.",
   sameAs: [] as string[],
