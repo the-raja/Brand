@@ -97,14 +97,14 @@
   overflow: hidden;
   min-height: 100vh;
   min-height: 100svh;
-  background-color: #111110;
+  background-color: #080808;
 }
 
 .hero-split__media {
   position: relative;
   width: 100%;
   flex: 1 1 auto;
-  min-height: 280px;
+  min-height: 300px;
   z-index: 0;
 }
 
@@ -112,7 +112,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 72% 50%;
+  object-position: 78% 58%;
   display: block;
 }
 
@@ -124,13 +124,12 @@
   pointer-events: none;
   background:
     linear-gradient(180deg,
-      #111110 0%,
-      color-mix(in srgb, #111110 72%, transparent) 14%,
-      transparent 38%),
+      #080808 0%,
+      color-mix(in srgb, #080808 60%, transparent) 16%,
+      transparent 40%),
     linear-gradient(0deg,
-      var(--color-theme-dark) 0%,
-      color-mix(in srgb, var(--color-theme-dark) 45%, transparent) 8%,
-      transparent 22%);
+      #080808 0%,
+      transparent 20%);
 }
 
 .hero-split__content {
@@ -150,7 +149,7 @@
   }
 
   .hero-split__media img {
-    object-position: 76% 52%;
+    object-position: 82% 52%;
   }
 
   .hero-split__media::after {
@@ -165,13 +164,16 @@
     pointer-events: none;
     background:
       linear-gradient(90deg,
-        #111110 0%,
-        color-mix(in srgb, #111110 92%, transparent) 24%,
-        color-mix(in srgb, #111110 56%, transparent) 40%,
-        transparent 56%),
+        #080808 0%,
+        color-mix(in srgb, #080808 86%, transparent) 30%,
+        color-mix(in srgb, #080808 32%, transparent) 46%,
+        transparent 58%),
+      linear-gradient(180deg,
+        rgba(8, 8, 8, 0.72) 0%,
+        transparent 14%),
       linear-gradient(0deg,
-        var(--color-theme-dark) 0%,
-        color-mix(in srgb, var(--color-theme-dark) 50%, transparent) 6%,
+        rgba(8, 8, 8, 0.85) 0%,
+        rgba(8, 8, 8, 0.25) 9%,
         transparent 18%);
   }
 }
@@ -184,16 +186,16 @@
   .hero-split::after {
     background:
       linear-gradient(90deg,
-        #111110 0%,
-        color-mix(in srgb, #111110 88%, transparent) 22%,
-        color-mix(in srgb, #111110 42%, transparent) 38%,
-        transparent 52%),
-      linear-gradient(0deg,
-        var(--color-theme-dark) 0%,
-        color-mix(in srgb, var(--color-theme-dark) 50%, transparent) 5%,
-        transparent 16%),
+        rgba(8, 8, 8, 0.96) 0%,
+        rgba(8, 8, 8, 0.76) 28%,
+        rgba(8, 8, 8, 0.22) 44%,
+        transparent 56%),
       linear-gradient(180deg,
-        rgba(17, 17, 16, 0.55) 0%,
+        rgba(8, 8, 8, 0.65) 0%,
+        transparent 14%),
+      linear-gradient(0deg,
+        rgba(8, 8, 8, 0.9) 0%,
+        rgba(8, 8, 8, 0.2) 8%,
         transparent 18%);
   }
 }
@@ -203,9 +205,83 @@
     opacity: 0;
     transform: translate3d(0, 14px, 0);
   }
+
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-ambient-orbit {
+  0% {
+    transform: translate3d(-16%, -10%, 0) scale(0.96);
+    opacity: 0.72;
+  }
+
+  25% {
+    transform: translate3d(8%, -18%, 0) scale(1.06);
+    opacity: 1;
+  }
+
+  50% {
+    transform: translate3d(18%, 8%, 0) scale(0.98);
+    opacity: 0.82;
+  }
+
+  75% {
+    transform: translate3d(-6%, 14%, 0) scale(1.04);
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translate3d(-16%, -10%, 0) scale(0.96);
+    opacity: 0.72;
+  }
+}
+
+@keyframes hero-ambient-orbit-reverse {
+  0% {
+    transform: translate3d(12%, 8%, 0) scale(1);
+    opacity: 0.55;
+  }
+
+  33% {
+    transform: translate3d(-14%, 14%, 0) scale(1.08);
+    opacity: 0.88;
+  }
+
+  66% {
+    transform: translate3d(-8%, -12%, 0) scale(0.94);
+    opacity: 0.62;
+  }
+
+  100% {
+    transform: translate3d(12%, 8%, 0) scale(1);
+    opacity: 0.55;
+  }
+}
+
+@keyframes hero-floor-drift {
+
+  0%,
+  100% {
+    transform: translate3d(-8%, 0, 0) scaleX(0.95);
+    opacity: 0.55;
+  }
+
+  50% {
+    transform: translate3d(10%, 0, 0) scaleX(1.08);
+    opacity: 0.95;
+  }
+}
+
+@keyframes hero-arc-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
   }
 }
 
@@ -227,6 +303,27 @@
 
 .hero-enter-delay-4 {
   animation-delay: 320ms;
+}
+
+.hero-orbit-primary {
+  animation: hero-ambient-orbit 16s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform, opacity;
+}
+
+.hero-orbit-secondary {
+  animation: hero-ambient-orbit-reverse 22s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform, opacity;
+}
+
+.hero-floor-glow {
+  animation: hero-floor-drift 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-arc-spin {
+  animation: hero-arc-rotate 18s linear infinite;
+  transform-origin: center center;
+  will-change: transform;
 }
 
 .no-scrollbar {

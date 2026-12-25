@@ -97,7 +97,7 @@ export function Navbar() {
   const borderClass = isNavy
     ? scrolled
       ? "border-b border-theme-on-dark/15"
-      : "border-b border-transparent"
+      : "border-b border-theme-on-dark/10"
     : scrolled
       ? "border-b border-theme-ink/12"
       : "border-b border-transparent";
@@ -164,7 +164,7 @@ export function Navbar() {
 
             <Link
               href="/contact#schedule-a-call"
-              className={`inline-flex items-center justify-center px-5 py-2.5 text-[14px] font-medium tracking-[-0.01em] rounded-[2px] transition-colors duration-200 ${isNavy
+              className={`inline-flex items-center justify-center px-5 py-2 text-[13.5px] font-medium tracking-[-0.01em] rounded-full transition-colors duration-200 ${isNavy
                 ? "border border-theme-on-dark/28 text-theme-on-dark hover:border-champagne hover:text-champagne"
                 : "bg-theme-dark text-theme-on-dark hover:bg-theme-dark-accent"
                 }`}

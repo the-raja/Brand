@@ -210,48 +210,61 @@ export default function HomePage() {
       {/* SECTION 01 — HERO */}
       <section
         data-theme="navy"
-        className="hero-split flex flex-col justify-between text-theme-on-dark md:flex-row md:items-center"
+        className="hero-split flex flex-col justify-between text-theme-on-dark"
       >
-        {/* Layer 0: Architectural 3D Glass & Champagne Light Stage */}
+        {/* Layer 0: Monolith Sculpture + Rotating Ambient Champagne Light Stage */}
         <div className="hero-split__media order-2 md:order-none">
           <ArchitecturalHero3D />
         </div>
 
         {/* Layer 2: Hero text content (Layer 1 gradient sits in .hero-split::after) */}
-        <Container className="hero-split__content order-1 md:order-none pt-[108px] pb-[36px] md:pt-[124px] md:pb-[96px]">
-          <div className="max-w-[560px] md:w-[48%] lg:w-[44%]">
-            <p className="hero-enter text-[13px] md:text-[14px] font-normal tracking-[0.01em] text-champagne/95">
-              For startups, local businesses &amp; agencies done overpaying.
+        <Container className="hero-split__content order-1 md:order-none flex-1 flex items-center pt-[108px] pb-[40px] md:pt-[120px] md:pb-[72px]">
+          <div className="max-w-[600px] md:w-[50%] lg:w-[46%]">
+            <p className="hero-enter flex items-center gap-4 text-[11px] md:text-[12px] font-medium uppercase tracking-[0.16em] text-champagne/90">
+              <span
+                aria-hidden="true"
+                className="inline-block h-[1px] w-9 shrink-0 bg-champagne/65"
+              />
+              <span>For startups, local businesses &amp; agencies</span>
             </p>
 
             <h1
               id="hero-heading"
-              className="hero-enter hero-enter-delay-1 mt-5 font-[family-name:var(--font-manrope)] text-[36px] sm:text-[44px] md:text-[50px] lg:text-[clamp(2.85rem,4.4vw,4.65rem)] font-semibold tracking-[-0.035em] leading-[1.03] text-theme-on-dark"
+              className="hero-enter hero-enter-delay-1 mt-6 font-[family-name:var(--font-manrope)] text-[38px] sm:text-[48px] md:text-[54px] lg:text-[clamp(3rem,4.9vw,5rem)] font-semibold tracking-[-0.035em] leading-[1.02] text-theme-on-dark"
             >
               Your Growth
               <br />
-              <span className="sm:whitespace-nowrap">Our Responsibility</span>
+              <span className="sm:whitespace-nowrap">
+                Our{" "}
+                <span className="text-champagne">Responsibility</span>
+              </span>
             </h1>
 
             <p
               id="hero-summary"
-              className="hero-enter hero-enter-delay-2 mt-6 max-w-[46ch] text-[clamp(0.95rem,1.12vw,1.1rem)] font-normal leading-[1.68] text-[var(--color-hero-body)]"
+              className="hero-enter hero-enter-delay-2 mt-6 max-w-[44ch] text-[clamp(0.95rem,1.12vw,1.08rem)] font-normal leading-[1.68] text-[var(--color-hero-body)]"
             >
               From SEO and media buying to websites and automation, we treat
               every dollar of your budget and every decision as if our own
               reputation depends on it.
             </p>
 
-            <div className="hero-enter hero-enter-delay-3 mt-9 flex flex-wrap items-center gap-4 sm:gap-6">
+            <div className="hero-enter hero-enter-delay-3 mt-9 flex flex-wrap items-center gap-5 sm:gap-7">
               <Link
                 href="/contact#schedule-a-call"
-                className="inline-flex items-center justify-center bg-champagne text-theme-dark px-7 py-3.5 text-[15px] font-semibold tracking-[-0.01em] rounded-[2px] hover:bg-[var(--color-champagne-deep)] transition-colors duration-200"
+                className="group inline-flex items-center justify-center gap-2.5 bg-champagne text-theme-dark px-7 py-3.5 text-[14.5px] font-semibold tracking-[-0.01em] rounded-full hover:bg-champagne-soft transition-colors duration-200"
               >
-                Let&apos;s talk about growth
+                <span>Let&apos;s talk about growth</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-200 group-hover:translate-x-1"
+                >
+                  →
+                </span>
               </Link>
               <Link
                 href="#capabilities"
-                className="group relative inline-flex items-center gap-2 py-2 text-[15px] font-medium tracking-[-0.01em] text-theme-on-dark/90 hover:text-champagne transition-colors duration-200 after:absolute after:bottom-1 after:left-0 after:h-[1px] after:w-full after:bg-theme-on-dark/30 hover:after:bg-champagne after:transition-colors after:duration-200"
+                className="group relative inline-flex items-center gap-2.5 py-2 text-[14.5px] font-medium tracking-[-0.01em] text-theme-on-dark/90 hover:text-champagne transition-colors duration-200 after:absolute after:bottom-1 after:left-0 after:h-[1px] after:w-full after:bg-theme-on-dark/35 hover:after:bg-champagne after:transition-colors after:duration-200"
               >
                 <span>Explore what we do</span>
                 <span
@@ -263,8 +276,12 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <p className="hero-enter hero-enter-delay-4 mt-10 text-[13px] tracking-[0.01em] text-[var(--color-hero-body)]/70">
-              Retainers start at $149/month with no lock-in.
+            <p className="hero-enter hero-enter-delay-4 mt-10 flex items-center gap-3.5 text-[13px] tracking-[0.01em] text-[var(--color-hero-body)]/75">
+              <span
+                aria-hidden="true"
+                className="inline-block h-6 w-[1.5px] shrink-0 bg-champagne/65"
+              />
+              <span>Retainers start at $149/month with no lock-in.</span>
             </p>
           </div>
         </Container>
