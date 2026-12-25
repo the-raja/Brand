@@ -74,7 +74,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
           <p className="text-[12px] md:text-[13px] font-medium uppercase tracking-[0.14em] text-theme-ink/60">
             OUR CAPABILITIES
           </p>
-          <h2 className="mt-3 mx-auto max-w-[820px] font-[family-name:var(--font-manrope)] text-[32px] sm:text-[40px] md:text-[46px] lg:text-[clamp(2.4rem,3.4vw,3.5rem)] font-bold tracking-[-0.035em] leading-[1.06] text-theme-ink">
+          <h2 id="capabilities-heading" className="mt-3 mx-auto max-w-[820px] font-[family-name:var(--font-manrope)] text-[32px] sm:text-[40px] md:text-[46px] lg:text-[clamp(2.4rem,3.4vw,3.5rem)] font-bold tracking-[-0.035em] leading-[1.06] text-theme-ink">
             Everything you need to grow, from one team
           </h2>
         </div>
@@ -189,7 +189,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                         <span className="inline-block text-[11px] font-medium uppercase tracking-[0.16em] text-champagne">
                           {service.number}
                         </span>
-                        <h3 className="mt-1.5 font-[family-name:var(--font-manrope)] text-[20px] sm:text-[22px] font-bold tracking-[-0.025em] leading-[1.15] text-theme-on-dark">
+                        <h3 id={`capability-${service.number}`} className="mt-1.5 font-[family-name:var(--font-manrope)] text-[20px] sm:text-[22px] font-bold tracking-[-0.025em] leading-[1.15] text-theme-on-dark">
                           {service.title}
                         </h3>
                         <p className="mt-2 text-[13px] font-normal leading-[1.52] text-theme-on-dark/74">
@@ -217,7 +217,6 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                         <div className="mt-4">
                           <Link
                             href={service.href}
-                            tabIndex={isActive ? 0 : -1}
                             onClick={(e) => {
                               if (!isActive) {
                                 e.preventDefault();
@@ -225,7 +224,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                             }}
                             className="group/link inline-flex items-center gap-1.5 text-[13px] font-medium text-champagne hover:text-theme-on-dark transition-colors duration-200"
                           >
-                            <span>Explore</span>
+                            <span>Explore {service.title}</span>
                             <span
                               aria-hidden="true"
                               className="inline-block transition-transform duration-200 group-hover/link:translate-x-1"

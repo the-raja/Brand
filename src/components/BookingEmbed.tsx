@@ -12,7 +12,7 @@ export function BookingEmbed() {
     let active = true;
     const fallbackTimer = window.setTimeout(() => {
       if (active) setIsReady(true);
-    }, 3500);
+    }, 1200);
 
     void initCalUi().then((cal) => {
       if (!active) return;
@@ -32,11 +32,11 @@ export function BookingEmbed() {
 
   return (
     <div className="relative w-full max-w-6xl mx-auto min-h-[600px] overflow-hidden rounded-xl border border-white/10 bg-theme-dark p-3 sm:p-5">
-      {/* Instant Obsidian & Champagne 3-column skeleton while Cal.com iframe hydrates */}
+      {/* Instant Obsidian & Champagne 3-column skeleton behind the iframe */}
       {!isReady && (
         <div
           aria-hidden="true"
-          className="absolute inset-3 sm:inset-5 z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 rounded-lg bg-theme-dark p-4 sm:p-6 animate-pulse"
+          className="pointer-events-none absolute inset-3 sm:inset-5 z-0 grid grid-cols-1 lg:grid-cols-12 gap-5 rounded-lg bg-theme-dark p-4 sm:p-6 animate-pulse"
         >
           <div className="lg:col-span-3 space-y-4 border-b lg:border-b-0 lg:border-r border-theme-on-dark/10 pb-5 lg:pb-0 lg:pr-5">
             <div className="h-9 w-9 rounded-full bg-theme-dark-card" />
@@ -76,11 +76,7 @@ export function BookingEmbed() {
         </div>
       )}
 
-      <div
-        className={`transition-opacity duration-300 ${
-          isReady ? "opacity-100" : "opacity-0"
-        }`}
-      >
+      <div className="relative z-10">
         <Cal
           namespace={SITE_CONFIG.calNamespace}
           calLink={SITE_CONFIG.calLink}

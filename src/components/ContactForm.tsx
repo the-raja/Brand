@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 interface FormState {
   name: string;
@@ -35,11 +35,29 @@ const INTEREST_OPTIONS = [
   "Connected Multi-Discipline Growth",
 ];
 
+const SERVICE_PARAM_MAP: Record<string, string> = {
+  "graphic-design": "Creative & Branding",
+  "video-editing": "Creative & Branding",
+  "website-development": "Web & Digital Experiences",
+  automation: "AI & Business Automation",
+  seo: "Growth Marketing",
+  "digital-marketing": "Growth Marketing",
+};
+
 export function ContactForm() {
   const [form, setForm] = useState<FormState>(INITIAL_STATE);
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [serverMessage, setServerMessage] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const serviceSlug = params.get("service");
+    if (serviceSlug && SERVICE_PARAM_MAP[serviceSlug]) {
+      const matched = SERVICE_PARAM_MAP[serviceSlug];
+      setForm((prev) => (prev.interest ? prev : { ...prev, interest: matched }));
+    }
+  }, []);
 
   function validate(values: FormState): FormErrors {
     const nextErrors: FormErrors = {};

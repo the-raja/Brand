@@ -1,0 +1,44 @@
+# Brand — Digital Growth, Technology & AI Automation Partner
+
+> One integrated team helping small businesses, startups, and agencies grow through SEO, AEO, GEO, performance marketing, web development, custom software, workflow automation, and creative production. Serving the US, UK, Europe, Australia, and India.
+
+## Core Summary
+- **Positioning**: Digital growth, engineering, and automation under one roof with transparent pricing, no lock-in contracts, NDA confidentiality, and 100% client ownership.
+- **Pricing**:
+  - Starter: From $149/month (SEO foundations, AEO & GEO visibility, inbound marketing, monthly performance report).
+  - Growth (Most Popular): From $399/month (Everything in Starter plus performance marketing, conversion tracking, monthly growth review).
+  - Partner: Up to $1,500/month (Everything in Growth plus website development, workflow automation, dedicated strategy support).
+  - Personal / Custom Builds: Fixed-scope quotes within 3 working days after a free 30-minute call.
+- **Key Definitions**:
+  - **SEO (Search Engine Optimization)**: Structuring technical site health, content, and authority so pages rank organically in Google and Bing.
+  - **AEO (Answer Engine Optimization)**: Formatting concise, direct Q&A content and schema so search engines and voice assistants extract accurate answers.
+  - **GEO (Generative Engine Optimization)**: Establishing clear entities, citations, and structured data so AI tools such as ChatGPT, Gemini, and Perplexity recommend the brand.
+  - **Workflow Automation**: Connecting CRMs, email, WhatsApp, and spreadsheets with n8n and APIs so repetitive tasks run reliably without manual entry.
+
+## Primary Pages
+- [Home](https://brand-agency.com/)
+- [Services](https://brand-agency.com/services)
+- [Solutions by Industry](https://brand-agency.com/solutions)
+- [Selected Work & Concept Studies](https://brand-agency.com/work)
+- [About](https://brand-agency.com/about)
+- [Agency Partnerships](https://brand-agency.com/partnerships)
+- [Contact & Booking](https://brand-agency.com/contact)
+- [Privacy Policy](https://brand-agency.com/privacy)
+- [Terms of Use](https://brand-agency.com/terms)
+
+## Services
+- [SEO, AEO & GEO / Growth Marketing](https://brand-agency.com/services/growth-marketing)
+- [Performance Marketing & Data Intelligence](https://brand-agency.com/services/data-intelligence)
+- [Website Development](https://brand-agency.com/services/web-development)
+- [Custom Software & Technology Partnerships](https://brand-agency.com/services/technology-partnerships)
+- [AI & Workflow Automation (n8n)](https://brand-agency.com/services/ai-automation)
+- [Creative, Video Editing & Graphic Design](https://brand-agency.com/services/creative-branding)
+- [E-Commerce & D2C](https://brand-agency.com/services/ecommerce)
+- [Events & Hospitality](https://brand-agency.com/services/events-hospitality)
+
+## Industry Solutions
+- [E-Commerce & D2C](https://brand-agency.com/solutions/ecommerce)
+- [Events & Hospitality](https://brand-agency.com/solutions/events-hospitality)
+- [Home Services](https://brand-agency.com/solutions/home-services)
+- [Education](https://brand-agency.com/solutions/education)
+- [Agencies & Consultants (White-Label)](https://brand-agency.com/solutions/agencies)

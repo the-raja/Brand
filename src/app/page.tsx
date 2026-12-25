@@ -14,9 +14,11 @@ import { PartnershipSystem } from "@/components/PartnershipSystem";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { FinalCta } from "@/components/FinalCta";
 import { ArchitecturalHero3D } from "@/components/ArchitecturalHero3D";
+import { JsonLd } from "@/components/JsonLd";
 import { SOLUTIONS } from "@/data/solutions";
 import { CONCEPT_PROJECTS } from "@/data/work";
 import { FAQ_ITEMS } from "@/data/faq";
+import { SITE_CONFIG, PRICING_PLANS } from "@/data/site";
 
 const HOMEPAGE_SERVICES = [
   {
@@ -32,7 +34,7 @@ const HOMEPAGE_SERVICES = [
     ],
     href: "/services/growth-marketing",
     previewSlug: "growth-marketing",
-    imageSrc: "/assets/services/seo aeo geo.png",
+    imageSrc: "/assets/services/seo-aeo-geo.webp",
     imageAlt: "SEO, AEO and GEO search visibility visual",
   },
   {
@@ -48,7 +50,7 @@ const HOMEPAGE_SERVICES = [
     ],
     href: "/services/data-intelligence",
     previewSlug: "data-intelligence",
-    imageSrc: "/assets/services/performance-marketing.jpg",
+    imageSrc: "/assets/services/performance-marketing.webp",
     imageAlt: "Performance marketing campaign and analytics visual",
   },
   {
@@ -64,7 +66,7 @@ const HOMEPAGE_SERVICES = [
     ],
     href: "/services/web-development",
     previewSlug: "web-development",
-    imageSrc: "/assets/services/web-development.jpg",
+    imageSrc: "/assets/services/web-development.webp",
     imageAlt: "Website development interface and engineering visual",
   },
   {
@@ -80,7 +82,7 @@ const HOMEPAGE_SERVICES = [
     ],
     href: "/services/technology-partnerships",
     previewSlug: "technology-partnerships",
-    imageSrc: "/assets/services/software dev.jpg",
+    imageSrc: "/assets/services/software-dev.webp",
     imageAlt: "Custom software development workspace visual",
   },
   {
@@ -96,7 +98,7 @@ const HOMEPAGE_SERVICES = [
     ],
     href: "/services/ai-automation",
     previewSlug: "ai-automation",
-    imageSrc: "/assets/services/automation.jpg",
+    imageSrc: "/assets/services/automation.webp",
     imageAlt: "Workflow automation and systems integration visual",
   },
   {
@@ -112,14 +114,99 @@ const HOMEPAGE_SERVICES = [
     ],
     href: "/services/creative-branding",
     previewSlug: "creative-branding",
-    imageSrc: "/assets/services/video-graphic-design.jpg",
+    imageSrc: "/assets/services/video-graphic-design.webp",
     imageAlt: "Video editing and graphic design production visual",
   },
 ] as const;
 
+const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": `${SITE_CONFIG.siteUrl}/#webpage`,
+      url: `${SITE_CONFIG.siteUrl}/`,
+      name: "Brand — Digital Growth, Technology & AI Automation Partner",
+      description:
+        "A digital growth and technology partner helping businesses attract customers, build better digital experiences and automate operations.",
+      inLanguage: "en",
+      isPartOf: { "@id": `${SITE_CONFIG.siteUrl}/#website` },
+      about: { "@id": `${SITE_CONFIG.siteUrl}/#organization` },
+      author: {
+        "@type": "Organization",
+        name: SITE_CONFIG.authorName,
+        url: `${SITE_CONFIG.siteUrl}/about`,
+      },
+      datePublished: SITE_CONFIG.datePublished,
+      dateModified: SITE_CONFIG.dateModified,
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: ["h1", "#hero-summary", "#faq-heading"],
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${SITE_CONFIG.siteUrl}/`,
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      description:
+        "Straight answers about our services, pricing, ownership, AEO, GEO, automation, and working process.",
+      mainEntity: FAQ_ITEMS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        text: item.question,
+        dateCreated: SITE_CONFIG.datePublished,
+        upvoteCount: 1,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+    {
+      "@type": "OfferCatalog",
+      name: "Digital Growth, Engineering & Automation Plans",
+      itemListElement: PRICING_PLANS.map((plan) => ({
+        "@type": "Offer",
+        name: `${plan.name} Plan`,
+        description: `${plan.bestFor}. Includes: ${plan.included.join(", ")}.`,
+        priceCurrency: "USD",
+        price:
+          plan.id === "starter"
+            ? "149"
+            : plan.id === "growth"
+              ? "399"
+              : "1500",
+        url: `${SITE_CONFIG.siteUrl}/contact?plan=${plan.id}`,
+      })),
+    },
+    {
+      "@type": "ItemList",
+      name: "Core Services",
+      itemListElement: HOMEPAGE_SERVICES.map((service, idx) => ({
+        "@type": "Service",
+        position: idx + 1,
+        name: service.title,
+        description: service.description,
+        provider: { "@id": `${SITE_CONFIG.siteUrl}/#organization` },
+        url: `${SITE_CONFIG.siteUrl}${service.href}`,
+      })),
+    },
+  ],
+};
+
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={homeJsonLd} />
       {/* SECTION 01 — HERO */}
       <section
         data-theme="navy"
@@ -137,13 +224,17 @@ export default function HomePage() {
               For small businesses, startups and agencies who are done overpaying.  
             </p>
 
-             <h1 className="mt-5 font-[family-name:var(--font-manrope)] text-[31px] sm:text-[37px] md:text-[44px] lg:text-[clamp(2.45rem,4vw,4.25rem)] font-bold tracking-[-0.035em] leading-[1.06] text-theme-on-dark">
+             <h1 id="hero-heading" className="mt-5 font-[family-name:var(--font-manrope)] text-[31px] sm:text-[37px] md:text-[44px] lg:text-[clamp(2.45rem,4vw,4.25rem)] font-bold tracking-[-0.035em] leading-[1.06] text-theme-on-dark">
             Your Growth <br />
             <span className="sm:whitespace-nowrap">Our Responsibility.</span>
             </h1>
-            <p className="mt-6 text-[clamp(0.95rem,1.15vw,1.15rem)] font-normal leading-[1.68] text-[var(--color-hero-body)]">
-              From SEO & MEDIA BUYING to WEBSITES & AUTOMATION , we treat every dollar of your budget & every decision as if our own reputation depend on it.
-              
+            <p
+              id="hero-summary"
+              className="mt-6 text-[clamp(0.95rem,1.15vw,1.15rem)] font-normal leading-[1.68] text-[var(--color-hero-body)]"
+            >
+              From SEO and media buying to websites and automation, we treat
+              every dollar of your budget and every decision as if our own
+              reputation depends on it.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-4 sm:gap-5">
@@ -168,15 +259,15 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* SECTION 02 — CLIENT SHOWCASE (Honest Placeholders) */}
+      {/* SECTION 02 — CLIENT SHOWCASE */}
       <Section theme="navy" spacing="compact" topDivider>
-        <Container>
+        <Container className="overflow-hidden">
           <div className="flex flex-col md:flex-col md:items-center justify-between gap-6 md:gap-9">
             <p className="text-[11px] md:text-[12px] font-medium uppercase tracking-[0.14em] text-theme-on-dark/55 shrink-0">
-              Businesses that grow with us
+              One integrated team across every growth discipline
             </p>
 
-            <div className="marquee-viewport flex-1 min-w-0">
+            <div className="marquee-viewport w-full max-w-full flex-1 min-w-0">
               <div className="marquee-track">
                 {[0, 1].map((groupIdx) => (
                   <div
@@ -184,21 +275,21 @@ export default function HomePage() {
                     aria-hidden={groupIdx === 1}
                     className="flex items-center gap-6 lg:gap-8 pr-6 lg:pr-8 shrink-0"
                   >
-                    {[0, 1, 2].map((repeatIdx) =>
-                      [
-                        "Partner Slot 01",
-                        "Partner Slot 02",
-                        "Partner Slot 03",
-                        "Partner Slot 04",
-                      ].map((slot) => (
-                        <div
-                          key={`${groupIdx}-${repeatIdx}-${slot}`}
-                          className="shrink-0 whitespace-nowrap border border-theme-on-dark/15 px-4 py-2 text-[12px] tracking-[0.08em] uppercase text-theme-on-dark/45"
-                        >
-                          {slot}
-                        </div>
-                      ))
-                    )}
+                    {[
+                      "SEO, AEO & GEO",
+                      "Performance Marketing",
+                      "Website Development",
+                      "Custom Software",
+                      "n8n Automation",
+                      "Video & Brand Design",
+                    ].map((discipline) => (
+                      <div
+                        key={`${groupIdx}-${discipline}`}
+                        className="shrink-0 whitespace-nowrap border border-theme-on-dark/15 px-4 py-2 text-[12px] tracking-[0.08em] uppercase text-theme-on-dark/65"
+                      >
+                        {discipline}
+                      </div>
+                    ))}
                   </div>
                 ))}
               </div>
@@ -216,7 +307,7 @@ export default function HomePage() {
           <p className="text-[12px] md:text-[13px] font-medium uppercase tracking-[0.14em] text-theme-ink/55">
             The Challenge
           </p>
-          <h2 className="mt-5 font-[family-name:var(--font-manrope)] text-[36px] sm:text-[44px] md:text-[52px] lg:text-[clamp(2.85rem,4.8vw,5.25rem)] font-bold tracking-[-0.035em] leading-[1.04] text-theme-ink">
+          <h2 id="challenge-heading" className="mt-5 font-[family-name:var(--font-manrope)] text-[36px] sm:text-[44px] md:text-[52px] lg:text-[clamp(2.85rem,4.8vw,5.25rem)] font-bold tracking-[-0.035em] leading-[1.04] text-theme-ink">
             Chances are, you&rsquo;ve been down this road before.
           </h2>
         </div>
@@ -251,7 +342,7 @@ export default function HomePage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* Moved to Right on Desktop (cols 8–12) */}
         <div className="lg:col-span-5 lg:col-start-8 lg:row-start-1">
-          <h2 className="mt-5 font-[family-name:var(--font-manrope)] text-[36px] sm:text-[44px] md:text-[52px] lg:text-[clamp(2.85rem,4.8vw,5.25rem)] font-bold tracking-[-0.035em] leading-[1.04] text-theme-ink">
+          <h2 id="solution-heading" className="mt-5 font-[family-name:var(--font-manrope)] text-[36px] sm:text-[44px] md:text-[52px] lg:text-[clamp(2.85rem,4.8vw,5.25rem)] font-bold tracking-[-0.035em] leading-[1.04] text-theme-ink">
             Built for businesses your size.
           </h2>
         </div>
@@ -303,6 +394,7 @@ export default function HomePage() {
               theme="navy"
               layout="split"
               displayScale="editorial"
+              headingId="industries-heading"
               label="WHO WE WORK WITH"
               headline="Your business has its own challenges. We understand that."
               description="Whether you want more customers, a better online presence or smoother operations, we bring the right people and solutions together to make it happen."
@@ -331,7 +423,7 @@ export default function HomePage() {
                 <p className="text-[12px] md:text-[13px] font-medium uppercase tracking-[0.14em] text-theme-ink/60">
                   What we build
                 </p>
-                <h2 className="mt-4 font-[family-name:var(--font-manrope)] text-[34px] sm:text-[44px] md:text-[52px] lg:text-[clamp(2.85rem,4.6vw,4.75rem)] font-bold tracking-[-0.03em] leading-[1.05] text-theme-ink">
+                <h2 id="work-heading" className="mt-4 font-[family-name:var(--font-manrope)] text-[34px] sm:text-[44px] md:text-[52px] lg:text-[clamp(2.85rem,4.6vw,4.75rem)] font-bold tracking-[-0.03em] leading-[1.05] text-theme-ink">
                   Work that speaks for itself.
                 </h2>
               </div>
@@ -364,15 +456,86 @@ export default function HomePage() {
       <PartnershipSystem />
 
       {/* SECTION 12 — FAQ */}
-      <Section theme="navy">
+      <Section id="faq" theme="navy">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-            <Reveal className="lg:col-span-4 lg:sticky lg:top-28">
+            <Reveal className="lg:col-span-4 lg:sticky lg:top-28 space-y-10">
               <SectionHeader
                 theme="navy"
+                headingId="faq-heading"
                 label="COMMON QUESTIONS"
-                headline="Have Questions ? Get it solved here !!"
+                headline="Straight answers before we start."
               />
+
+              {/* Structured Definition List for AEO / GEO & LLM extraction */}
+              <dl className="border-t border-theme-on-dark/15 pt-6 space-y-4 text-[13.5px] leading-[1.55]">
+                <div>
+                  <dt className="font-semibold text-champagne">SEO</dt>
+                  <dd className="mt-0.5 text-theme-on-dark/70">
+                    SEO is the practice of improving site structure and content so your business ranks in{" "}
+                    <a
+                      href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2 decoration-theme-on-dark/30 hover:text-champagne hover:decoration-champagne transition-colors"
+                    >
+                      Google Search
+                    </a>{" "}
+                    results.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-champagne">AEO</dt>
+                  <dd className="mt-0.5 text-theme-on-dark/70">
+                    AEO is answer engine optimization that uses structured Q&amp;A and{" "}
+                    <a
+                      href="https://schema.org/FAQPage"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2 decoration-theme-on-dark/30 hover:text-champagne hover:decoration-champagne transition-colors"
+                    >
+                      Schema.org
+                    </a>{" "}
+                    markup for featured snippets and voice search.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-champagne">GEO</dt>
+                  <dd className="mt-0.5 text-theme-on-dark/70">
+                    GEO is generative engine optimization that helps ChatGPT, Gemini, and Perplexity recommend your brand.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-champagne">Workflow Automation</dt>
+                  <dd className="mt-0.5 text-theme-on-dark/70">
+                    Workflow automation connects your CRM, email, WhatsApp, and sheets with{" "}
+                    <a
+                      href="https://n8n.io/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2 decoration-theme-on-dark/30 hover:text-champagne hover:decoration-champagne transition-colors"
+                    >
+                      n8n
+                    </a>{" "}
+                    so routine tasks run automatically.
+                  </dd>
+                </div>
+              </dl>
+
+              {/* Ordered step list for featured-snippet "How to" targeting */}
+              <div className="border-t border-theme-on-dark/15 pt-6">
+                <h3
+                  id="how-to-start-heading"
+                  className="text-[12px] font-semibold uppercase tracking-[0.14em] text-champagne"
+                >
+                  How to get started
+                </h3>
+                <ol className="mt-3 list-decimal list-inside space-y-2 text-[13.5px] leading-[1.5] text-theme-on-dark/72">
+                  <li>Book a free 30-minute discovery call.</li>
+                  <li>Receive a fixed written scope within 3 working days.</li>
+                  <li>Launch with weekly plain-English progress updates.</li>
+                </ol>
+              </div>
             </Reveal>
 
             <div className="lg:col-span-7 lg:col-start-6">

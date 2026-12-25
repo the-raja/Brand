@@ -45,7 +45,7 @@ export function WhyWorkWithUs({ elevateCards = false }: WhyWorkWithUsProps) {
           <p className="text-[12px] md:text-[13px] font-medium uppercase tracking-[0.16em] text-theme-ink/55">
             WHY WORK WITH US
           </p>
-          <h2 className="mt-4 font-[family-name:var(--font-manrope)] text-[34px] sm:text-[44px] md:text-[52px] lg:text-[clamp(2.85rem,4.4vw,4.35rem)] font-bold tracking-[-0.035em] leading-[1.05] text-theme-ink">
+          <h2 id="why-work-with-us-heading" className="mt-4 font-[family-name:var(--font-manrope)] text-[34px] sm:text-[44px] md:text-[52px] lg:text-[clamp(2.85rem,4.4vw,4.35rem)] font-bold tracking-[-0.035em] leading-[1.05] text-theme-ink">
             Good work. Without the unnecessary overhead.
           </h2>
           <p className="mx-auto mt-5 max-w-[560px] text-[clamp(0.95rem,1.15vw,1.12rem)] font-normal leading-[1.68] text-theme-ink/70">
@@ -97,7 +97,7 @@ export function WhyWorkWithUs({ elevateCards = false }: WhyWorkWithUsProps) {
                 <span className={styles.eyebrow}>
                   {reason.number} — {reason.label}
                 </span>
-                <h3 className={styles.heading}>{reason.heading}</h3>
+                <h3 id={`why-card-${reason.number}`} className={styles.heading}>{reason.heading}</h3>
                 <p className={styles.dataContent}>{reason.description}</p>
               </div>
             </article>

@@ -1,13 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import type { FaqItem } from "@/data/faq";
 
 interface FaqAccordionProps {
   items: FaqItem[];
 }
 
+/**
+ * Keeps every FAQ answer rendered in the SSR HTML (via CSS grid-row collapse)
+ * so search engines, voice assistants, and LLMs can extract all answers reliably.
+ */
 export function FaqAccordion({ items }: FaqAccordionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -21,10 +24,11 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
         const isOpen = openIndex === index;
         const panelId = `faq-panel-${index}`;
         const buttonId = `faq-button-${index}`;
+        const headingId = `faq-heading-${index}`;
 
         return (
           <div key={item.question} className="border-b border-theme-on-dark/15">
-            <h3>
+            <h3 id={headingId}>
               <button
                 id={buttonId}
                 type="button"
@@ -51,24 +55,22 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
               </button>
             </h3>
 
-            <AnimatePresence initial={false}>
-              {isOpen ? (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
-                >
-                  <p className="pb-7 max-w-[700px] text-[15px] md:text-[16px] leading-[1.68] text-theme-on-dark/75">
-                    {item.answer}
-                  </p>
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              className={`grid transition-[grid-template-rows,opacity] duration-250 ease-out ${
+                isOpen
+                  ? "grid-rows-[1fr] opacity-100"
+                  : "grid-rows-[0fr] opacity-0"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <p className="pb-7 max-w-[700px] text-[15px] md:text-[16px] leading-[1.68] text-theme-on-dark/75">
+                  {item.answer}
+                </p>
+              </div>
+            </div>
           </div>
         );
       })}

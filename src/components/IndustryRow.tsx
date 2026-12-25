@@ -64,6 +64,7 @@ export function IndustryRow({
         </span>
 
         <h3
+          id={`industry-${solution.slug}`}
           className={`mt-2 font-[family-name:var(--font-manrope)] font-semibold tracking-[-0.025em] leading-[1.14] text-theme-on-dark ${isFeatured
             ? "text-[24px] sm:text-[26px] lg:text-[30px]"
             : "text-[21px] md:text-[23px]"

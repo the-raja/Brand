@@ -42,7 +42,7 @@ export function Footer() {
 
           {/* Column 2 — COMPANY */}
           <div className="md:col-span-3 lg:col-span-3 lg:col-start-7">
-            <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-theme-on-dark/55">
+            <h2 id="footer-company" className="text-[12px] font-semibold uppercase tracking-[0.12em] text-theme-on-dark/55">
               COMPANY
             </h2>
             <ul className="mt-5 space-y-3.5">
@@ -61,7 +61,7 @@ export function Footer() {
 
           {/* Column 3 — EXPLORE */}
           <div className="md:col-span-3 lg:col-span-3">
-            <h2 className="text-[12px] font-semibold uppercase tracking-[0.12em] text-theme-on-dark/55">
+            <h2 id="footer-explore" className="text-[12px] font-semibold uppercase tracking-[0.12em] text-theme-on-dark/55">
               EXPLORE
             </h2>
             <ul className="mt-5 space-y-3.5">
@@ -80,9 +80,24 @@ export function Footer() {
         </div>
 
         <div className="mt-16 pt-8 border-t border-theme-on-dark/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-theme-on-dark/55">
-          <p>
-            &copy; {currentYear} {SITE_CONFIG.brandName}. All rights reserved.
-          </p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <p>
+              &copy; {currentYear} {SITE_CONFIG.brandName}. All rights reserved.
+            </p>
+            <span aria-hidden="true" className="hidden sm:inline text-theme-on-dark/25">
+              ·
+            </span>
+            <p>
+              By <span className="text-theme-on-dark/70">{SITE_CONFIG.authorName}</span>
+            </p>
+            <span aria-hidden="true" className="hidden sm:inline text-theme-on-dark/25">
+              ·
+            </span>
+            <p>
+              Updated{" "}
+              <time dateTime={SITE_CONFIG.dateModified}>December 24, 2026</time>
+            </p>
+          </div>
           <div className="flex items-center gap-6">
             <Link
               href="/privacy"

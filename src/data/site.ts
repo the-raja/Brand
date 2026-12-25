@@ -1,11 +1,16 @@
 export const SITE_CONFIG = {
   brandName: "Brand",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://brand-agency.com",
   tagline: "Digital growth, technology and automation for businesses building what's next.",
+  authorName: "Brand Strategy & Engineering Team",
+  datePublished: "2026-01-15",
+  dateModified: "2026-12-24",
   // Replace these placeholders with your live contact email and LinkedIn URL when ready.
   contactEmailPlaceholder: "contact@[your-domain].com",
   contactEmailHref: "/contact",
   linkedInPlaceholder: "LinkedIn — [Company Profile Placeholder]",
   locationSummary: "Serving businesses across the US, UK, Europe, Australia and India.",
+  sameAs: [] as string[],
   calNamespace: "30min",
   calLink: process.env.NEXT_PUBLIC_CAL_LINK || "workwithus/30min",
   calConfig: '{"layout":"month_view","theme":"dark","name":"","email":""}',
@@ -154,6 +159,63 @@ export const PRICING_PLANS = [
     ],
     ctaLabel: "Discuss Partner plan",
     popular: false,
+  },
+] as const;
+
+export const ONE_TIME_SERVICES = [
+  {
+    number: "01",
+    slug: "graphic-design",
+    title: "Graphic Design & Branding",
+    description:
+      "Logos, brand identity, social media creatives, brochures and marketing materials.",
+    pricing: "One-time project · Custom quote",
+    href: "/contact?service=graphic-design#enquiry-form",
+  },
+  {
+    number: "02",
+    slug: "video-editing",
+    title: "Video Editing & Production",
+    description:
+      "Reels, YouTube videos, promotional films and advertisements.",
+    pricing: "Per video · Custom quote",
+    href: "/contact?service=video-editing#enquiry-form",
+  },
+  {
+    number: "03",
+    slug: "website-development",
+    title: "Website Design & Development",
+    description:
+      "Business websites, landing pages, e-commerce stores and custom web applications.",
+    pricing: "Starting at $499",
+    href: "/contact?service=website-development#enquiry-form",
+  },
+  {
+    number: "04",
+    slug: "automation",
+    title: "AI & Workflow Automation",
+    description:
+      "n8n workflows, CRM integrations, WhatsApp automation, email automation and AI-powered workflows.",
+    pricing: "Custom quote",
+    href: "/contact?service=automation#enquiry-form",
+  },
+  {
+    number: "05",
+    slug: "seo",
+    title: "SEO, AEO & GEO",
+    description:
+      "SEO audits, technical optimization, content optimization and AI search visibility.",
+    pricing: "Starting at $299",
+    href: "/contact?service=seo#enquiry-form",
+  },
+  {
+    number: "06",
+    slug: "digital-marketing",
+    title: "Digital Marketing & Advertising",
+    description:
+      "Google Ads, Meta Ads, campaign setup, conversion tracking and optimization.",
+    pricing: "Custom quote",
+    href: "/contact?service=digital-marketing#enquiry-form",
   },
 ] as const;
 

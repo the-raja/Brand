@@ -29,7 +29,7 @@ export function FinalCta({
               <p className="text-[12px] md:text-[13px] font-medium uppercase tracking-[0.14em] text-champagne">
                 {label}
               </p>
-              <h2 className="mt-5 font-[family-name:var(--font-manrope)] text-[38px] sm:text-[50px] md:text-[58px] lg:text-[clamp(3.25rem,5.2vw,5.5rem)] font-bold tracking-[-0.035em] leading-[1.03] text-theme-on-dark">
+              <h2 id="final-cta-heading" className="mt-5 font-[family-name:var(--font-manrope)] text-[38px] sm:text-[50px] md:text-[58px] lg:text-[clamp(3.25rem,5.2vw,5.5rem)] font-bold tracking-[-0.035em] leading-[1.03] text-theme-on-dark">
                 {headline}
               </h2>
             </div>

@@ -7,52 +7,52 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: "What types of businesses do you work with?",
     answer:
-      "We work with established small-to-mid-sized businesses, growth-stage companies and B2B service providers that have outgrown fragmented vendors. Across industries—including home services, hospitality, education, e-commerce, real estate and agencies—our clients value clear systems, dependable execution and measurable business outcomes.",
+      "We work with small businesses, startups, and growing teams who want one reliable partner. This covers home services, shops, schools, hotels, real estate, and agencies. Our clients want clear work, fast replies, and real leads instead of messy vendor handoffs.",
   },
   {
     question: "Can I hire you for just one service?",
     answer:
-      "Yes. Many clients start with a focused requirement, such as a website rebuild, a CRM automation setup or a structured acquisition programme. Even when starting with one discipline, we design it so it connects cleanly with the rest of your business.",
+      "Yes. Many clients start with one clear need, like a new website, SEO setup, or ad campaign. We build each piece so it connects cleanly with your CRM, email, and other tools later if you grow.",
   },
   {
     question: "Do you offer monthly retainers?",
     answer:
-      "Yes. Alongside fixed-scope projects, we offer monthly partnerships covering ongoing growth marketing, conversion optimization, technical maintenance and workflow automation. Scopes are agreed upfront and reviewed regularly against clear priorities.",
+      "Yes. You can book a fixed project or choose a monthly plan starting at $149 per month. Monthly plans cover SEO, AEO, GEO, ads, site updates, and automation. There is no lock-in and you can leave with 30 days' notice.",
   },
   {
     question: "Can you work with our existing team?",
     answer:
-      "Yes. We frequently collaborate alongside internal marketing leads, sales teams or external specialists. We adapt to clear communication cadences, shared documentation and practical handoffs without duplicating effort.",
+      "Yes. We work right beside your in-house staff, sales team, or other partners. We share plain weekly updates and clear notes so nobody repeats work or misses a lead.",
   },
   {
     question: "Do you provide white-label services?",
     answer:
-      "Yes. We partner with marketing, creative and advisory agencies to deliver websites, web applications, CRM implementations and automation workflows behind their brand, with strict confidentiality and predictable timelines.",
+      "Yes. We help marketing and creative agencies deliver websites, apps, CRM setups, and n8n workflows under their own brand. We sign an NDA first and keep every report fully white-labeled.",
   },
   {
     question: "Who owns the website and systems you build?",
     answer:
-      "You do. Upon completion and agreed settlement, you retain full ownership of your domain, codebase, content, ad accounts, analytics properties and automation workflows. We never lock clients into proprietary hosting or closed systems.",
+      "You own 100% of everything we make for you. Once paid, your domain, code, designs, ad accounts, analytics, and workflows belong fully to you. We never trap clients in closed tools or custom hosting.",
   },
   {
     question: "How do you measure progress?",
     answer:
-      "We align on practical commercial indicators before work begins—such as qualified enquiry volume, booking conversion rates, response speed, operational hours saved or pipeline visibility—and report against those agreed benchmarks cleanly.",
+      "We agree on simple goals before we start. That usually means more calls, more leads, faster replies, or hours saved each week. You get a short, plain-English update showing what moved.",
   },
   {
     question: "Do you work with international clients?",
     answer:
-      "Yes. Our processes, communication standards and delivery schedules are built for businesses across the US, UK, Europe, Australia and India, with structured asynchronous updates and overlapping meeting windows.",
+      "Yes. We work with businesses in the US, UK, Europe, Australia, and India. We keep clear shared call times and async updates so projects move smoothly in every time zone.",
   },
   {
     question: "What are AEO and GEO?",
     answer:
-      "AEO (answer engine optimization) gets your business into direct answers on Google and voice search. GEO (generative engine optimization) gets you mentioned when people ask AI tools like ChatGPT or Perplexity for a recommendation. Both sit on top of regular SEO.",
+      "AEO is answer engine optimization. It helps your site show up in direct answers on Google and voice search. GEO is generative engine optimization. It helps AI tools like ChatGPT, Gemini, and Perplexity name and recommend your business.",
   },
   {
     question: "How do we get started?",
     answer:
-      "Book a free 30-minute call. You’ll leave with a clear plan, whether you hire us or not.",
+      "Book a free 30-minute call with our team. We listen to your goals and show what to fix first. Within three working days, you get a clear written plan and fixed price.",
   },
 ];
 

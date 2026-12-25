@@ -5,6 +5,7 @@ import { getCalApi } from "@calcom/embed-react";
 import { SITE_CONFIG } from "@/data/site";
 
 let calPromise: ReturnType<typeof getCalApi> | null = null;
+let uiInitialized = false;
 
 /**
  * Initializes and caches the Cal.com embed API with the Obsidian + Champagne UI.
@@ -14,52 +15,48 @@ export async function initCalUi() {
     calPromise = getCalApi({ namespace: SITE_CONFIG.calNamespace });
   }
   const cal = await calPromise;
-  const champagne =
-    getComputedStyle(document.documentElement)
-      .getPropertyValue("--color-champagne")
-      .trim() || "#B9A98A";
+  if (!uiInitialized) {
+    uiInitialized = true;
+    const champagne =
+      getComputedStyle(document.documentElement)
+        .getPropertyValue("--color-champagne")
+        .trim() || "#B9A98A";
 
-  cal("ui", {
-    theme: "dark",
-    layout: "month_view",
-    hideEventTypeDetails: false,
-    styles: {
-      branding: {
-        brandColor: champagne,
+    cal("ui", {
+      theme: "dark",
+      layout: "month_view",
+      hideEventTypeDetails: false,
+      styles: {
+        branding: {
+          brandColor: champagne,
+        },
       },
-    },
-    cssVarsPerTheme: {
-      dark: {
-        "cal-brand": champagne,
+      cssVarsPerTheme: {
+        dark: {
+          "cal-brand": champagne,
+        },
+        light: {
+          "cal-brand": champagne,
+        },
       },
-      light: {
-        "cal-brand": champagne,
-      },
-    },
-  });
+    });
+  }
 
   return cal;
 }
 
 /**
- * Pre-warms Cal.com's embed script during browser idle time so /contact loads faster.
+ * Pre-warms Cal.com's embed script and booking assets immediately on mount
+ * so /contact renders the calendar without delay.
  */
 export function CalModalInit() {
   useEffect(() => {
-    const win = window as Window & {
-      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      cancelIdleCallback?: (id: number) => void;
-    };
-
-    if (typeof win.requestIdleCallback === "function") {
-      const id = win.requestIdleCallback(() => void initCalUi(), {
-        timeout: 1500,
+    void initCalUi().then((cal) => {
+      cal("preload", {
+        calLink: SITE_CONFIG.calLink,
+        type: "modal",
       });
-      return () => win.cancelIdleCallback?.(id);
-    }
-
-    const timer = window.setTimeout(() => void initCalUi(), 800);
-    return () => window.clearTimeout(timer);
+    });
   }, []);
 
   return null;

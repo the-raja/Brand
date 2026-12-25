@@ -6,6 +6,7 @@ interface SectionHeaderProps {
   as?: "h1" | "h2";
   layout?: "stacked" | "split";
   displayScale?: "default" | "editorial";
+  headingId?: string;
   className?: string;
 }
 
@@ -17,6 +18,7 @@ export function SectionHeader({
   as = "h2",
   layout = "stacked",
   displayScale = "default",
+  headingId,
   className = "",
 }: SectionHeaderProps) {
   const isNavy = theme === "navy";
@@ -46,6 +48,7 @@ export function SectionHeader({
             {label}
           </p>
           <HeadingTag
+            id={headingId}
             className={`mt-4 font-[family-name:var(--font-manrope)] font-bold ${headingSizeClasses} ${headingColor}`}
           >
             {headline}
@@ -73,6 +76,7 @@ export function SectionHeader({
         {label}
       </p>
       <HeadingTag
+        id={headingId}
         className={`mt-4 font-[family-name:var(--font-manrope)] font-bold ${headingSizeClasses} ${headingColor}`}
       >
         {headline}

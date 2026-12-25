@@ -18,6 +18,13 @@ const SHORT_SUBTITLES: Record<string, string> = {
     "Restrained typographic and grid identity for B2B brands.",
 };
 
+const DESCRIPTIVE_CTA_LABELS: Record<string, string> = {
+  "concept-web-platform": "View web platform",
+  "concept-automation-system": "View automation",
+  "concept-growth-architecture": "View campaign",
+  "concept-brand-identity": "View identity",
+};
+
 // Checkerboard rhythm matching Apple's 2-column 520px promo grid:
 // Row 1: Light (top copy + bottom visual) | Dark (top title + center visual + bottom copy/CTAs)
 // Row 2: Dark (top title + center visual + bottom copy/CTAs) | Light (top copy + bottom visual)
@@ -55,13 +62,14 @@ export function ProjectShowcase({
               <>
                 <Link
                   href={`/work#${project.id}`}
+                  aria-label={`View ${project.title} concept architecture`}
                   className={`inline-flex items-center justify-center rounded-full px-4.5 py-[7px] text-[13px] font-medium tracking-[-0.01em] transition-colors duration-200 ${
                     dark
                       ? "bg-champagne text-theme-dark hover:bg-champagne-soft"
                       : "bg-theme-dark text-theme-on-dark hover:bg-theme-dark-accent"
                   }`}
                 >
-                  Learn more
+                  {DESCRIPTIVE_CTA_LABELS[project.id] ?? "View concept"}
                 </Link>
                 <Link
                   href="/contact"
@@ -89,7 +97,7 @@ export function ProjectShowcase({
             >
               {/* Top Title */}
               <div className="relative z-10 text-center">
-                <h3 className="font-[family-name:var(--font-manrope)] text-[26px] sm:text-[32px] lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.08] text-white text-balance">
+                <h3 id={`work-title-${project.id}`} className="font-[family-name:var(--font-manrope)] text-[26px] sm:text-[32px] lg:text-[34px] font-bold tracking-[-0.025em] leading-[1.08] text-white text-balance">
                   {project.title}
                 </h3>
               </div>
@@ -126,7 +134,7 @@ export function ProjectShowcase({
           >
             {/* Top Centered Copy + CTAs */}
             <div className="relative z-10 flex flex-col items-center text-center">
-              <h3 className="font-[family-name:var(--font-manrope)] text-[28px] sm:text-[34px] lg:text-[38px] font-bold tracking-[-0.03em] leading-[1.06] text-theme-ink text-balance">
+              <h3 id={`work-title-${project.id}`} className="font-[family-name:var(--font-manrope)] text-[28px] sm:text-[34px] lg:text-[38px] font-bold tracking-[-0.03em] leading-[1.06] text-theme-ink text-balance">
                 {project.title}
               </h3>
 
