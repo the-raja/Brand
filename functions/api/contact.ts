@@ -1,5 +1,3 @@
-import { NextResponse } from "next/server";
-
 interface ContactPayload {
   name?: string;
   email?: string;
@@ -8,9 +6,16 @@ interface ContactPayload {
   message?: string;
 }
 
-export async function POST(request: Request) {
+function jsonResponse(body: unknown, status: number): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
+export async function onRequestPost(context: { request: Request }): Promise<Response> {
   try {
-    const body = (await request.json()) as ContactPayload;
+    const body = (await context.request.json()) as ContactPayload;
 
     const name = typeof body.name === "string" ? body.name.trim() : "";
     const email = typeof body.email === "string" ? body.email.trim() : "";
@@ -38,32 +43,32 @@ export async function POST(request: Request) {
     }
 
     if (Object.keys(errors).length > 0) {
-      return NextResponse.json(
+      return jsonResponse(
         {
           ok: false,
           message: "Please review the highlighted fields below.",
           errors,
         },
-        { status: 400 }
+        400
       );
     }
 
-    // Production note: connect your email transport or CRM webhook here.
-    return NextResponse.json(
+    // Production note: connect your email transport (e.g. Resend) or n8n webhook here.
+    return jsonResponse(
       {
         ok: true,
         message:
           "Thank you. Your enquiry has been received and we will respond within one business day.",
       },
-      { status: 200 }
+      200
     );
   } catch {
-    return NextResponse.json(
+    return jsonResponse(
       {
         ok: false,
         message: "Invalid request payload. Please try again.",
       },
-      { status: 400 }
+      400
     );
   }
 }

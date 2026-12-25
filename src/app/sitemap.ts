@@ -3,6 +3,8 @@ import { SITE_CONFIG } from "@/data/site";
 import { SERVICES } from "@/data/services";
 import { SOLUTIONS } from "@/data/solutions";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(SITE_CONFIG.dateModified);
 
