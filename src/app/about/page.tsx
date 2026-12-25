@@ -10,7 +10,7 @@ import { WHY_BRAND_PILLARS, PROCESS_STEPS, SITE_CONFIG } from "@/data/site";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "How Brand brings digital marketing, web engineering and AI automation together as one connected partner for ambitious businesses.",
+    "How Syncronates brings digital marketing, web engineering and AI automation together as one connected partner for ambitious businesses.",
 };
 
 export default function AboutPage() {
@@ -21,7 +21,7 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
             <div className="lg:col-span-7">
               <p className="text-[12px] md:text-[13px] font-medium uppercase tracking-[0.14em] text-theme-ink/55">
-                ABOUT BRAND
+                ABOUT SYNCRONATES
               </p>
               <h1 className="mt-5 font-[family-name:var(--font-manrope)] text-[38px] sm:text-[48px] md:text-[56px] lg:text-[clamp(3.25rem,4.8vw,4.75rem)] font-bold tracking-[-0.03em] leading-[1.04] text-theme-ink">
                 Built to close the gap between strategy, technology and daily execution.
@@ -32,7 +32,7 @@ export default function AboutPage() {
               <p className="text-[clamp(0.95rem,1.15vw,1.15rem)] font-normal leading-[1.68] text-theme-ink/75">
                 Most growing businesses end up managing separate marketing
                 vendors, web developers and software tools that never truly work
-                as one system. We started Brand to offer a clearer, more
+                as one system. We started Syncronates to offer a clearer, more
                 accountable alternative.
               </p>
             </div>
@@ -160,7 +160,7 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-10 flex flex-wrap gap-8">
-            <ButtonLink href="/services" theme="white" variant="text">
+            <ButtonLink href="/#capabilities" theme="white" variant="text">
               Explore our capabilities →
             </ButtonLink>
             <ButtonLink href="/partnerships" theme="white" variant="text">

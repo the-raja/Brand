@@ -211,7 +211,7 @@ export function PricingPreview() {
 
               <div className="mt-8">
                 <Link
-                  href="/services"
+                  href="/#capabilities"
                   className="inline-flex items-center justify-center rounded-[4px] bg-theme-dark px-6 py-3.5 text-[14px] font-semibold tracking-[-0.01em] text-theme-on-dark hover:bg-theme-dark-accent transition-colors duration-200"
                 >
                   Explore Services →

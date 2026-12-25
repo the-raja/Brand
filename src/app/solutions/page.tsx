@@ -68,7 +68,7 @@ export default function SolutionsPage() {
             description="If your business relies on qualified inbound demand, credible digital presentation and reliable operational follow-through, our model applies cleanly—even if your sector is specialized."
           />
           <div className="mt-8">
-            <ButtonLink href="/services" theme="white" variant="text">
+            <ButtonLink href="/#capabilities" theme="white" variant="text">
               Explore our core capabilities →
             </ButtonLink>
           </div>

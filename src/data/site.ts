@@ -1,8 +1,8 @@
 export const SITE_CONFIG = {
-  brandName: "Brand",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://brand-agency.com",
+  brandName: "Syncronates",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://syncronates.com",
   tagline: "Digital growth, technology and automation for businesses building what's next.",
-  authorName: "Brand Strategy & Engineering Team",
+  authorName: "Syncronates Strategy & Engineering Team",
   datePublished: "2026-01-15",
   dateModified: "2026-12-24",
   // Replace these placeholders with your live contact email and LinkedIn URL when ready.
@@ -17,7 +17,6 @@ export const SITE_CONFIG = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: "Services", href: "/services" },
   { label: "Solutions", href: "/solutions" },
   { label: "Our Work", href: "/work" },
   { label: "Pricing", href: "/#pricing" },
@@ -33,7 +32,7 @@ export const FOOTER_COMPANY_LINKS = [
 ] as const;
 
 export const FOOTER_EXPLORE_LINKS = [
-  { label: "Services", href: "/services" },
+  { label: "Services", href: "/#capabilities" },
   { label: "Solutions", href: "/solutions" },
   { label: "Partnerships", href: "/partnerships" },
 ] as const;

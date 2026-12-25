@@ -8,7 +8,7 @@ import { SITE_CONFIG } from "@/data/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Start a conversation with Brand about growth marketing, web engineering, AI automation or agency partnerships.",
+    "Start a conversation with Syncronates about growth marketing, web engineering, AI automation or agency partnerships.",
 };
 
 export default function ContactPage() {

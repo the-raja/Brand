@@ -126,7 +126,7 @@ const homeJsonLd = {
       "@type": "WebPage",
       "@id": `${SITE_CONFIG.siteUrl}/#webpage`,
       url: `${SITE_CONFIG.siteUrl}/`,
-      name: "Brand — Digital Growth, Technology & AI Automation Partner",
+      name: "Syncronates — Digital Growth, Technology & AI Automation Partner",
       description:
         "A digital growth and technology partner helping businesses attract customers, build better digital experiences and automate operations.",
       inLanguage: "en",
@@ -404,7 +404,7 @@ export default function HomePage() {
       </Container>
     </Section>
 
-      {/* SECTION 05 — WHY BRAND */}
+      {/* SECTION 05 — WHY SYNCRONATES */}
       <Section id="why-work-with-us" theme="white" topDivider>
         <Container>
           <WhyWorkWithUs />
@@ -458,9 +458,8 @@ export default function HomePage() {
 
               <div className="lg:col-span-4 lg:col-start-9 max-w-[480px] space-y-5 lg:pb-1">
                 <p className="text-[clamp(0.95rem,1.15vw,1.15rem)] font-normal leading-[1.68] text-theme-ink/72">
-                  A look at the digital experiences, systems and campaigns
-                  we&apos;ve built. Presented below as internal concept
-                  demonstrations.
+                  Live web applications, desktop software, workflow automations,
+                  and published graphic design built and shipped by our team.
                 </p>
                 <ButtonLink href="/work" theme="white" variant="text">
                   View all work →
@@ -473,8 +472,19 @@ export default function HomePage() {
         </Container>
 
         <div className="w-full px-3">
-          <ProjectShowcase projects={CONCEPT_PROJECTS} />
+          <ProjectShowcase projects={CONCEPT_PROJECTS.slice(0, 4)} />
         </div>
+
+        <Container>
+          <div className="mt-10 md:mt-12 flex justify-center">
+            <Link
+              href="/work"
+              className="inline-flex items-center justify-center rounded-full bg-theme-dark px-7 py-3.5 text-[14px] font-semibold tracking-[-0.01em] text-theme-on-dark hover:bg-theme-dark-accent transition-colors duration-200"
+            >
+              View all work →
+            </Link>
+          </div>
+        </Container>
       </Section>
 
       {/* PRICING PREVIEW */}

@@ -1,100 +1,191 @@
+export interface ConceptProjectLink {
+  label: string;
+  href: string;
+}
+
 export interface ConceptProject {
   id: string;
   number: string;
   category: string;
   title: string;
+  shortSubtitle: string;
   label: string;
   imageSrc: string;
+  secondaryImageSrc?: string;
   imageAlt: string;
   summary: string;
   scope: string[];
   architectureNote: string;
-  mockupVariant: "web-platform" | "automation-system" | "growth-architecture" | "brand-identity";
+  liveUrl?: string;
+  liveLabel?: string;
+  extraLinks?: ConceptProjectLink[];
+  mockupVariant:
+    | "screenshot"
+    | "dual-screenshot"
+    | "book-covers";
 }
 
 export const CONCEPT_PROJECTS: ConceptProject[] = [
   {
-    id: "concept-web-platform",
+    id: "hexcoded",
     number: "01",
-    category: "Website Design & Development",
-    title: "B2B Advisory Digital Platform",
-    label: "CONCEPT PROJECT — INTERNAL DEMONSTRATION",
-    imageSrc: "/assets/work/advisory-architecture.webp",
-    imageAlt:
-      "Stepped glass corporate architecture featured in desktop and mobile advisory website concept",
+    category: "Web Development",
+    title: "HexCoded",
+    shortSubtitle:
+      "Real-time AI company chat platform built for instant answers.",
+    label: "WEB DEVELOPMENT · LIVE",
+    imageSrc: "/assets/work/hexcoded.png",
+    imageAlt: "HexCoded real-time AI company chat web application interface",
     summary:
-      "An editorial corporate web architecture designed for multi-practice advisory firms: desktop and mobile views pairing clear service taxonomy with integrated consultation routing.",
+      "A real-time chat system where visitors and prospective clients can ask questions and explore everything about the company, its models, and workflows instantaneously.",
     scope: [
-      "Desktop & Mobile UI",
-      "Editorial Typography System",
-      "Next.js Frontend",
-      "CRM Consultation Routing",
+      "Real-Time AI Chat UI",
+      "Company Knowledge Retrieval",
+      "Next.js Web Architecture",
+      "Interactive Prompt Routing",
     ],
     architectureNote:
-      "Built as an internal demonstration showing how service clarity, generous whitespace and structured intake reduce buyer friction across desktop and mobile devices.",
-    mockupVariant: "web-platform",
+      "Designed for low-latency conversational discovery, pairing clean prompt chips with grounded company responses.",
+    liveUrl: "https://hexcoded-ai-self.vercel.app/",
+    liveLabel: "Visit live",
+    mockupVariant: "screenshot",
   },
   {
-    id: "concept-automation-system",
+    id: "clipsit",
     number: "02",
-    category: "Business Automation",
-    title: "Enquiry Triage & CRM Pipeline Engine",
-    label: "CONCEPT PROJECT — INTERNAL DEMONSTRATION",
-    imageSrc: "/assets/work/automation-workspace.webp",
-    imageAlt:
-      "Minimalist walnut desk and laptop workstation paired with workflow automation application interface",
+    category: "Software Development",
+    title: "ClipsIt",
+    shortSubtitle:
+      "High-optimized auto-clipping & video editing software for long streams.",
+    label: "SOFTWARE DEVELOPMENT · LIVE",
+    imageSrc: "/assets/work/clipsit.png",
+    imageAlt: "ClipsIt auto-clipping and vertical video editing software",
     summary:
-      "An end-to-end application interface connecting inbound web enquiries, AI-assisted qualification summaries, instant calendar scheduling and structured CRM deal creation.",
+      "High-optimized auto-clipping and video editing software that turns multi-hour recordings and live streams into polished 9:16 vertical clips automatically.",
     scope: [
-      "Application Interface",
-      "Structured AI Triage",
-      "CRM Pipeline Sync",
-      "Automated Follow-Up Rules",
+      "Desktop Video Processing",
+      "Stream Peak Detection",
+      "16:9 to 9:16 Auto-Reframing",
+      "Offline Caption Export",
     ],
     architectureNote:
-      "Internal demonstration illustrating how disconnected forms, calendars and CRM records operate as one deterministic system with full human oversight.",
-    mockupVariant: "automation-system",
+      "Built for creators and media teams who need fast local processing from hours-long VODs and live streams without manual timeline scrubbing.",
+    liveUrl: "https://clipsit.pages.dev/",
+    liveLabel: "Visit live",
+    mockupVariant: "screenshot",
   },
   {
-    id: "concept-growth-architecture",
+    id: "syncronates-tracker",
     number: "03",
-    category: "Digital Marketing Campaigns",
-    title: "Search Demand & Attribution Framework",
-    label: "CONCEPT PROJECT — INTERNAL DEMONSTRATION",
-    imageSrc: "/assets/work/campaign-editorial.webp",
+    category: "Desktop Software",
+    title: "Syncronates Tracker",
+    shortSubtitle:
+      "Company operations tracker for tasks, live status, and leave approvals.",
+    label: "DESKTOP SOFTWARE · WINDOWS (.EXE)",
+    imageSrc: "/assets/work/syncronates-tracker-admin.png",
+    secondaryImageSrc: "/assets/work/syncronates-tracker-employee.png",
     imageAlt:
-      "Architectural monochrome staircase used in B2B campaign creative and attribution concept",
+      "Syncronates Tracker admin task management and employee live timer views",
     summary:
-      "A unified campaign creative and attribution model pairing high-contrast editorial ad formats with high-intent search landing pages and pipeline tracking.",
+      "An internal Windows (.exe) company tracker where admins assign tasks, view live employee working status, review attendance, and approve holidays in one place.",
     scope: [
-      "Campaign Creative",
-      "Search Intent Mapping",
-      "Server-Side Attribution",
-      "Executive Pipeline View",
+      "Admin Task Assignment",
+      "Live Employee Status",
+      "Time & Activity Tracking",
+      "Attendance & Leave Approvals",
     ],
     architectureNote:
-      "Internal demonstration illustrating our methodology for tying campaign creative and search channels directly to qualified commercial enquiries.",
-    mockupVariant: "growth-architecture",
+      "Connects admin task management and employee time-tracking views into one synchronized operational system.",
+    mockupVariant: "dual-screenshot",
   },
   {
-    id: "concept-brand-identity",
+    id: "mail-automation",
     number: "04",
-    category: "Brand Identity & Creative Work",
-    title: "Monochrome Corporate Identity System",
-    label: "CONCEPT PROJECT — INTERNAL DEMONSTRATION",
-    imageSrc: "/assets/work/brand-identity-craft.webp",
+    category: "Workflow Automation",
+    title: "Google Sheets Mail Automation",
+    shortSubtitle:
+      "Automated email outreach and multi-step follow-ups from Google Sheets.",
+    label: "WORKFLOW AUTOMATION",
+    imageSrc: "/assets/work/mail-automation.png",
     imageAlt:
-      "Editorial print typography spread showcasing corporate brand identity system",
+      "Google Sheets automated email outreach and follow-up tracking sheet",
     summary:
-      "A restrained typographic, editorial print and grid identity system built for international B2B credibility across web platforms, executive proposals and campaigns.",
+      "Automated outreach pipeline that reads prospect lists directly from Google Sheets, sends personalized emails, tracks Gmail thread IDs, and triggers Followup 1 & Followup 2 automatically.",
     scope: [
-      "Brand Identity System",
-      "Editorial Type Scale",
-      "Three-Colour Specification",
-      "Proposal & Deck Templates",
+      "Google Sheets Sync",
+      "Automated Email Sequences",
+      "Follow-Up 1 & 2 Rules",
+      "Gmail Thread Tracking",
     ],
     architectureNote:
-      "Internal demonstration showcasing how disciplined spacing, proportion and typographic hierarchy establish authority without decorative clutter.",
-    mockupVariant: "brand-identity",
+      "Eliminates manual outreach tracking by syncing send timestamps, response statuses, and automated follow-up stages directly inside the team's spreadsheet.",
+    mockupVariant: "screenshot",
+  },
+  {
+    id: "syncronates-web",
+    number: "05",
+    category: "Web Design",
+    title: "Syncronates Interactive Web",
+    shortSubtitle:
+      "Premium live animated interactive frontend experience.",
+    label: "WEB DESIGN · LIVE",
+    imageSrc: "/assets/work/syncronates-web.png",
+    imageAlt: "Syncronates animated interactive frontend website design",
+    summary:
+      "A premium, live animated interactive frontend showcasing expressive typography, smooth scroll transitions, and editorial motion choreography.",
+    scope: [
+      "Interactive Motion Design",
+      "Editorial Typography",
+      "Custom Frontend Build",
+      "Responsive Choreography",
+    ],
+    architectureNote:
+      "Engineered to balance high-impact visual storytelling with smooth 60fps browser performance.",
+    liveUrl: "https://syncronates-demo1.vercel.app/",
+    liveLabel: "Visit live",
+    mockupVariant: "screenshot",
+  },
+  {
+    id: "book-covers",
+    number: "06",
+    category: "Graphic Design",
+    title: "Published Book Covers",
+    shortSubtitle:
+      "Tear Her Pages & The Hollow Queen — live globally on Amazon.",
+    label: "GRAPHIC DESIGN · AMAZON GLOBAL",
+    imageSrc: "/assets/work/hexcoded.png",
+    imageAlt:
+      "Tear Her Pages and The Hollow Queen book cover designs published on Amazon",
+    summary:
+      "Two fiction book cover designs — Tear Her Pages and The Hollow Queen — crafted for global Amazon Kindle & print storefronts with genre-authentic typography and visual atmosphere.",
+    scope: [
+      "Tear Her Pages (Amazon)",
+      "The Hollow Queen (Amazon)",
+      "Print & Digital Cover Art",
+      "Display Typography",
+    ],
+    architectureNote:
+      "Designed to stand out at both full print resolution and small Amazon search-result thumbnail sizes.",
+    liveUrl: "https://www.amazon.com/dp/B0FD927JPL?th=1",
+    liveLabel: "View on Amazon",
+    extraLinks: [
+      {
+        label: "Tear Her Pages (Amazon)",
+        href: "https://www.amazon.com/dp/B0FD927JPL?th=1",
+      },
+      {
+        label: "Tear Her Pages (Canva)",
+        href: "https://canva.link/mfqh2jvgoangg4b",
+      },
+      {
+        label: "The Hollow Queen (Amazon)",
+        href: "https://www.amazon.com/dp/B0F94FX5JD?th=1",
+      },
+      {
+        label: "The Hollow Queen (Canva)",
+        href: "https://canva.link/87bgkrc41m7e10n",
+      },
+    ],
+    mockupVariant: "book-covers",
   },
 ];

@@ -26,8 +26,8 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
-    default: "Brand — Digital Growth, Technology & AI Automation Partner",
-    template: "%s | Brand",
+    default: "Syncronates — Digital Growth, Technology & AI Automation Partner",
+    template: "%s | Syncronates",
   },
   description:
     "A digital growth and technology partner helping businesses attract customers, build better digital experiences and automate operations.",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Brand — Digital Growth, Technology & AI Automation Partner",
+    title: "Syncronates — Digital Growth, Technology & AI Automation Partner",
     description:
       "We bring marketing, technology and automation together to help businesses find more customers, work smarter and build for what's next.",
     url: SITE_CONFIG.siteUrl,
@@ -68,19 +68,19 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/assets/hero/hero-studio.webp",
-        width: 1600,
-        height: 1068,
-        alt: "Brand — Digital growth, technology and automation studio",
+        url: "/assets/hero/hero-reference-monolith.jpg",
+        width: 1672,
+        height: 941,
+        alt: "Syncronates — Digital growth, technology and automation studio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Brand — Digital Growth, Technology & AI Automation Partner",
+    title: "Syncronates — Digital Growth, Technology & AI Automation Partner",
     description:
       "One integrated team for SEO, AEO, GEO, performance marketing, websites, custom software and workflow automation.",
-    images: ["/assets/hero/hero-studio.webp"],
+    images: ["/assets/hero/hero-reference-monolith.jpg"],
   },
 };
 
@@ -137,7 +137,7 @@ const siteGraph = {
       publisher: { "@id": `${SITE_CONFIG.siteUrl}/#organization` },
       potentialAction: {
         "@type": "SearchAction",
-        target: `${SITE_CONFIG.siteUrl}/services`,
+        target: `${SITE_CONFIG.siteUrl}/#capabilities`,
         "query-input": "required name=search_term_string",
       },
     },

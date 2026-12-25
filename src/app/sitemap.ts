@@ -8,7 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes = [
     "",
-    "/services",
     "/solutions",
     "/work",
     "/about",
@@ -20,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE_CONFIG.siteUrl}${route}`,
     lastModified,
     changeFrequency: route === "" ? ("weekly" as const) : ("monthly" as const),
-    priority: route === "" ? 1.0 : route === "/services" || route === "/solutions" ? 0.9 : 0.7,
+    priority: route === "" ? 1.0 : route === "/solutions" ? 0.9 : 0.7,
   }));
 
   const serviceRoutes = SERVICES.map((service) => ({

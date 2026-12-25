@@ -29,33 +29,41 @@ export function Navbar() {
   const [theme, setTheme] = useState<NavTheme>(() =>
     getInitialThemeForPath(pathname)
   );
+  const [inLandingHero, setInLandingHero] = useState(() => pathname === "/");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const detectSectionTheme = useCallback(() => {
     setScrolled(window.scrollY > 12);
-    const sections = document.querySelectorAll<HTMLElement>("section[data-theme]");
+    const themedRegions = document.querySelectorAll<HTMLElement>("[data-theme]");
     const probeY = 44;
 
-    for (const section of sections) {
-      const rect = section.getBoundingClientRect();
+    for (let i = 0; i < themedRegions.length; i++) {
+      const region = themedRegions[i];
+      const rect = region.getBoundingClientRect();
       if (rect.top <= probeY && rect.bottom > probeY) {
-        const raw = section.dataset.theme;
+        const raw = region.dataset.theme;
         const nextTheme: NavTheme =
           raw === "stone" ? "stone" : raw === "white" ? "white" : "navy";
         setTheme(nextTheme);
+        setInLandingHero(pathname === "/" && i === 0);
         return;
       }
     }
     setTheme(getInitialThemeForPath(pathname));
+    setInLandingHero(pathname === "/");
   }, [pathname]);
 
   useEffect(() => {
     setTheme(getInitialThemeForPath(pathname));
     setMobileOpen(false);
-    // Run after route DOM updates
+    // Run after route DOM updates settle
     const raf = requestAnimationFrame(() => detectSectionTheme());
-    return () => cancelAnimationFrame(raf);
+    const timer = window.setTimeout(() => detectSectionTheme(), 80);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
   }, [pathname, detectSectionTheme]);
 
   useEffect(() => {
@@ -80,26 +88,28 @@ export function Navbar() {
     };
   }, [mobileOpen]);
 
-  const effectiveTheme: NavTheme = mobileOpen ? "navy" : theme;
+  const effectiveTheme: NavTheme = mobileOpen
+    ? "navy"
+    : inLandingHero
+      ? "navy"
+      : theme === "navy"
+        ? "white"
+        : "navy";
+
   const isNavy = effectiveTheme === "navy";
-  const isStone = effectiveTheme === "stone";
 
-  const headerBg = isNavy
-    ? mobileOpen || scrolled
-      ? "bg-theme-dark/95 backdrop-blur-md text-theme-on-dark"
-      : "bg-transparent text-theme-on-dark"
-    : isStone
-      ? "bg-theme-stone/95 backdrop-blur-md text-theme-ink"
-      : scrolled
-        ? "bg-theme-light/95 backdrop-blur-md text-theme-ink"
-        : "bg-theme-light text-theme-ink";
+  const headerBg =
+    inLandingHero && !mobileOpen && !scrolled
+      ? "bg-transparent text-theme-on-dark"
+      : isNavy
+        ? "bg-theme-dark/95 backdrop-blur-md text-theme-on-dark"
+        : "bg-theme-light/95 backdrop-blur-md text-theme-ink";
 
-  const borderClass = isNavy
-    ? scrolled
-      ? "border-b border-theme-on-dark/15"
-      : "border-b border-theme-on-dark/10"
-    : scrolled
-      ? "border-b border-theme-ink/12"
+  const borderClass =
+    scrolled || !inLandingHero
+      ? isNavy
+        ? "border-b border-theme-on-dark/15"
+        : "border-b border-theme-ink/12"
       : "border-b border-transparent";
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
