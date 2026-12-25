@@ -138,8 +138,8 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                   animate={{
                     x: xValue,
                     scale: isActive ? 1 : isVisible ? 0.88 : 0.75,
-                    opacity: isActive ? 1 : isVisible ? 0.45 : 0,
-                    filter: isActive ? "blur(0px)" : isVisible ? "blur(3px)" : "blur(6px)",
+                    opacity: isActive ? 1 : isVisible ? 0.6 : 0,
+                    filter: isActive ? "blur(0px)" : isVisible ? "blur(2px)" : "blur(6px)",
                   }}
                   transition={{
                     type: "spring",
@@ -156,7 +156,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                     }
                   }}
                   aria-hidden={!isActive}
-                  className={`absolute w-[340px] sm:w-[440px] lg:w-[500px] rounded-2xl bg-theme-dark text-theme-on-dark border border-theme-on-dark/12 p-4 sm:p-5 flex flex-col justify-between gap-4 ${
+                  className={`absolute overflow-hidden w-[340px] sm:w-[440px] lg:w-[500px] rounded-2xl bg-theme-dark text-theme-on-dark border border-theme-on-dark/12 p-2 sm:p-2.5 flex flex-col justify-between gap-3.5 ${
                     isActive
                       ? "shadow-2xl"
                       : isSideInteractive
@@ -164,8 +164,27 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                         : "pointer-events-none cursor-default shadow-lg"
                   }`}
                 >
+                  {/* YouTube-style Ambient Mode glow sampled from the card's image */}
+                  {service.imageSrc && (
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 z-0 overflow-hidden transition-opacity duration-500 ${
+                        isActive ? "opacity-100" : "opacity-45"
+                      }`}
+                    >
+                      <Image
+                        src={service.imageSrc}
+                        alt=""
+                        fill
+                        sizes="(max-width: 640px) 340px, 500px"
+                        className="object-cover object-center scale-135 blur-[40px] saturate-[1.6] opacity-60"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-b from-theme-dark/25 via-theme-dark/55 to-theme-dark/86" />
+                    </div>
+                  )}
+
                   {/* Top Half: Full-Width Visual */}
-                  <div className="relative w-full h-[175px] sm:h-[195px] lg:h-[210px] rounded-xl overflow-hidden border border-theme-on-dark/12 bg-theme-dark-deep/50 shrink-0">
+                  <div className="relative z-10 w-full h-[200px] sm:h-[225px] lg:h-[250px] rounded-[12px] overflow-hidden border border-theme-on-dark/12 bg-theme-dark-deep/50 shrink-0">
                     {service.imageSrc ? (
                       <Image
                         src={service.imageSrc}
@@ -182,7 +201,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                   </div>
 
                   {/* Divider + Bottom Half: 2-Column Text Grid */}
-                  <div className="border-t border-theme-on-dark/12 pt-4 px-1 pb-1">
+                  <div className="relative z-10 border-t border-theme-on-dark/12 pt-3.5 px-2.5 pb-2">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-start">
                       {/* Left Column: Warm-Gold Number, Title, Description */}
                       <div>
