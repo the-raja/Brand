@@ -11,18 +11,26 @@
   --color-champagne-soft: #DFCCAD;
 
   --color-ivory: #e2e2d7;
-  --color-ivory-dark: #e2e2d7;
+  --color-ivory-dark: #d8d6c9;
+  --color-stone: #dad7ca;
+  --color-ivory-card: #eceae0;
+  --color-obsidian-card: #1f2226;
   --color-ink: #171717;
   --color-pure-white: #FFFFFF;
 
   /* Semantic Theme Tokens */
   --color-theme-dark: var(--color-obsidian);
   --color-theme-dark-accent: var(--color-obsidian-light);
+  --color-theme-dark-card: var(--color-obsidian-card);
   --color-theme-dark-deep: #090909;
 
   --color-theme-light: var(--color-ivory);
   --color-theme-light-muted: var(--color-ivory-dark);
-  --color-theme-border: #D8D0C3;
+  --color-theme-light-card: var(--color-ivory-card);
+  --color-theme-stone: var(--color-stone);
+  --color-theme-border: #C9C3B6;
+
+  --color-theme-error: #8C2D26;
 
   --color-theme-ink: var(--color-ink);
   --color-theme-on-dark: var(--color-pure-white);
@@ -50,10 +58,14 @@
 
   --color-theme-dark: var(--color-theme-dark);
   --color-theme-dark-accent: var(--color-theme-dark-accent);
+  --color-theme-dark-card: var(--color-theme-dark-card);
   --color-theme-dark-deep: var(--color-theme-dark-deep);
   --color-theme-light: var(--color-theme-light);
   --color-theme-light-muted: var(--color-theme-light-muted);
+  --color-theme-light-card: var(--color-theme-light-card);
+  --color-theme-stone: var(--color-theme-stone);
   --color-theme-border: var(--color-theme-border);
+  --color-theme-error: var(--color-theme-error);
   --color-theme-ink: var(--color-theme-ink);
   --color-theme-on-dark: var(--color-theme-on-dark);
   --color-theme-highlight: var(--color-theme-highlight);
