@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/assets/hero/hero-reference-monolith.jpg",
+        url: "/assets/hero/hero-reference-monolith.webp",
         width: 1672,
         height: 941,
         alt: "Cincronates — Digital growth, technology and automation studio",
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     title: "Cincronates | Digital Growth, Web, Software & AI Automation",
     description:
       "Cincronates: one integrated team for SEO, AEO, GEO, performance marketing, websites, custom software, and workflow automation.",
-    images: ["/assets/hero/hero-reference-monolith.jpg"],
+    images: ["/assets/hero/hero-reference-monolith.webp"],
   },
 };
 

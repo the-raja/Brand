@@ -79,10 +79,11 @@ export function ArchitecturalHero3D() {
         className="relative h-full w-full will-change-transform"
       >
         <Image
-          src="/assets/hero/hero-reference-monolith.jpg"
+          src="/assets/hero/hero-reference-monolith.webp"
           alt=""
           fill
           priority
+          fetchPriority="high"
           quality={95}
           sizes="100vw"
           className="object-cover"

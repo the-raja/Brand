@@ -34,7 +34,7 @@ export const CONCEPT_PROJECTS: ConceptProject[] = [
     shortSubtitle:
       "Real-time AI company chat platform built for instant answers.",
     label: "WEB DEVELOPMENT · LIVE",
-    imageSrc: "/assets/work/hexcoded.png",
+    imageSrc: "/assets/work/hexcoded.webp",
     imageAlt: "HexCoded real-time AI company chat web application interface",
     summary:
       "A real-time chat system where visitors and prospective clients can ask questions and explore everything about the company, its models, and workflows instantaneously.",
@@ -58,7 +58,7 @@ export const CONCEPT_PROJECTS: ConceptProject[] = [
     shortSubtitle:
       "High-optimized auto-clipping & video editing software for long streams.",
     label: "SOFTWARE DEVELOPMENT · LIVE",
-    imageSrc: "/assets/work/clipsit.png",
+    imageSrc: "/assets/work/clipsit.webp",
     imageAlt: "ClipsIt auto-clipping and vertical video editing software",
     summary:
       "High-optimized auto-clipping and video editing software that turns multi-hour recordings and live streams into polished 9:16 vertical clips automatically.",
@@ -82,8 +82,8 @@ export const CONCEPT_PROJECTS: ConceptProject[] = [
     shortSubtitle:
       "Company operations tracker for tasks, live status, and leave approvals.",
     label: "DESKTOP SOFTWARE · WINDOWS (.EXE)",
-    imageSrc: "/assets/work/syncronates-tracker-admin.png",
-    secondaryImageSrc: "/assets/work/syncronates-tracker-employee.png",
+    imageSrc: "/assets/work/syncronates-tracker-admin.webp",
+    secondaryImageSrc: "/assets/work/syncronates-tracker-employee.webp",
     imageAlt:
       "Syncronates Tracker admin task management and employee live timer views",
     summary:
@@ -106,7 +106,7 @@ export const CONCEPT_PROJECTS: ConceptProject[] = [
     shortSubtitle:
       "Automated email outreach and multi-step follow-ups from Google Sheets.",
     label: "WORKFLOW AUTOMATION",
-    imageSrc: "/assets/work/mail-automation.png",
+    imageSrc: "/assets/work/mail-automation.webp",
     imageAlt:
       "Google Sheets automated email outreach and follow-up tracking sheet",
     summary:
@@ -129,7 +129,7 @@ export const CONCEPT_PROJECTS: ConceptProject[] = [
     shortSubtitle:
       "Premium live animated interactive frontend experience.",
     label: "WEB DESIGN · LIVE",
-    imageSrc: "/assets/work/syncronates-web.png",
+    imageSrc: "/assets/work/syncronates-web.webp",
     imageAlt: "Syncronates animated interactive frontend website design",
     summary:
       "A premium, live animated interactive frontend showcasing expressive typography, smooth scroll transitions, and editorial motion choreography.",
@@ -153,7 +153,7 @@ export const CONCEPT_PROJECTS: ConceptProject[] = [
     shortSubtitle:
       "Tear Her Pages & The Hollow Queen — live globally on Amazon.",
     label: "GRAPHIC DESIGN · AMAZON GLOBAL",
-    imageSrc: "/assets/work/hexcoded.png",
+    imageSrc: "/assets/work/hexcoded.webp",
     imageAlt:
       "Tear Her Pages and The Hollow Queen book cover designs published on Amazon",
     summary:
