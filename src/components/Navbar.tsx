@@ -135,9 +135,10 @@ export function Navbar() {
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-250 ${headerBg} ${borderClass}`}
-    >
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-250 ${headerBg} ${borderClass}`}
+      >
       <Container>
         <nav
           aria-label="Primary navigation"
@@ -199,15 +200,16 @@ export function Navbar() {
           </button>
         </nav>
       </Container>
+      </header>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Menu Drawer — rendered outside <header> so backdrop-blur cannot clip position: fixed */}
       {mobileOpen ? (
         <div
           id="mobile-navigation-drawer"
-          className="lg:hidden fixed inset-x-0 top-[65px] md:top-[75px] bottom-0 bg-theme-dark text-theme-on-dark border-t border-theme-on-dark/15 overflow-y-auto"
+          className="lg:hidden fixed inset-x-0 top-[65px] md:top-[75px] h-[calc(100dvh-65px)] md:h-[calc(100dvh-75px)] z-50 bg-[#0d0d0c] text-theme-on-dark border-t border-theme-on-dark/15 overflow-y-auto"
         >
-          <Container className="py-10 flex flex-col justify-between min-h-full">
-            <ul className="divide-y divide-theme-on-dark/15 border-b border-theme-on-dark/15">
+          <Container className="py-8 flex flex-col justify-between min-h-full">
+            <ul className="divide-y divide-theme-on-dark/12 border-b border-theme-on-dark/12">
               {NAV_LINKS.map((item) => {
                 const isActive =
                   pathname === item.href ||
@@ -217,11 +219,14 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className={`flex items-center justify-between py-5 font-[family-name:var(--font-manrope)] text-[24px] font-semibold tracking-[-0.02em] transition-opacity duration-200 ${isActive ? "text-theme-on-dark" : "text-theme-on-dark/80 hover:text-theme-on-dark"
-                        }`}
+                      className={`flex items-center justify-between py-4.5 font-[family-name:var(--font-manrope)] text-[22px] font-semibold tracking-[-0.02em] transition-colors duration-200 ${
+                        isActive
+                          ? "text-champagne"
+                          : "text-theme-on-dark/88 hover:text-champagne"
+                      }`}
                     >
                       <span>{item.label}</span>
-                      <span aria-hidden="true" className="text-[18px] text-theme-on-dark/50">
+                      <span aria-hidden="true" className="text-[18px] text-theme-on-dark/45">
                         →
                       </span>
                     </Link>
@@ -234,7 +239,7 @@ export function Navbar() {
               <Link
                 href="/contact#schedule-a-call"
                 onClick={() => setMobileOpen(false)}
-                className="flex w-full items-center justify-center bg-theme-on-dark text-theme-dark px-6 py-4 text-[16px] font-semibold rounded-[2px] hover:bg-champagne transition-colors duration-200"
+                className="flex w-full items-center justify-center rounded-full bg-champagne text-theme-dark px-6 py-4 text-[15px] font-semibold hover:bg-champagne-soft transition-colors duration-200"
               >
                 Let&apos;s Talk
               </Link>
@@ -245,6 +250,6 @@ export function Navbar() {
           </Container>
         </div>
       ) : null}
-    </header>
+    </>
   );
 }

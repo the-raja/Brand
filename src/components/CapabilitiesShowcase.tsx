@@ -88,7 +88,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
           onKeyDown={handleKeyDown}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="relative flex items-center justify-center min-h-[500px] sm:min-h-[460px] lg:min-h-[470px] focus:outline-none"
+          className="relative flex items-center justify-center min-h-[410px] sm:min-h-[460px] lg:min-h-[470px] focus:outline-none"
         >
           {/* Left Arrow Control */}
           <button
@@ -108,7 +108,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
           </button>
 
           {/* Cards Track */}
-          <div className="relative w-full flex items-center justify-center min-h-[500px] sm:min-h-[460px] lg:min-h-[470px]">
+          <div className="relative w-full flex items-center justify-center min-h-[410px] sm:min-h-[460px] lg:min-h-[470px]">
             {services.map((service, index) => {
               let offset = (index - activeIndex + total) % total;
               if (offset > total / 2) offset -= total;
@@ -156,7 +156,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                     }
                   }}
                   aria-hidden={!isActive}
-                  className={`absolute overflow-hidden w-[340px] sm:w-[440px] lg:w-[500px] rounded-2xl bg-theme-dark text-theme-on-dark border border-theme-on-dark/12 p-2 sm:p-2.5 flex flex-col justify-between gap-3.5 ${
+                  className={`absolute overflow-hidden w-[min(288px,calc(100vw-48px))] sm:w-[440px] lg:w-[500px] rounded-2xl bg-theme-dark text-theme-on-dark border border-theme-on-dark/12 p-2 sm:p-2.5 flex flex-col justify-between gap-2.5 sm:gap-3.5 ${
                     isActive
                       ? "shadow-2xl"
                       : isSideInteractive
@@ -184,7 +184,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                   )}
 
                   {/* Top Half: Full-Width Visual */}
-                  <div className="relative z-10 w-full h-[200px] sm:h-[225px] lg:h-[250px] rounded-[12px] overflow-hidden border border-theme-on-dark/12 bg-theme-dark-deep/50 shrink-0">
+                  <div className="relative z-10 w-full h-[148px] sm:h-[225px] lg:h-[250px] rounded-[12px] overflow-hidden border border-theme-on-dark/12 bg-theme-dark-deep/50 shrink-0">
                     {service.imageSrc ? (
                       <Image
                         src={service.imageSrc}
@@ -201,39 +201,39 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                   </div>
 
                   {/* Divider + Bottom Half: 2-Column Text Grid */}
-                  <div className="relative z-10 border-t border-theme-on-dark/12 pt-3.5 px-2.5 pb-2">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-start">
+                  <div className="relative z-10 border-t border-theme-on-dark/12 pt-2.5 sm:pt-3.5 px-2 sm:px-2.5 pb-1.5 sm:pb-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-6 items-start">
                       {/* Left Column: Warm-Gold Number, Title, Description */}
                       <div>
-                        <span className="inline-block text-[11px] font-medium uppercase tracking-[0.16em] text-champagne">
+                        <span className="inline-block text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-champagne">
                           {service.number}
                         </span>
-                        <h3 id={`capability-${service.number}`} className="mt-1.5 font-[family-name:var(--font-manrope)] text-[20px] sm:text-[22px] font-bold tracking-[-0.025em] leading-[1.15] text-theme-on-dark">
+                        <h3 id={`capability-${service.number}`} className="mt-1 sm:mt-1.5 font-[family-name:var(--font-manrope)] text-[17.5px] sm:text-[22px] font-bold tracking-[-0.025em] leading-[1.15] text-theme-on-dark">
                           {service.title}
                         </h3>
-                        <p className="mt-2 text-[13px] font-normal leading-[1.52] text-theme-on-dark/74">
+                        <p className="mt-1.5 sm:mt-2 text-[12px] sm:text-[13px] font-normal leading-[1.45] sm:leading-[1.52] text-theme-on-dark/74">
                           {service.description}
                         </p>
                       </div>
 
                       {/* Right Column: 3 Bullet Deliverables + Explore Link */}
                       <div>
-                        <ul className="space-y-1.5 sm:space-y-2">
+                        <ul className="space-y-1 sm:space-y-2">
                           {service.deliverables.map((item) => (
                             <li
                               key={item}
-                              className="flex items-start gap-2 text-[12px] sm:text-[12.5px] leading-[1.42] text-theme-on-dark/72"
+                              className="flex items-start gap-2 text-[11.5px] sm:text-[12.5px] leading-[1.35] sm:leading-[1.42] text-theme-on-dark/72"
                             >
                               <span
                                 aria-hidden="true"
-                                className="mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-champagne"
+                                className="mt-[5px] sm:mt-[6px] h-1.5 w-1.5 shrink-0 rounded-full bg-champagne"
                               />
                               <span>{item}</span>
                             </li>
                           ))}
                         </ul>
 
-                        <div className="mt-4">
+                        <div className="mt-2.5 sm:mt-4">
                           <Link
                             href={service.href}
                             onClick={(e) => {
@@ -279,7 +279,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
         </div>
 
         {/* Pagination Dots + Mobile Arrows */}
-        <div className="mt-8 flex items-center justify-center gap-4">
+        <div className="mt-4 sm:mt-8 flex items-center justify-center gap-4">
           <button
             type="button"
             onClick={goPrev}
