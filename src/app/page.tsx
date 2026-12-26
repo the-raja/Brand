@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Section } from "@/components/Section";
@@ -119,6 +120,12 @@ const HOMEPAGE_SERVICES = [
   },
 ] as const;
 
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
+
 const homeJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -126,9 +133,9 @@ const homeJsonLd = {
       "@type": "WebPage",
       "@id": `${SITE_CONFIG.siteUrl}/#webpage`,
       url: `${SITE_CONFIG.siteUrl}/`,
-      name: "Cincronates — Digital Growth, Technology & AI Automation Partner",
+      name: "Cincronates | Digital Growth, Web, Software & AI Automation",
       description:
-        "A digital growth and technology partner helping businesses attract customers, build better digital experiences and automate operations.",
+        "Cincronates is a digital growth, web engineering, and AI automation partner helping startups, local businesses, and agencies grow with clear pricing.",
       inLanguage: "en",
       isPartOf: { "@id": `${SITE_CONFIG.siteUrl}/#website` },
       about: { "@id": `${SITE_CONFIG.siteUrl}/#organization` },
@@ -162,9 +169,6 @@ const homeJsonLd = {
       mainEntity: FAQ_ITEMS.map((item) => ({
         "@type": "Question",
         name: item.question,
-        text: item.question,
-        dateCreated: SITE_CONFIG.datePublished,
-        upvoteCount: 1,
         acceptedAnswer: {
           "@type": "Answer",
           text: item.answer,
@@ -281,7 +285,7 @@ export default function HomePage() {
                 aria-hidden="true"
                 className="inline-block h-6 w-[1.5px] shrink-0 bg-champagne/65"
               />
-              <span>Retainers start at $149/month with no lock-in.</span>
+              <span>Cincronates retainers start at $149/month with no lock-in.</span>
             </p>
           </div>
         </Container>

@@ -17,6 +17,9 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "How Cincronates brings digital marketing, web engineering and AI automation together as one connected partner for ambitious businesses.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 const PRINCIPLE_ICONS = {

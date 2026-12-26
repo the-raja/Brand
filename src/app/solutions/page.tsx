@@ -11,7 +11,10 @@ import { SERVICES } from "@/data/services";
 export const metadata: Metadata = {
   title: "Industry Solutions",
   description:
-    "Tailored digital growth, web platforms and AI automation systems for Home Services, Events & Hospitality, Education, E-commerce, Real Estate and Agencies.",
+    "Tailored digital growth, web platforms and AI automation systems by Cincronates for Home Services, Events & Hospitality, Education, E-commerce, Real Estate and Agencies.",
+  alternates: {
+    canonical: "/solutions",
+  },
 };
 
 const SERVICE_TITLE_BY_SLUG = new Map(

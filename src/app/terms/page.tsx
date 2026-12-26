@@ -6,6 +6,9 @@ import { SectionHeader } from "@/components/SectionHeader";
 export const metadata: Metadata = {
   title: "Terms of Use",
   description: "Terms governing access and use of the Cincronates website.",
+  alternates: {
+    canonical: "/terms",
+  },
 };
 
 export default function TermsPage() {

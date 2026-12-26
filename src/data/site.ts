@@ -1,10 +1,10 @@
 export const SITE_CONFIG = {
   brandName: "Cincronates",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://cincronates.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://cincronates.pages.dev",
   tagline: "Digital growth, technology and automation for businesses building what's next.",
   authorName: "Cincronates Strategy & Engineering Team",
   datePublished: "2026-01-15",
-  dateModified: "2026-12-24",
+  dateModified: "2026-12-26",
   // Contact details — update anytime and redeploy via git push.
   contactEmailPlaceholder: "fteaseofficial@gmail.com",
   contactEmailHref: "mailto:fteaseofficial@gmail.com",

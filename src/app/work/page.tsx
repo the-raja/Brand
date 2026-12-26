@@ -5,7 +5,10 @@ import { WorkDisciplineExplorer } from "@/components/WorkDisciplineExplorer";
 export const metadata: Metadata = {
   title: "Our Work",
   description:
-    "Internal concept demonstrations illustrating our approach to web architecture, business automation, demand generation and corporate brand systems.",
+    "Web applications, desktop software, workflow automations, and graphic design shipped by Cincronates.",
+  alternates: {
+    canonical: "/work",
+  },
 };
 
 export default function WorkPage() {

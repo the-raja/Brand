@@ -9,7 +9,10 @@ import { FinalCta } from "@/components/FinalCta";
 export const metadata: Metadata = {
   title: "Partnerships",
   description:
-    "White-label web development, CRM architecture and AI automation fulfillment for marketing agencies and consultancies.",
+    "White-label web development, CRM architecture and AI automation fulfillment by Cincronates for marketing agencies and consultancies.",
+  alternates: {
+    canonical: "/partnerships",
+  },
 };
 
 const PARTNERSHIP_MODELS = [

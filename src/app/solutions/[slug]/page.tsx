@@ -28,6 +28,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: `${solution.title} Solutions`,
     description: solution.overview,
+    alternates: {
+      canonical: `/solutions/${slug}`,
+    },
   };
 }
 

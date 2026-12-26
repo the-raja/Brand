@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Start a conversation with Cincronates about growth marketing, web engineering, AI automation or agency partnerships.",
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
 const NEXT_STEPS = [

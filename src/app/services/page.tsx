@@ -11,7 +11,10 @@ import { FinalCta } from "@/components/FinalCta";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "SEO, AEO & GEO, Performance Marketing, Website Development, Software Development, Workflow Automation, and Video Editing & Graphic Design under one roof.",
+    "Cincronates services: SEO, AEO & GEO, Performance Marketing, Website Development, Software Development, Workflow Automation, and Video Editing & Graphic Design.",
+  alternates: {
+    canonical: "/services",
+  },
 };
 
 const CORE_SERVICES = [
@@ -175,69 +178,69 @@ export default function ServicesPage() {
                 key={service.number}
                 className="group w-full rounded-[12px] border border-theme-ink/12 bg-theme-light-card p-5 sm:p-6 flex flex-col justify-between transition-colors duration-200 hover:border-theme-ink/35"
               >
-                  <div>
-                    {/* Top 16:9 Image Frame */}
-                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[8px] border border-theme-ink/10 bg-theme-dark">
-                      <Image
-                        src={service.imageSrc}
-                        alt={service.imageAlt}
-                        fill
-                        sizes="(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 31vw"
-                        className="object-cover object-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
-                      />
-                    </div>
-
-                    {/* Meta + Title + Description */}
-                    <div className="mt-5 flex items-center justify-between gap-3">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-bronze">
-                        {service.number} · {service.category}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-2 font-[family-name:var(--font-manrope)] text-[21px] sm:text-[22px] font-bold tracking-[-0.025em] leading-[1.18] text-theme-ink">
-                      {service.title}
-                    </h3>
-
-                    <p className="mt-2.5 text-[14px] leading-[1.6] text-theme-ink/75">
-                      {service.description}
-                    </p>
-
-                    {/* Key Deliverables */}
-                    <ul className="mt-4 space-y-2 border-t border-theme-ink/10 pt-4">
-                      {service.deliverables.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2 text-[13px] leading-[1.45] text-theme-ink/80"
-                        >
-                          <Check
-                            className="mt-[2px] h-3.5 w-3.5 shrink-0 text-bronze"
-                            aria-hidden="true"
-                          />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
+                <div>
+                  {/* Top 16:9 Image Frame */}
+                  <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[8px] border border-theme-ink/10 bg-theme-dark">
+                    <Image
+                      src={service.imageSrc}
+                      alt={service.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 31vw"
+                      className="object-cover object-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+                    />
                   </div>
 
-                  {/* Card Actions: View Work (filtered) + Service Details */}
-                  <div className="mt-6 pt-4 border-t border-theme-ink/10 flex flex-wrap items-center justify-between gap-2.5">
-                    <Link
-                      href={service.workHref}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-theme-dark px-4 py-2 text-[12.5px] font-medium text-theme-on-dark hover:bg-theme-dark-accent transition-colors duration-200"
-                    >
-                      <span>{service.workLabel}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-
-                    <Link
-                      href={service.serviceHref}
-                      className="inline-flex items-center gap-1 text-[13px] font-medium text-theme-ink/80 hover:text-theme-ink transition-colors duration-200"
-                    >
-                      <span>Scope</span>
-                      <span aria-hidden="true">→</span>
-                    </Link>
+                  {/* Meta + Title + Description */}
+                  <div className="mt-5 flex items-center justify-between gap-3">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-bronze">
+                      {service.number} · {service.category}
+                    </span>
                   </div>
-                </article>
+
+                  <h3 className="mt-2 font-[family-name:var(--font-manrope)] text-[21px] sm:text-[22px] font-bold tracking-[-0.025em] leading-[1.18] text-theme-ink">
+                    {service.title}
+                  </h3>
+
+                  <p className="mt-2.5 text-[14px] leading-[1.6] text-theme-ink/75">
+                    {service.description}
+                  </p>
+
+                  {/* Key Deliverables */}
+                  <ul className="mt-4 space-y-2 border-t border-theme-ink/10 pt-4">
+                    {service.deliverables.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2 text-[13px] leading-[1.45] text-theme-ink/80"
+                      >
+                        <Check
+                          className="mt-[2px] h-3.5 w-3.5 shrink-0 text-bronze"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Card Actions: View Work (filtered) + Service Details */}
+                <div className="mt-6 pt-4 border-t border-theme-ink/10 flex flex-wrap items-center justify-between gap-2.5">
+                  <Link
+                    href={service.workHref}
+                    className="inline-flex items-center gap-1.5 rounded-full bg-theme-dark px-4 py-2 text-[12.5px] font-medium text-theme-on-dark hover:bg-theme-dark-accent transition-colors duration-200"
+                  >
+                    <span>{service.workLabel}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+
+                  <Link
+                    href={service.serviceHref}
+                    className="inline-flex items-center gap-1 text-[13px] font-medium text-theme-ink/80 hover:text-theme-ink transition-colors duration-200"
+                  >
+                    <span>Scope</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </article>
             ))}
           </div>
         </Container>
