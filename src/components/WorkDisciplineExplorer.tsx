@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { ConceptProject } from "@/data/work";
@@ -220,9 +220,46 @@ const DISCIPLINES: {
   },
 ];
 
+const HASH_TO_KEY: Record<string, DisciplineKey> = {
+  "web-software-dev": "web-design",
+  "web-design": "web-design",
+  "graphics-design": "graphics-design",
+  "video-editing": "video-editing",
+  "seo-aeo-geo": "seo-aeo-geo",
+  automation: "automation",
+};
+
+const KEY_TO_HASH: Record<DisciplineKey, string> = {
+  "web-design": "web-software-dev",
+  "graphics-design": "graphics-design",
+  "video-editing": "video-editing",
+  "seo-aeo-geo": "seo-aeo-geo",
+  automation: "automation",
+};
+
 export function WorkDisciplineExplorer() {
   const [activeKey, setActiveKey] = useState<DisciplineKey>("web-design");
   const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const rawHash = decodeURIComponent(window.location.hash.replace(/^#/, "")).toLowerCase();
+      const matched = HASH_TO_KEY[rawHash];
+      if (matched) {
+        setActiveKey(matched);
+        document.getElementById("showcase")?.scrollIntoView({ behavior: "smooth" });
+      }
+    };
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, []);
+
+  const handleSelectKey = (key: DisciplineKey) => {
+    setActiveKey(key);
+    const hash = KEY_TO_HASH[key];
+    window.history.replaceState(null, "", `/work#${hash}`);
+  };
 
   const activeDiscipline =
     DISCIPLINES.find((d) => d.key === activeKey) ?? DISCIPLINES[0];
@@ -249,7 +286,7 @@ export function WorkDisciplineExplorer() {
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
-                  onClick={() => setActiveKey(discipline.key)}
+                  onClick={() => handleSelectKey(discipline.key)}
                   className={`relative cursor-pointer rounded-full px-4 sm:px-5 py-2 text-[13px] sm:text-[14px] font-medium tracking-[-0.01em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-theme-ink ${
                     isSelected
                       ? "text-theme-on-dark"

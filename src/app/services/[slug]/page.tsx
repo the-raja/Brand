@@ -50,7 +50,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         <Container>
           <div className="mb-8">
             <Link
-              href="/#capabilities"
+              href="/services"
               className="text-[13px] font-medium uppercase tracking-[0.12em] text-theme-on-dark/60 hover:text-theme-on-dark transition-colors duration-200"
             >
               ← All Services

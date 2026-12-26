@@ -17,6 +17,7 @@ export const SITE_CONFIG = {
 } as const;
 
 export const NAV_LINKS = [
+  { label: "Services", href: "/services" },
   { label: "Solutions", href: "/solutions" },
   { label: "Our Work", href: "/work" },
   { label: "Pricing", href: "/#pricing" },
@@ -32,7 +33,7 @@ export const FOOTER_COMPANY_LINKS = [
 ] as const;
 
 export const FOOTER_EXPLORE_LINKS = [
-  { label: "Services", href: "/#capabilities" },
+  { label: "Services", href: "/services" },
   { label: "Solutions", href: "/solutions" },
   { label: "Partnerships", href: "/partnerships" },
 ] as const;
