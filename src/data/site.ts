@@ -8,9 +8,10 @@ export const SITE_CONFIG = {
   // Contact details — update anytime and redeploy via git push.
   contactEmailPlaceholder: "cincronates@gmail.com",
   contactEmailHref: "mailto:cincronates@gmail.com",
-  linkedInPlaceholder: "LinkedIn — [Company Profile Placeholder]",
+  linkedInUrl: "https://www.linkedin.com/company/cincronates/",
+  linkedInPlaceholder: "LinkedIn — Cincronates",
   locationSummary: "Serving businesses across the US, UK, Europe, Australia and India.",
-  sameAs: [] as string[],
+  sameAs: ["https://www.linkedin.com/company/cincronates/"] as string[],
   calNamespace: "30min",
   calLink: process.env.NEXT_PUBLIC_CAL_LINK || "cincronates/30min",
   calConfig: '{"layout":"month_view","theme":"dark","name":"","email":""}',

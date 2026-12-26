@@ -194,7 +194,16 @@ export default function ContactPage() {
                       </p>
                     ) : null}
                     {hasLiveLinkedIn ? (
-                      <p>{SITE_CONFIG.linkedInPlaceholder}</p>
+                      <p>
+                        <a
+                          href={SITE_CONFIG.linkedInUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-theme-ink/80 underline underline-offset-4 decoration-theme-ink/25 hover:text-bronze hover:decoration-bronze transition-colors duration-200"
+                        >
+                          {SITE_CONFIG.linkedInPlaceholder}
+                        </a>
+                      </p>
                     ) : null}
                   </div>
                 ) : (

@@ -36,7 +36,14 @@ export function Footer() {
               </p>
               {!SITE_CONFIG.linkedInPlaceholder.includes("[") && (
                 <p className="text-theme-on-dark/60">
-                  {SITE_CONFIG.linkedInPlaceholder}
+                  <a
+                    href={SITE_CONFIG.linkedInUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-theme-on-dark/80 underline underline-offset-4 decoration-theme-on-dark/25 hover:text-champagne hover:decoration-champagne transition-colors duration-200"
+                  >
+                    {SITE_CONFIG.linkedInPlaceholder}
+                  </a>
                 </p>
               )}
             </div>
