@@ -56,6 +56,16 @@ export function Footer() {
                   {SITE_CONFIG.xLabel}
                 </a>
               </p>
+              <p className="text-theme-on-dark/60">
+                <a
+                  href={SITE_CONFIG.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-theme-on-dark/80 underline underline-offset-4 decoration-theme-on-dark/25 hover:text-champagne hover:decoration-champagne transition-colors duration-200"
+                >
+                  {SITE_CONFIG.instagramLabel}
+                </a>
+              </p>
             </div>
           </div>
 

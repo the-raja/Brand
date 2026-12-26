@@ -12,10 +12,13 @@ export const SITE_CONFIG = {
   linkedInPlaceholder: "LinkedIn — Cincronates",
   xUrl: "https://x.com/cincronates",
   xLabel: "X — @cincronates",
+  instagramUrl: "https://www.instagram.com/cincronates",
+  instagramLabel: "Instagram — @cincronates",
   locationSummary: "Serving businesses across the US, UK, Europe, Australia and India.",
   sameAs: [
     "https://www.linkedin.com/company/cincronates/",
     "https://x.com/cincronates",
+    "https://www.instagram.com/cincronates",
   ] as string[],
   calNamespace: "30min",
   calLink: process.env.NEXT_PUBLIC_CAL_LINK || "cincronates/30min",
