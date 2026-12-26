@@ -102,7 +102,7 @@ const siteGraph = {
       },
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_CONFIG.siteUrl}/logo-mark.webp`,
+        url: `${SITE_CONFIG.siteUrl}/logo.svg`,
       },
       address: {
         "@type": "PostalAddress",
