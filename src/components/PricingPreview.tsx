@@ -173,6 +173,81 @@ export function PricingPreview() {
           Ad spend is billed separately and prepaid. No setup fees. No lock-in.
         </p>
 
+        {/* Quiet Plan Comparison Table (for instant scanning & featured snippets) */}
+        <div className="mt-12 overflow-x-auto border-t border-theme-ink/15 pt-10">
+          <table className="w-full min-w-[600px] border-collapse text-left text-[14px]">
+            <caption className="mb-4 text-left text-[13px] font-medium text-theme-ink/65">
+              Compare monthly Cincronates plans at a glance
+            </caption>
+            <thead>
+              <tr className="border-b border-theme-ink/20 text-[13px] font-semibold text-theme-ink">
+                <th scope="col" className="py-3 pr-4">
+                  Feature
+                </th>
+                <th scope="col" className="py-3 px-4 tabular-nums">
+                  Starter (From $149/mo)
+                </th>
+                <th scope="col" className="py-3 px-4 tabular-nums text-bronze">
+                  Growth (From $399/mo)
+                </th>
+                <th scope="col" className="py-3 pl-4 tabular-nums">
+                  Partner (Up to $1,500/mo)
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-theme-ink/10 text-theme-ink/80">
+              <tr>
+                <th scope="row" className="py-3 pr-4 font-medium text-theme-ink">
+                  Best for
+                </th>
+                <td className="py-3 px-4">Local businesses</td>
+                <td className="py-3 px-4">Startups &amp; D2C brands</td>
+                <td className="py-3 pl-4">Growing brands &amp; agencies</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-3 pr-4 font-medium text-theme-ink">
+                  SEO, AEO &amp; GEO visibility
+                </th>
+                <td className="py-3 px-4">Included</td>
+                <td className="py-3 px-4">Included</td>
+                <td className="py-3 pl-4">Included</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-3 pr-4 font-medium text-theme-ink">
+                  Performance marketing &amp; tracking
+                </th>
+                <td className="py-3 px-4 text-theme-ink/45">Add-on</td>
+                <td className="py-3 px-4">Included</td>
+                <td className="py-3 pl-4">Included</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-3 pr-4 font-medium text-theme-ink">
+                  Website &amp; n8n automation
+                </th>
+                <td className="py-3 px-4 text-theme-ink/45">Separate scope</td>
+                <td className="py-3 px-4 text-theme-ink/45">Separate scope</td>
+                <td className="py-3 pl-4">Included</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-3 pr-4 font-medium text-theme-ink">
+                  Reporting &amp; strategy
+                </th>
+                <td className="py-3 px-4">Monthly report</td>
+                <td className="py-3 px-4">Monthly growth review</td>
+                <td className="py-3 pl-4">Dedicated strategy support</td>
+              </tr>
+              <tr>
+                <th scope="row" className="py-3 pr-4 font-medium text-theme-ink">
+                  Contract lock-in
+                </th>
+                <td className="py-3 px-4">None (30-day notice)</td>
+                <td className="py-3 px-4">None (30-day notice)</td>
+                <td className="py-3 pl-4">None (30-day notice)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         {/* 02 — ONE-TIME: Editorial Service Directory */}
         <div className="mt-14 md:mt-16 border-t border-theme-ink/15 pt-14 md:pt-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">

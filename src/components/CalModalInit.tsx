@@ -46,17 +46,50 @@ export async function initCalUi() {
 }
 
 /**
- * Pre-warms Cal.com's embed script and booking assets immediately on mount
- * so /contact renders the calendar without delay.
+ * Pre-warms Cal.com immediately on /contact, and defers loading on other
+ * routes until browser idle so the homepage critical path stays fast.
  */
 export function CalModalInit() {
   useEffect(() => {
-    void initCalUi().then((cal) => {
-      cal("preload", {
-        calLink: SITE_CONFIG.calLink,
-        type: "modal",
+    const isContactPage = window.location.pathname.startsWith("/contact");
+    let cancelled = false;
+
+    const preload = () => {
+      if (cancelled) return;
+      void initCalUi().then((cal) => {
+        if (cancelled) return;
+        cal("preload", {
+          calLink: SITE_CONFIG.calLink,
+          type: "modal",
+        });
       });
-    });
+    };
+
+    if (isContactPage) {
+      preload();
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    const idleWindow = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (idleWindow.requestIdleCallback) {
+      const id = idleWindow.requestIdleCallback(preload, { timeout: 3500 });
+      return () => {
+        cancelled = true;
+        idleWindow.cancelIdleCallback?.(id);
+      };
+    }
+
+    const timer = window.setTimeout(preload, 2500);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, []);
 
   return null;

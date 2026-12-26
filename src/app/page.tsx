@@ -236,7 +236,7 @@ export default function HomePage() {
               id="hero-heading"
               className="hero-enter hero-enter-delay-1 mt-6 font-[family-name:var(--font-manrope)] text-[38px] sm:text-[48px] md:text-[54px] lg:text-[clamp(3rem,4.9vw,5rem)] font-semibold tracking-[-0.035em] leading-[1.02] text-theme-on-dark"
             >
-              Your Growth
+              Your Growth{" "}
               <br />
               <span className="sm:whitespace-nowrap">
                 Our{" "}

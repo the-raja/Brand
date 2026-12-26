@@ -78,14 +78,14 @@ export const CONCEPT_PROJECTS: ConceptProject[] = [
     id: "syncronates-tracker",
     number: "03",
     category: "Desktop Software",
-    title: "Syncronates Tracker",
+    title: "Cincronates Tracker",
     shortSubtitle:
       "Company operations tracker for tasks, live status, and leave approvals.",
     label: "DESKTOP SOFTWARE · WINDOWS (.EXE)",
     imageSrc: "/assets/work/syncronates-tracker-admin.webp",
     secondaryImageSrc: "/assets/work/syncronates-tracker-employee.webp",
     imageAlt:
-      "Syncronates Tracker admin task management and employee live timer views",
+      "Cincronates Tracker admin task management and employee live timer views",
     summary:
       "An internal Windows (.exe) company tracker where admins assign tasks, view live employee working status, review attendance, and approve holidays in one place.",
     scope: [
@@ -125,12 +125,12 @@ export const CONCEPT_PROJECTS: ConceptProject[] = [
     id: "syncronates-web",
     number: "05",
     category: "Web Design",
-    title: "Syncronates Interactive Web",
+    title: "Cincronates Interactive Web",
     shortSubtitle:
       "Premium live animated interactive frontend experience.",
     label: "WEB DESIGN · LIVE",
     imageSrc: "/assets/work/syncronates-web.webp",
-    imageAlt: "Syncronates animated interactive frontend website design",
+    imageAlt: "Cincronates animated interactive frontend website design",
     summary:
       "A premium, live animated interactive frontend showcasing expressive typography, smooth scroll transitions, and editorial motion choreography.",
     scope: [
