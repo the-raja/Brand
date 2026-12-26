@@ -17,9 +17,9 @@ export function Footer() {
       className="bg-theme-dark text-theme-on-dark border-t border-theme-on-dark/15"
     >
       <Container className="py-[64px] md:py-[88px]">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-8 gap-y-12 md:gap-8">
           {/* Column 1 — Brand Identity & Contact Placeholders */}
-          <div className="md:col-span-6 lg:col-span-5">
+          <div className="col-span-2 md:col-span-6 lg:col-span-5">
             <Logo theme="navy" />
             <p className="mt-5 max-w-[360px] text-[15px] leading-[1.65] text-theme-on-dark/75">
               {SITE_CONFIG.tagline}
@@ -82,7 +82,7 @@ export function Footer() {
           </div>
 
           {/* Column 2 — COMPANY */}
-          <div className="md:col-span-3 lg:col-span-3 lg:col-start-7">
+          <div className="col-span-1 md:col-span-3 lg:col-span-3 lg:col-start-7">
             <h2 id="footer-company" className="text-[12px] font-semibold uppercase tracking-[0.12em] text-theme-on-dark/55">
               COMPANY
             </h2>
@@ -101,7 +101,7 @@ export function Footer() {
           </div>
 
           {/* Column 3 — EXPLORE */}
-          <div className="md:col-span-3 lg:col-span-3">
+          <div className="col-span-1 md:col-span-3 lg:col-span-3">
             <h2 id="footer-explore" className="text-[12px] font-semibold uppercase tracking-[0.12em] text-theme-on-dark/55">
               EXPLORE
             </h2>
