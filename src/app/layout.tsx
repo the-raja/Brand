@@ -26,8 +26,8 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.siteUrl),
   title: {
-    default: "Syncronates — Digital Growth, Technology & AI Automation Partner",
-    template: "%s | Syncronates",
+    default: "Cincronates — Digital Growth, Technology & AI Automation Partner",
+    template: "%s | Cincronates",
   },
   description:
     "A digital growth and technology partner helping businesses attract customers, build better digital experiences and automate operations.",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Syncronates — Digital Growth, Technology & AI Automation Partner",
+    title: "Cincronates — Digital Growth, Technology & AI Automation Partner",
     description:
       "We bring marketing, technology and automation together to help businesses find more customers, work smarter and build for what's next.",
     url: SITE_CONFIG.siteUrl,
@@ -71,13 +71,13 @@ export const metadata: Metadata = {
         url: "/assets/hero/hero-reference-monolith.jpg",
         width: 1672,
         height: 941,
-        alt: "Syncronates — Digital growth, technology and automation studio",
+        alt: "Cincronates — Digital growth, technology and automation studio",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Syncronates — Digital Growth, Technology & AI Automation Partner",
+    title: "Cincronates — Digital Growth, Technology & AI Automation Partner",
     description:
       "One integrated team for SEO, AEO, GEO, performance marketing, websites, custom software and workflow automation.",
     images: ["/assets/hero/hero-reference-monolith.jpg"],

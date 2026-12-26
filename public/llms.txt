@@ -1,4 +1,4 @@
-# Syncronates — Digital Growth, Technology & AI Automation Partner
+# Cincronates — Digital Growth, Technology & AI Automation Partner
 
 > One integrated team helping small businesses, startups, and agencies grow through SEO, AEO, GEO, performance marketing, web development, custom software, workflow automation, and creative production. Serving the US, UK, Europe, Australia, and India.
 
@@ -16,29 +16,29 @@
   - **Workflow Automation**: Connecting CRMs, email, WhatsApp, and spreadsheets with n8n and APIs so repetitive tasks run reliably without manual entry.
 
 ## Primary Pages
-- [Home](https://syncronates.com/)
-- [Services](https://syncronates.com/services)
-- [Solutions by Industry](https://syncronates.com/solutions)
-- [Selected Work & Concept Studies](https://syncronates.com/work)
-- [About](https://syncronates.com/about)
-- [Agency Partnerships](https://syncronates.com/partnerships)
-- [Contact & Booking](https://syncronates.com/contact)
-- [Privacy Policy](https://syncronates.com/privacy)
-- [Terms of Use](https://syncronates.com/terms)
+- [Home](https://cincronates.com/)
+- [Services](https://cincronates.com/services)
+- [Solutions by Industry](https://cincronates.com/solutions)
+- [Selected Work & Concept Studies](https://cincronates.com/work)
+- [About](https://cincronates.com/about)
+- [Agency Partnerships](https://cincronates.com/partnerships)
+- [Contact & Booking](https://cincronates.com/contact)
+- [Privacy Policy](https://cincronates.com/privacy)
+- [Terms of Use](https://cincronates.com/terms)
 
 ## Services
-- [SEO, AEO & GEO / Growth Marketing](https://syncronates.com/services/growth-marketing)
-- [Performance Marketing & Data Intelligence](https://syncronates.com/services/data-intelligence)
-- [Website Development](https://syncronates.com/services/web-development)
-- [Custom Software & Technology Partnerships](https://syncronates.com/services/technology-partnerships)
-- [AI & Workflow Automation (n8n)](https://syncronates.com/services/ai-automation)
-- [Creative, Video Editing & Graphic Design](https://syncronates.com/services/creative-branding)
-- [E-Commerce & D2C](https://syncronates.com/services/ecommerce)
-- [Events & Hospitality](https://syncronates.com/services/events-hospitality)
+- [SEO, AEO & GEO / Growth Marketing](https://cincronates.com/services/growth-marketing)
+- [Performance Marketing & Data Intelligence](https://cincronates.com/services/data-intelligence)
+- [Website Development](https://cincronates.com/services/web-development)
+- [Custom Software & Technology Partnerships](https://cincronates.com/services/technology-partnerships)
+- [AI & Workflow Automation (n8n)](https://cincronates.com/services/ai-automation)
+- [Creative, Video Editing & Graphic Design](https://cincronates.com/services/creative-branding)
+- [E-Commerce & D2C](https://cincronates.com/services/ecommerce)
+- [Events & Hospitality](https://cincronates.com/services/events-hospitality)
 
 ## Industry Solutions
-- [E-Commerce & D2C](https://syncronates.com/solutions/ecommerce)
-- [Events & Hospitality](https://syncronates.com/solutions/events-hospitality)
-- [Home Services](https://syncronates.com/solutions/home-services)
-- [Education](https://syncronates.com/solutions/education)
-- [Agencies & Consultants (White-Label)](https://syncronates.com/solutions/agencies)
+- [E-Commerce & D2C](https://cincronates.com/solutions/ecommerce)
+- [Events & Hospitality](https://cincronates.com/solutions/events-hospitality)
+- [Home Services](https://cincronates.com/solutions/home-services)
+- [Education](https://cincronates.com/solutions/education)
+- [Agencies & Consultants (White-Label)](https://cincronates.com/solutions/agencies)

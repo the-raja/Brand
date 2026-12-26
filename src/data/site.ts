@@ -1,8 +1,8 @@
 export const SITE_CONFIG = {
-  brandName: "Syncronates",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://syncronates.com",
+  brandName: "Cincronates",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://cincronates.com",
   tagline: "Digital growth, technology and automation for businesses building what's next.",
-  authorName: "Syncronates Strategy & Engineering Team",
+  authorName: "Cincronates Strategy & Engineering Team",
   datePublished: "2026-01-15",
   dateModified: "2026-12-24",
   // Contact details — update anytime and redeploy via git push.

@@ -6,7 +6,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Privacy practices and enquiry data handling policy for Syncronates.",
+  description: "Privacy practices and enquiry data handling policy for Cincronates.",
 };
 
 export default function PrivacyPage() {

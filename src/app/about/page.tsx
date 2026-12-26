@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "About",
   description:
-    "How Syncronates brings digital marketing, web engineering and AI automation together as one connected partner for ambitious businesses.",
+    "How Cincronates brings digital marketing, web engineering and AI automation together as one connected partner for ambitious businesses.",
 };
 
 const PRINCIPLE_ICONS = {

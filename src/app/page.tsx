@@ -126,7 +126,7 @@ const homeJsonLd = {
       "@type": "WebPage",
       "@id": `${SITE_CONFIG.siteUrl}/#webpage`,
       url: `${SITE_CONFIG.siteUrl}/`,
-      name: "Syncronates — Digital Growth, Technology & AI Automation Partner",
+      name: "Cincronates — Digital Growth, Technology & AI Automation Partner",
       description:
         "A digital growth and technology partner helping businesses attract customers, build better digital experiences and automate operations.",
       inLanguage: "en",
@@ -404,7 +404,7 @@ export default function HomePage() {
       </Container>
     </Section>
 
-      {/* SECTION 05 — WHY SYNCRONATES */}
+      {/* SECTION 05 — WHY CINCRONATES */}
       <Section id="why-work-with-us" theme="white" topDivider>
         <Container>
           <WhyWorkWithUs />

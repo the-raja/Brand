@@ -8,7 +8,7 @@ import { SITE_CONFIG } from "@/data/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Start a conversation with Syncronates about growth marketing, web engineering, AI automation or agency partnerships.",
+    "Start a conversation with Cincronates about growth marketing, web engineering, AI automation or agency partnerships.",
 };
 
 const NEXT_STEPS = [

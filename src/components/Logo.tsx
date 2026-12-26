@@ -16,10 +16,10 @@ export function Logo({ theme = "navy", className = "", onClick }: LogoProps) {
     <Link
       href="/"
       onClick={onClick}
-      aria-label="Syncronates — Home"
+      aria-label="Cincronates — Home"
       className={`inline-flex items-center gap-2.5 group focus-visible:outline-current ${className}`}
     >
-      {/* Bespoke architectural Syncronates monogram: two offset synchronized planes forming a sharp S */}
+      {/* Bespoke architectural Cincronates monogram */}
       <svg
         width="24"
         height="24"
@@ -43,7 +43,7 @@ export function Logo({ theme = "navy", className = "", onClick }: LogoProps) {
         className="font-[family-name:var(--font-manrope)] text-[20px] font-semibold tracking-[-0.035em] leading-none"
         style={{ color: fg }}
       >
-        Syncronates
+        Cincronates
       </span>
     </Link>
   );

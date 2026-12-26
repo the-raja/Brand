@@ -5,7 +5,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
-  description: "Terms governing access and use of the Syncronates website.",
+  description: "Terms governing access and use of the Cincronates website.",
 };
 
 export default function TermsPage() {
@@ -28,7 +28,7 @@ export default function TermsPage() {
           </p>
           <p>
             All engagements, project scopes, timelines and ownership terms are
-            governed exclusively by signed written agreements between Syncronates and
+            governed exclusively by signed written agreements between Cincronates and
             each respective client or agency partner.
           </p>
           <p className="text-[14px] text-theme-ink/55">
