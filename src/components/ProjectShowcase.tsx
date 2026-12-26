@@ -93,7 +93,7 @@ export function ProjectShowcase({
             <article
               key={project.id}
               id={project.id}
-              className="scroll-mt-28 group relative flex flex-col items-center justify-between overflow-hidden rounded-none bg-[#0A0C0E] text-theme-on-dark h-[480px] md:h-[520px] px-6 sm:px-10 pt-9 sm:pt-10 pb-8 sm:pb-9"
+              className="scroll-mt-28 group relative flex flex-col items-center justify-between overflow-hidden rounded-none bg-[#0A0C0E] text-theme-on-dark h-[400px] md:h-[520px] px-5 sm:px-10 pt-7 sm:pt-10 pb-6 sm:pb-9"
             >
               <div className="relative z-10 text-center">
                 <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-champagne/85 mb-1.5">
@@ -110,7 +110,7 @@ export function ProjectShowcase({
               <Link
                 href={`/work#${project.id}`}
                 aria-label={`View ${project.title}`}
-                className="relative z-10 my-auto w-[84%] sm:w-[76%] max-w-[400px] block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                className="relative z-10 my-auto w-[86%] sm:w-[76%] max-w-[400px] block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
               >
                 <div className="rounded-[10px] overflow-hidden border border-white/12 shadow-[0_18px_48px_-14px_rgba(0,0,0,0.8)] [&>div]:!rounded-none [&>div]:!border-0">
                   <ConceptMockup project={project} />
@@ -131,7 +131,7 @@ export function ProjectShowcase({
           <article
             key={project.id}
             id={project.id}
-            className="scroll-mt-28 group relative flex flex-col items-center justify-between overflow-hidden rounded-none bg-[#F6F4ED] text-theme-ink h-[480px] md:h-[520px] px-6 sm:px-10 pt-9 sm:pt-11 pb-5 sm:pb-6"
+            className="scroll-mt-28 group relative flex flex-col items-center justify-between overflow-hidden rounded-none bg-[#F6F4ED] text-theme-ink h-[400px] md:h-[520px] px-5 sm:px-10 pt-7 sm:pt-11 pb-4 sm:pb-6"
           >
             <div className="relative z-10 flex flex-col items-center text-center">
               <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-bronze mb-1.5">
@@ -154,7 +154,7 @@ export function ProjectShowcase({
             <Link
               href={`/work#${project.id}`}
               aria-label={`View ${project.title}`}
-              className="relative z-10 mt-auto w-[84%] sm:w-[76%] max-w-[400px] block pt-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 group-hover:scale-[1.02]"
+              className="relative z-10 mt-auto w-[86%] sm:w-[76%] max-w-[400px] block pt-3 sm:pt-4 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 group-hover:scale-[1.02]"
             >
               <div className="rounded-[10px] overflow-hidden border border-theme-ink/10 shadow-[0_14px_38px_-14px_rgba(23,23,23,0.22)] [&>div]:!rounded-none [&>div]:!border-0">
                 <ConceptMockup project={project} />
