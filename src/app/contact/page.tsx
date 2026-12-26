@@ -205,6 +205,16 @@ export default function ContactPage() {
                         </a>
                       </p>
                     ) : null}
+                    <p>
+                      <a
+                        href={SITE_CONFIG.xUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-theme-ink/80 underline underline-offset-4 decoration-theme-ink/25 hover:text-bronze hover:decoration-bronze transition-colors duration-200"
+                      >
+                        {SITE_CONFIG.xLabel}
+                      </a>
+                    </p>
                   </div>
                 ) : (
                   <p className="text-[13px] leading-[1.6] text-theme-ink/55">

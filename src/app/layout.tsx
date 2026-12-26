@@ -87,6 +87,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    site: "@cincronates",
+    creator: "@cincronates",
     title: "Cincronates | Digital Growth, Web, Software & AI Automation",
     description:
       "Cincronates: one integrated team for SEO, AEO, GEO, performance marketing, websites, custom software, and workflow automation.",
