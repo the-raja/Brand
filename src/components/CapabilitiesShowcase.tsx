@@ -88,7 +88,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
           onKeyDown={handleKeyDown}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
-          className="relative flex items-center justify-center min-h-[410px] sm:min-h-[460px] lg:min-h-[470px] focus:outline-none"
+          className="relative flex items-center justify-center min-h-[430px] sm:min-h-[460px] lg:min-h-[470px] focus:outline-none"
         >
           {/* Left Arrow Control */}
           <button
@@ -108,7 +108,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
           </button>
 
           {/* Cards Track */}
-          <div className="relative w-full flex items-center justify-center min-h-[410px] sm:min-h-[460px] lg:min-h-[470px]">
+          <div className="relative w-full flex items-center justify-center min-h-[430px] sm:min-h-[460px] lg:min-h-[470px]">
             {services.map((service, index) => {
               let offset = (index - activeIndex + total) % total;
               if (offset > total / 2) offset -= total;
@@ -156,7 +156,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                     }
                   }}
                   aria-hidden={!isActive}
-                  className={`absolute overflow-hidden w-[min(288px,calc(100vw-48px))] sm:w-[440px] lg:w-[500px] rounded-2xl bg-theme-dark text-theme-on-dark border border-theme-on-dark/12 p-2 sm:p-2.5 flex flex-col justify-between gap-2.5 sm:gap-3.5 ${
+                  className={`absolute overflow-hidden w-[min(288px,calc(100vw-48px))] h-[412px] sm:w-[440px] sm:h-auto lg:w-[500px] rounded-2xl bg-theme-dark text-theme-on-dark border border-theme-on-dark/12 p-2 sm:p-2.5 flex flex-col justify-between gap-2.5 sm:gap-3.5 ${
                     isActive
                       ? "shadow-2xl"
                       : isSideInteractive
@@ -201,8 +201,8 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                   </div>
 
                   {/* Divider + Bottom Half: 2-Column Text Grid */}
-                  <div className="relative z-10 border-t border-theme-on-dark/12 pt-2.5 sm:pt-3.5 px-2 sm:px-2.5 pb-1.5 sm:pb-2">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-6 items-start">
+                  <div className="relative z-10 flex-1 min-h-0 flex flex-col border-t border-theme-on-dark/12 pt-2.5 sm:pt-3.5 px-2 sm:px-2.5 pb-1.5 sm:pb-2">
+                    <div className="flex-1 flex flex-col sm:grid sm:grid-cols-2 gap-2.5 sm:gap-6 items-stretch sm:items-start">
                       {/* Left Column: Warm-Gold Number, Title, Description */}
                       <div>
                         <span className="inline-block text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-champagne">
@@ -217,7 +217,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                       </div>
 
                       {/* Right Column: 3 Bullet Deliverables + Explore Link */}
-                      <div>
+                      <div className="flex-1 flex flex-col">
                         <ul className="space-y-1 sm:space-y-2">
                           {service.deliverables.map((item) => (
                             <li
@@ -233,7 +233,7 @@ export function CapabilitiesShowcase({ services }: CapabilitiesShowcaseProps) {
                           ))}
                         </ul>
 
-                        <div className="mt-2.5 sm:mt-4">
+                        <div className="mt-auto pt-2.5 sm:mt-4 sm:pt-0">
                           <Link
                             href={service.href}
                             onClick={(e) => {

@@ -5,6 +5,7 @@ import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CalModalInit } from "@/components/CalModalInit";
+import { CleanUrlInit } from "@/components/CleanUrlInit";
 import { CookieConsent } from "@/components/CookieConsent";
 import { WebMcpInit } from "@/components/WebMcpInit";
 import { JsonLd } from "@/components/JsonLd";
@@ -188,6 +189,7 @@ export default function RootLayout({
         </a>
         <MotionProvider>
           <CalModalInit />
+          <CleanUrlInit />
           <WebMcpInit />
           <Navbar />
           <main id="main-content" className="flex-1">
