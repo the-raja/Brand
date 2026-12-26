@@ -59,6 +59,15 @@ export const metadata: Metadata = {
   verification: {
     google: "GCUD7JweGksRMXJGSlrutk6gm1U21SiO8TpOJ9dFLcE",
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/cincronates-logo.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-icon.png",
+  },
   openGraph: {
     title: "Cincronates | Digital Growth, Web, Software & AI Automation",
     description:
@@ -102,7 +111,7 @@ const siteGraph = {
       },
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_CONFIG.siteUrl}/logo.svg`,
+        url: `${SITE_CONFIG.siteUrl}/cincronates-logo.svg`,
       },
       address: {
         "@type": "PostalAddress",

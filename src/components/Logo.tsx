@@ -20,7 +20,7 @@ export function Logo({ theme = "navy", className = "", onClick }: LogoProps) {
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/logo.svg"
+        src="/cincronates-logo.svg"
         alt=""
         width={28}
         height={28}

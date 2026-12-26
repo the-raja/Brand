@@ -6,13 +6,13 @@ export const SITE_CONFIG = {
   datePublished: "2026-01-15",
   dateModified: "2026-12-26",
   // Contact details — update anytime and redeploy via git push.
-  contactEmailPlaceholder: "fteaseofficial@gmail.com",
-  contactEmailHref: "mailto:fteaseofficial@gmail.com",
+  contactEmailPlaceholder: "cincronates@gmail.com",
+  contactEmailHref: "mailto:cincronates@gmail.com",
   linkedInPlaceholder: "LinkedIn — [Company Profile Placeholder]",
   locationSummary: "Serving businesses across the US, UK, Europe, Australia and India.",
   sameAs: [] as string[],
   calNamespace: "30min",
-  calLink: process.env.NEXT_PUBLIC_CAL_LINK || "workwithus/30min",
+  calLink: process.env.NEXT_PUBLIC_CAL_LINK || "cincronates/30min",
   calConfig: '{"layout":"month_view","theme":"dark","name":"","email":""}',
 } as const;
 
