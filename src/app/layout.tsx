@@ -5,6 +5,7 @@ import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CalModalInit } from "@/components/CalModalInit";
+import { CookieConsent } from "@/components/CookieConsent";
 import { WebMcpInit } from "@/components/WebMcpInit";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_CONFIG } from "@/data/site";
@@ -101,7 +102,7 @@ const siteGraph = {
       },
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_CONFIG.siteUrl}/icon.svg`,
+        url: `${SITE_CONFIG.siteUrl}/logo-mark.webp`,
       },
       address: {
         "@type": "PostalAddress",
@@ -182,6 +183,7 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
+          <CookieConsent />
         </MotionProvider>
       </body>
     </html>

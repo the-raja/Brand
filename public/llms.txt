@@ -25,6 +25,7 @@
 - [Contact & Booking](https://cincronates.pages.dev/contact)
 - [Privacy Policy](https://cincronates.pages.dev/privacy)
 - [Terms of Use](https://cincronates.pages.dev/terms)
+- [Refund & Cancellation Policy](https://cincronates.pages.dev/refund-policy)
 
 ## Services
 - [SEO, AEO & GEO / Growth Marketing](https://cincronates.pages.dev/services/growth-marketing)

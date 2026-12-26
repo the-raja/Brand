@@ -4,6 +4,7 @@ interface ContactPayload {
   company?: string;
   interest?: string;
   message?: string;
+  consent?: boolean;
 }
 
 function jsonResponse(body: unknown, status: number): Response {
@@ -40,6 +41,11 @@ export async function onRequestPost(context: { request: Request }): Promise<Resp
     if (message.length < 15) {
       errors.message =
         "Please share a brief overview of your business and goals (at least 15 characters).";
+    }
+
+    if (body.consent !== true) {
+      errors.consent =
+        "Please confirm consent so we may respond to your enquiry.";
     }
 
     if (Object.keys(errors).length > 0) {

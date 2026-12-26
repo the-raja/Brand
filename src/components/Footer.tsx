@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container } from "./Container";
 import { Logo } from "./Logo";
+import { CookiePreferencesButton } from "./CookieConsent";
 import {
   SITE_CONFIG,
   FOOTER_COMPANY_LINKS,
@@ -96,10 +97,10 @@ export function Footer() {
             </span>
             <p>
               Updated{" "}
-              <time dateTime={SITE_CONFIG.dateModified}>December 24, 2026</time>
+              <time dateTime={SITE_CONFIG.dateModified}>December 26, 2026</time>
             </p>
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link
               href="/privacy"
               className="hover:text-theme-on-dark transition-colors duration-200"
@@ -112,6 +113,13 @@ export function Footer() {
             >
               Terms of Use
             </Link>
+            <Link
+              href="/refund-policy"
+              className="hover:text-theme-on-dark transition-colors duration-200"
+            >
+              Refund Policy
+            </Link>
+            <CookiePreferencesButton />
           </div>
         </div>
       </Container>

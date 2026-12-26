@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { AlertCircle, ArrowRight, CheckCircle2, Loader2, X } from "lucide-react";
 
 interface FormState {
@@ -9,6 +10,7 @@ interface FormState {
   company: string;
   interest: string;
   message: string;
+  consent: boolean;
 }
 
 interface FormErrors {
@@ -16,6 +18,7 @@ interface FormErrors {
   email?: string;
   interest?: string;
   message?: string;
+  consent?: string;
 }
 
 interface SelectedPlan {
@@ -29,6 +32,7 @@ const INITIAL_STATE: FormState = {
   company: "",
   interest: "",
   message: "",
+  consent: false,
 };
 
 const INTEREST_OPTIONS = [
@@ -122,6 +126,10 @@ export function ContactForm() {
     if (!values.message.trim() || values.message.trim().length < 15) {
       nextErrors.message =
         "Please share a brief overview of your business and goals (at least 15 characters).";
+    }
+    if (!values.consent) {
+      nextErrors.consent =
+        "Please confirm consent so we may respond to your enquiry.";
     }
     return nextErrors;
   }
@@ -466,6 +474,51 @@ export function ContactForm() {
               aria-hidden="true"
             />
             <span>{errors.message}</span>
+          </p>
+        ) : null}
+      </div>
+
+      <div>
+        <label
+          htmlFor="contact-consent"
+          className="flex items-start gap-3 cursor-pointer text-[13.5px] leading-[1.55] text-theme-ink/75"
+        >
+          <input
+            id="contact-consent"
+            name="consent"
+            type="checkbox"
+            checked={form.consent}
+            onChange={(e) => {
+              setForm({ ...form, consent: e.target.checked });
+              if (errors.consent) setErrors({ ...errors, consent: undefined });
+            }}
+            aria-invalid={Boolean(errors.consent)}
+            aria-describedby={errors.consent ? "contact-consent-error" : undefined}
+            className="mt-[3px] h-4 w-4 shrink-0 cursor-pointer accent-obsidian rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne"
+          />
+          <span>
+            I agree to Cincronates collecting and using my submitted details
+            solely to respond to this enquiry, as described in the{" "}
+            <Link
+              href="/privacy"
+              className="text-theme-ink underline underline-offset-2 decoration-theme-ink/35 hover:text-bronze hover:decoration-bronze transition-colors duration-200"
+            >
+              Privacy Policy
+            </Link>
+            .
+          </span>
+        </label>
+        {errors.consent ? (
+          <p
+            id="contact-consent-error"
+            className="mt-2 flex items-start gap-1.5 text-[13px] font-medium text-theme-error"
+          >
+            <AlertCircle
+              className="mt-[2px] h-3.5 w-3.5 shrink-0"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            <span>{errors.consent}</span>
           </p>
         ) : null}
       </div>
